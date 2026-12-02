@@ -136,17 +136,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -305,7 +305,7 @@
 <p>适配器里维护着所有的ItemView、ViewHolder以及Data；同时监听着ScrollView的滑动状态，根据滑动状态取出合适的Data，并找出空闲的ItemView，使其展示出Data并放到列表的恰当位置；此外还要提供操作列表的方法，如果更新数据、滑动到指定位置，等。</p>
 <p>由于对于所有列表，有一些操作和处理是通用的，故将其抽取到一个公共类中，即为StaggeredAdapter，使用时只需继承此类，并实现特有的方法即可。</p>
 <h3 id="二、使用示例"><a href="#二、使用示例" class="headerlink" title="二、使用示例"></a>二、使用示例</h3><p>在这种模式下，我们可以在意识中不再关注整个列表，而是把精力集中到ItemView上，对于列表要做的事情，就是根据数据正确的显示ItemView中的各个元素。</p>
-<h4 id="1-创建Prefab"><a href="#1-创建Prefab" class="headerlink" title="1. 创建Prefab"></a>1. 创建Prefab</h4><p><img src="https://s2.loli.net/2023/11/26/6alvzpxGCi7AIj1.png"></p>
+<h4 id="1-创建Prefab"><a href="#1-创建Prefab" class="headerlink" title="1. 创建Prefab"></a>1. 创建Prefab</h4><p><img data-src="https://s2.loli.net/2023/11/26/6alvzpxGCi7AIj1.png"></p>
 <p>如图，在ScrollView的Content下创建一个名为HItemViewIgnore的ItemView。这个命名无要求，只要不重复即可，我的这个是因为要自动生成部分代码，所以要符合其中的一些规则。</p>
 <p>其中，这个ItemView有5个元素，包括2个背景图，3个文字标签。</p>
 <h4 id="2-创建ItemData"><a href="#2-创建ItemData" class="headerlink" title="2. 创建ItemData"></a>2. 创建ItemData</h4><p>即为ItemView需要显示的数据，示例中比较简单，只需要展示学号、名字和分数，如下：</p>
@@ -475,20 +475,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

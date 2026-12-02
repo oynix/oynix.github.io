@@ -139,17 +139,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -298,7 +298,7 @@
 <p>因为在热更新时，只会更新资源，而不会更新应用本身的信息，所以版本号需要单独写到一个文件中，以资源的形式存在，这样可以在应用中读到最新的版本号。</p>
 <h3 id="3-一次性配置项"><a href="#3-一次性配置项" class="headerlink" title="3. 一次性配置项"></a>3. 一次性配置项</h3><p>即首次打完整应用包时需要配置的内容。简单来说，就是把Player Settings里的每一项都过一遍，然后按需配置即可，但是前提是需要知道每一个配置项的作用是什么，是用来控制指什么的，以及不同可选值的区别是什么，这些可以到官网的文档查看，每一项都有具体的介绍。</p>
 <p><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5M2QuY29tLzIwMjIuMi9Eb2N1bWVudGF0aW9uL01hbnVhbC9jbGFzcy1QbGF5ZXJTZXR0aW5ncy5odG1s">Unity Player Settings介绍文档<i class="fa fa-external-link-alt"></i></span></p>
-<h3 id="4-打完整应用包流程"><a href="#4-打完整应用包流程" class="headerlink" title="4. 打完整应用包流程"></a>4. 打完整应用包流程</h3><p><img src="https://s2.loli.net/2023/07/05/k6p2TBE1eHmvn8b.png"></p>
+<h3 id="4-打完整应用包流程"><a href="#4-打完整应用包流程" class="headerlink" title="4. 打完整应用包流程"></a>4. 打完整应用包流程</h3><p><img data-src="https://s2.loli.net/2023/07/05/k6p2TBE1eHmvn8b.png"></p>
 <p>如果，辅助工具中集成了以上配置项。是否Hotfix不用勾选，如果没有特殊需求，导出工程也不用勾选，导出格式按需勾选，默认是apk，如果需要aab则勾选。</p>
 <p>Profile指的是Addressables的Profile，这里面指定的是资源的Build Path和Load Path，一般按平台或者模式区分，比如ProfileAndroid、ProfileiOS，ProfileDev，如果手头富裕，甚至可以再次细分，比如ProfileAndroidDev、ProfileiOSDev等，而包名一般与Profile成一一对应的关系，但也不强求，因为资源不关心包名。</p>
 <p>内部流程是，首先需要更新group信息，即Assets/AddressableAssetsData/AssetsGroup下的配置文件，然后就可以调用打包方法了，</p>
@@ -312,9 +312,9 @@
 <p>测试阶段的资源服务器我用的是git code，所以对于这些bundle文件，只需要复制一份到git仓库下，然后push到远程仓库即可，如果需要其他处理方式，如上传到自己的资源服务器，我定义了一个回调，直接对其复制即可：</p>
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> Action&lt;string&gt; UploadBundlesHandler;</span><br></pre></td></tr></table></figure>
 <p>备份完成后，就会调用这个Action，参数则是一个目录的全路径，其下的所有文件都需要上传到资源服务器。</p>
-<h3 id="5-打热更资源的流程"><a href="#5-打热更资源的流程" class="headerlink" title="5. 打热更资源的流程"></a>5. 打热更资源的流程</h3><p><img src="https://s2.loli.net/2023/07/06/dVTCUqgQIOFMn86.png"></p>
+<h3 id="5-打热更资源的流程"><a href="#5-打热更资源的流程" class="headerlink" title="5. 打热更资源的流程"></a>5. 打热更资源的流程</h3><p><img data-src="https://s2.loli.net/2023/07/06/dVTCUqgQIOFMn86.png"></p>
 <p>若要打热更资源，只需要把Hotfix勾选上，没用的配置都会隐藏，只剩下几个必须的选项。对于当下选择的Profile，基于的版本里会列出所有可用的版本，以及每个版本的信息，版本名则按照所选的基于的版本设置即可。</p>
-<p>当开始构建后，首先会根据选择的基于版本，用该版本的addressable配置文件替换当前的配置文件，然后在此配置的基础上，刷新group配置生成最新的配置，然后调用方法，检测哪些资源发生了变化，并提示：<br><img src="https://s2.loli.net/2023/07/06/ROv5wJaiU4f7sD3.png"></p>
+<p>当开始构建后，首先会根据选择的基于版本，用该版本的addressable配置文件替换当前的配置文件，然后在此配置的基础上，刷新group配置生成最新的配置，然后调用方法，检测哪些资源发生了变化，并提示：<br><img data-src="https://s2.loli.net/2023/07/06/ROv5wJaiU4f7sD3.png"></p>
 <p>如上图，本次只改了一个版本号，所以只有一个文件发生变化，注意，如果是远程可变的group发生了变化，则不会在这里提示。然后将这些资源抽取出来，单独放到一个group中，一般叫做ContentUpdate，即补丁包。此时的group配置状态，则是最终的状态，根据此状态下的group，打包资源。</p>
 <p>打包完成后，同上面操作一样，将当前版本的配置备份，将远程bundle上传。</p>
 <h3 id="6-部分实现代码"><a href="#6-部分实现代码" class="headerlink" title="6. 部分实现代码"></a>6. 部分实现代码</h3><h4 id="打完整包"><a href="#打完整包" class="headerlink" title="打完整包"></a>打完整包</h4><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">BuildAll</span>(<span class="params"></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">var</span> target = EditorUserBuildSettings.activeBuildTarget;</span><br><span class="line">    <span class="keyword">var</span> configPath = Path.Join(Application.dataPath, <span class="string">&quot;AddressableAssetsData&quot;</span>, _platformName);</span><br><span class="line">    EditorUtils.TryDeleteDir(configPath);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 刷新group</span></span><br><span class="line">    UpdateGroups();</span><br><span class="line"></span><br><span class="line">    <span class="comment">// aab/apk 输出路径</span></span><br><span class="line">    EditorUtils.TryDeleteDir(_exportOutputPath);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> outputPath = _exportOutputPath;</span><br><span class="line">    <span class="keyword">if</span> (target == BuildTarget.Android &amp;&amp; !EditorUserBuildSettings.exportAsGoogleAndroidProject)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">var</span> extension = EditorUserBuildSettings.buildAppBundle ? <span class="string">&quot;aab&quot;</span> : <span class="string">&quot;apk&quot;</span>;</span><br><span class="line">        <span class="keyword">var</span> filaName = <span class="string">$&quot;<span class="subst">&#123;PlayerSettings.productName&#125;</span>_<span class="subst">&#123;PlayerSettings.bundleVersion&#125;</span>.<span class="subst">&#123;extension&#125;</span>&quot;</span>;</span><br><span class="line">        outputPath = Path.Join(_exportOutputPath, filaName);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    BuildPipeline.BuildPlayer(_scenesBuild, outputPath, target, BuildOptions.None);</span><br><span class="line"></span><br><span class="line">    BackupVersion();</span><br><span class="line"></span><br><span class="line">    EditorUtility.RevealInFinder(_exportOutputPath);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -467,20 +467,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

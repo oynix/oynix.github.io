@@ -147,17 +147,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -311,9 +311,9 @@
 </ol>
 <p>所以说AssetBundle实际上是Unity的一套虚拟文件系统，它延展了Unity的跨平台性，使我们的Build Pipline的代码是可以一致性的，也就是说我们只需要写一份代码就可以打各个平台的AB，只需要简单的调整一些参数即可。</p>
 <p>AssetBundle简单来说由两部分组成的，一部分就是压缩的内容，叫内容体，还有一部分就是它的头。也就是摘要信息，官方示意图如下：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png"></p>
 <p>实际的AssetBundle要比这个更复杂，它包裹了很多层，最里面那层是大家经常看到的cab为开头的这种key（如下图，我们用AssetStudio查看AssetBundle时就可以看见这个key），再外面一层叫artifactKey，两层去包裹这样的一个AssetBundle。</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/3605ea45576b4504b32152cec776b29c.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/3605ea45576b4504b32152cec776b29c.png"></p>
 <p>还有种特殊的AssetBundle，就是Scene，它是一个单独的AssetBundle，因为它和其他的Asset的处理方式是不一样的，所以Asset和Scene是不能打到一起的，要分开打。</p>
 <p>当我们加载一个AssetBundle的时候，它的头会立刻加载进内存，这个也是我们在Profiler里面经常看到的SerializedFile。剩下的内容，也就是Bundle里面的Asset，它是按需加载的。也就是说如果我们不去加载这个Asset，它是不会从包体里被加载到内存中的。但是有一个例外，就是默认的<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5LmNuLzIwMjEuMS9Eb2N1bWVudGF0aW9uL01hbnVhbC9Bc3NldEJ1bmRsZXMtQ2FjaGUuaHRtbA==">LZMA<i class="fa fa-external-link-alt"></i></span>的压缩，这种压缩格式用一个数据流代表整个AssetBundle，因此要读取里面任意一个Asset的时候需要解压整个数据流。</p>
 <h3 id="2-AssetBundle的参数"><a href="#2-AssetBundle的参数" class="headerlink" title="2.AssetBundle的参数"></a>2.AssetBundle的参数</h3><p>当我们调用Unity的API去打AssetBundle的时候，实际上有很多的参数可以供我们选择。如果没有选择合适的参数，就可能会导致在包体，内存以及加载时间等方面造成很多的浪费。</p>
@@ -336,22 +336,22 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">public class AssetBundleEditor : Editor</span><br><span class="line">&#123;</span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithUncompresse&quot;)]</span><br><span class="line">    public static void BuildBundleWithUncompresse()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, BuildAssetBundleOptions.UncompressedAssetBundle, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithTypeTree&quot;)]</span><br><span class="line">    public static void BuildBundleWithTypeTree()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithoutTypeTree&quot;)]</span><br><span class="line">    public static void BuildBundleWithoutTypeTree()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, </span><br><span class="line">            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.DisableWriteTypeTree, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithoutExtraName&quot;)]</span><br><span class="line">    public static void BuildBundleWithoutExtraName()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, </span><br><span class="line">            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.DisableLoadAssetByFileName | BuildAssetBundleOptions.DisableLoadAssetByFileNameWithExtension,</span><br><span class="line">            BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>同样的Prefab在四种设置下得到的AssetBundle大小如下图：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/8e9c2f0f08c505b1f1bcd7a24b63e444.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/8e9c2f0f08c505b1f1bcd7a24b63e444.png"></p>
 <p>可以发现在都使用压缩的情况下，用和不用TypeTree大小差了将近30%，可见如果不写入TypeTree，那么当AssetBundle很多的时候，可以节省的大小是非常可观的。个人测试了下，大约2.5G的AssetBundle，如果不写入TypeTree可以缩小到2.2G。</p>
 <p>但是也会发现，不写入FileName这些，AssetBundle似乎并没有什么缩小，这是因为我们的AssetBundle太小了，名字只有一个sphere，所以基本看不出大小上的变化，若点击查看详情，可以发现大约有1字节的变化。DisableLoadAssetByFileName更主要的是针对CPU Time和运行时内存的优化。</p>
 <p>接下来来看看运行时的情况，写一个简单的Demo，来看下不同参数打出来的AssetBundle在内存中的使用情况。点击按钮的时候调用下面代码，加载我们的AssetBundle，首先测试的是使用ChunkBasedCompression打出的AssetBundle：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">void LoadAsset()</span><br><span class="line">&#123;</span><br><span class="line">    AssetBundle ab = AssetBundle.LoadFromFile(Path.Combine(Application.streamingAssetsPath, &quot;sphere&quot;));</span><br><span class="line">    Instantiate(ab.LoadAsset(&quot;Sphere&quot;));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>然后我们打个EXE文件出来测试，一定要在运行时环境测试，build时勾选Development Build。然后运行我们的exe文件，Profiler窗口选择我们运行的程序，点击Load按钮，Take Sample查看Memory项，如下图：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/002dc2c43ddfe255ccecb7e9b8a4da4f.gif"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/002dc2c43ddfe255ccecb7e9b8a4da4f.gif"></p>
 <p>会发现我们的AssetBundle被加载进了内存（如下图），前面提到CAB-xxx包含的是AssetBundle头的信息，因此后面跟着的大小也是AssetBundle头的大小。</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/65fb4378f2fc812d8f81faf4bf2a341f.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/65fb4378f2fc812d8f81faf4bf2a341f.png"></p>
 <p>注意，如果在编辑器里面运行这个Demo测试，你会发现在SerializedFile下加载了茫茫多的资源，这也是因为Unity编辑器为了保证我们编辑时的体验，会预先加载一部分资源，因此我们需要打包出来在运行时测试，得到的结果才是真实环境下的结果。</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/638ae7c1fa44fb4d5b73d97ba8f94560.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/638ae7c1fa44fb4d5b73d97ba8f94560.png"></p>
 <p>然后我们把再加上DisableWriteTypeTree选项来测试一下，得到的结果如下，会发现不写入TypeTree的话，内存空间同样减少了一大截。</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/cb70b6ba3a14dd1c41d0250a8c2a88bb.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/cb70b6ba3a14dd1c41d0250a8c2a88bb.png"></p>
 <p>接着我们使用DisableLoadAssetByFileName(WithExtension)来打测试一下，会发现我们的Asset加载不出来了，因为LoadAsset(“Sphere”)的结果为null了，只有使用全路径才能正确的加载。</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/9b1774d9c938760c974fda4d944bddc5.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/9b1774d9c938760c974fda4d944bddc5.png"></p>
 <h3 id="3-AssetBundle的识别"><a href="#3-AssetBundle的识别" class="headerlink" title="3.AssetBundle的识别"></a>3.AssetBundle的识别</h3><p>当我们前后两次打出AssetBundle的时候，如何判断哪些AssetBundle是有差异的，哪些AssetBundle是没有发生变化的呢？</p>
 <p>很多人会通过计算两次打出来AssetBundle的md5来判断是否发生变化，实际上这种方式是不推荐的。因为在Unity打包的过程中，有一些因素是不稳定的，可能导致你两次打包之后的AssetBundle，虽然你里面的东西没有变，但是打出来的Binary不是严格一致的，从而md5也是不一样的。所以不建议算打出来之后的AssetBundle。那怎么算呢？我们可以算Library里的文件的md5，或者是原文件以及对应的meta文件的md5，用这些算出来的hash做为AssetBundle的变化依据是可以的。</p>
 <p>在跟AssetBundle一起生成出来的 .manifest 文件中，包含有 AssetFileHash 的字段，可以用来作为我们的识别依据。此外在 .manifest 中还有个<span class="exturl" data-url="aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3poLWNuLyVFNSVCRSVBQSVFNyU5MiVCMCVFNSU4NiU5NyVFOSVBNCU5OCVFNiVBMCVBMSVFOSVBOSU5Nw==">CRC<i class="fa fa-external-link-alt"></i></span>（cyclic redundancy check）的字段用来判断AssetBundle的完整性，也常常被加入识别依据当中。</p>
@@ -371,10 +371,10 @@
 <h2 id="4-Asset的加载及管理"><a href="#4-Asset的加载及管理" class="headerlink" title="4.Asset的加载及管理"></a>4.Asset的加载及管理</h2><h3 id="1-Editor和Runtime加载机制不同"><a href="#1-Editor和Runtime加载机制不同" class="headerlink" title="1.Editor和Runtime加载机制不同"></a>1.Editor和Runtime加载机制不同</h3><p>比如说前面查看Profiler时看的SerializedFile项，在Editor下可以到五十几个，为什么呢？因为使用Unity编辑器的时候，Unity首先保证的是开发过程中的流畅度。因为开发环境的设备一般比较好，所以会尽量把一些资源都提前加载进来，甚至有些情况下，会去额外的加载一些数据来方便和加速大家的编辑和制作过程。</p>
 <p>而在Runtime的时候，Unity会严格保证按需加载的方式，来尽量节省目标设备上的内存和CPU，所以它们是完全不一样的两套模式，加载机制也都是完全不一样的。因此我们不能用以Editor的Profiler去当做衡量标准，一定要去Profiler真机，这个才是最终的衡量标准。</p>
 <h3 id="2-序列化和反序列化"><a href="#2-序列化和反序列化" class="headerlink" title="2.序列化和反序列化"></a>2.序列化和反序列化</h3><p>先来做一个简单的测试，新建一个空场景，里面什么都没有，然后我们创建三个Cube在场景内，如下图：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/0c993c2b6e60b355d116f18ede9dfa82.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/0c993c2b6e60b355d116f18ede9dfa82.png"></p>
 <p>接着我们用文本编辑器打开该Scene文件看一看，会发现里面Cube相关的Object信息会有三份，例如三份Transform，三份MeshRenderer，整个文件大概有400行左右。</p>
 <p>接下来我们把这三个Cube删掉，创建一个Cube的Prefab，放三个该Prefab在场景内，如下图：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/24cac18fb43aa7f80d61ef8f712aac4f.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/24cac18fb43aa7f80d61ef8f712aac4f.png"></p>
 <p>再来看看Scene文件，神奇了，该文件变得只有300行左右了，原本很多重复的Object也没有了，变成了三份PrefabInstance信息：</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">---</span> <span class="type">!u!1001</span> <span class="string">&amp;2515783927632439704</span></span><br><span class="line"><span class="attr">PrefabInstance:</span></span><br><span class="line">  <span class="attr">m_ObjectHideFlags:</span> <span class="number">0</span></span><br><span class="line">  <span class="attr">serializedVersion:</span> <span class="number">2</span></span><br><span class="line">  <span class="attr">m_Modification:</span></span><br><span class="line">    <span class="attr">m_TransformParent:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="attr">m_Modifications:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610787</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_Name</span></span><br><span class="line">      <span class="attr">value:</span> <span class="string">Cube</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610791</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_RootOrder</span></span><br><span class="line">      <span class="attr">value:</span> <span class="number">0</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610791</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_LocalPosition.x</span></span><br><span class="line">      <span class="attr">value:</span> <span class="number">0</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="string">......</span></span><br><span class="line">    <span class="attr">m_RemovedComponents:</span> []</span><br><span class="line">  <span class="attr">m_SourcePrefab:</span> &#123;<span class="attr">fileID:</span> <span class="number">100100000</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br></pre></td></tr></table></figure>
 
@@ -384,7 +384,7 @@
 <h3 id="3-TypeTree（兼容性之树）"><a href="#3-TypeTree（兼容性之树）" class="headerlink" title="3.TypeTree（兼容性之树）"></a>3.TypeTree（兼容性之树）</h3><p>在前面介绍打AssetBundle选项的时候，提到了不写入TypeTree的种种好处，那么既然写入TypeTree有这么多的缺点，Unity为什么还要默认写入呢？因为它是为了给Unity跨版本之间做兼容性用的。</p>
 <p>不管是在Prefab文件里或者是meta文件里，经常会看到有一个字段叫作serializedVersion，值是一个数字，它代表着当前Object或者是Importer的数据格式版本。因为随着Unity引擎不断的发展，需要更多或更少的数据格式来描述一个数据内容，当我们每次去做数据更改的时候都会去修改serializedVersion，来表示当前我用的是哪一个版本。</p>
 <p>例如导入同一张图片，在不同Unity版本下的.meta文件如下：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/10/47a2b3804ec9f79d0a3a230be69bfdc9.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/10/47a2b3804ec9f79d0a3a230be69bfdc9.png"></p>
 <p>通过serializedVersion可以知道2020.3.13的版本在TextureImporter的结构上比起2018.4.20版本已经修改过两次了，例如新版本里多了名为vTOnly的属性。</p>
 <p>如果我们不开启写入TypeTree，Unity在打AssetBundle的时候，只会把Object以及Importer里的值写入到AssetBundle当中，例如图中的0、0、1、0、0等等。然后当我们使用这个AssetBundle的时候，会按照当前Unity的版本对应的格式反向解析这些值，例如第一个值0是mipMapMode，第二个值0是enableMipMap，第三个值1是sRGBTexture。</p>
 <p>这样就会存在一个问题，假如我们的AssetBundle是2018版本打的，然后使用是在2020的版本，那么在反向解析的时候，格式按照的是2020的，那么原本是grayScaleToAlpha的值会被赋值到vTOnly上，并且后面的值也全乱了，就会导致AssetBundle在跨版本后就用不了。</p>
@@ -554,20 +554,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

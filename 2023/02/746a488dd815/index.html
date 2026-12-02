@@ -141,17 +141,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -299,17 +299,17 @@
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">- AddressableAssetSettings.asset</span><br><span class="line">  Addressables自身的配置</span><br><span class="line">  </span><br><span class="line">- AssetGroups: </span><br><span class="line">  这里面是所有group的配置</span><br><span class="line">  </span><br><span class="line">- AssetGroupTemplates:</span><br><span class="line">  group的配置模版</span><br><span class="line"></span><br><span class="line">- DataBuilders:</span><br><span class="line">  Addressables的运行模式</span><br></pre></td></tr></table></figure>
 
 <h3 id="3-创建group"><a href="#3-创建group" class="headerlink" title="3. 创建group"></a>3. 创建group</h3><p>点设置窗口左上角的New按钮，便可以看到所有的group配置模版，选择一个便可以使用其创建一个group，等下再说配置模版是什么。如下图，一共有5个group，其中Built In Data是不可修改的，Default Local Group是缺省的group，剩下的3个是我新创建的。</p>
-<p><img src="https://s2.loli.net/2023/02/22/4mYoW3CrsLwBOVn.png"></p>
+<p><img data-src="https://s2.loli.net/2023/02/22/4mYoW3CrsLwBOVn.png"></p>
 <p>关于如何划分group，可以有多种维度，可以分成两个大group，一个是本地group，随着一起打入安装包中，一个是远端group，用来放一些需要热更新的资源；也可以按照功能、按照页面分组，按需放到本地，或是远端，等等。</p>
 <h3 id="4-profile"><a href="#4-profile" class="headerlink" title="4. profile"></a>4. profile</h3><p>Addressables中的profile是用来配置bundle文件的构建目录和加载目录，构建目录是针对打包阶段而言的，简言之便是生成的bundle放到哪里，而加载目录是针对运行阶段而言的，指的是程序运行时，从哪里读取需要的bundle文件。</p>
 <p>之所以将其单独抽取出来，是为了便于管理，因为可能存在多个维度，比如Local的构建和加载、远程的构建和加载、Android的构建和加载、iOS的构建和加载，等等。</p>
-<p><img src="https://s2.loli.net/2023/02/23/XyPALoGKmB94RDv.png"></p>
+<p><img data-src="https://s2.loli.net/2023/02/23/XyPALoGKmB94RDv.png"></p>
 <p>如上图，这是默认的profile配置，Dev是我添加的profile。profile的配置形式为key-value，key的名字有几个默认的，value需要在后面填写，此外，还可以添加新的key-value，有两种可选形式，一种是上图中的Local和Remote，有BuildPath和LoadPath两对值，另一种就是BuildTarget形式，只有一对key-value，这些配置值在打包阶段时都可以读取使用。</p>
 <p>使用起来很灵活，对于多阶段（开发、测试、发布），多平台（GooglePlay等），多平台（Android、iOS、Windows等）的多维度而言，可以每个阶段创建一个profile，也可以每个阶段的每个平台创建一个profile，等等，只要配置方式和读取相匹配，即可。</p>
 <h3 id="5-group配置模版"><a href="#5-group配置模版" class="headerlink" title="5. group配置模版"></a>5. group配置模版</h3><p>既然有了上面profile的说明，那么group的配置就很好说明了，group的配置文件缺省值都是一样的，但是同一个group，在不同情况需要的配置是不同的，比如，发布到Android远端资源服务器是一个配置，而发布到iOS远端资源服务器是另一个配置。所以，为了不用每次创建group时，都按需设置一遍，就提前将可能需要的所有配置都设置成模版，等到创建group时按需选择即可。这些配置文件模版，都放在了前面提到的AssetGroupTemplates目录中。</p>
 <p>首次初始化之后，只有一个叫做Packed Assets的配置模版文件。</p>
 <h3 id="6-配置Addressables"><a href="#6-配置Addressables" class="headerlink" title="6. 配置Addressables"></a>6. 配置Addressables</h3><p>上面有提到，在Assets下的AddressableAssetData中，有个叫做AddressableAssetSettings的文件，这便是Addressables的配置文件，点一下便可以在Inspector中看到所有的配置项：</p>
-<p><img src="https://s2.loli.net/2023/02/23/J2GsawmpQYgndci.png"></p>
+<p><img data-src="https://s2.loli.net/2023/02/23/J2GsawmpQYgndci.png"></p>
 <p>如图，大致提供了10个可配置类别，这里面包括了打包阶段需要的配置，以及程序运行阶段需要的一些配置。绝大多数配置使用缺省值即可满足需求，只有少数几个需要修改配置。一个是profile，需要按需选择。另一个就是Catalog，需要打开其中的Build Remote Catalog，并正确配置Remote的构建和读取路径，这样才可以支持热更新。</p>
 <h3 id="7-配置group"><a href="#7-配置group" class="headerlink" title="7. 配置group"></a>7. 配置group</h3><p>在AddressableAssetData中的AssetGroup下，可以看到创建的每个group都有一个与之名字相同的配置文件，每个group都可单独设置。设置的话，无非就是告诉Addressables这个group打包成bundle后放到哪里，当程序中需要时从哪里去读取，剩下的项使用缺省值即可。</p>
 <p>刚刚在group管理窗口中，我们不难发现，对于每个资源后面，还有个叫做Labels的列，意思就是可以为资源设置标签，为资源添加标签前，需要先创建标签，创建的标签对所有资源都可用，没有group限制，同时，一个资源可以挂一个标签，也可以挂多个标签。</p>
@@ -317,7 +317,7 @@
 <p>比如，名叫remote的group，Pack Together时只会生成一个remote_all_hash.bundle的文件；Pack Together By Label时，会把下面资源所有的标签相同的资源打到同一个bundle里，挂了A标签的会被打到remote_a_hash.bundle里，挂了B标签的会被打到remote_b_hash.bundle中，挂了A和B标签的，会被打到remote_a_b_hash.bundle文件中。</p>
 <h3 id="8-打包资源"><a href="#8-打包资源" class="headerlink" title="8. 打包资源"></a>8. 打包资源</h3><p>在打包之前，需要先把资源放到group中，点击一下资源，便可以在Inspector最上面看到一个Addressable的复选框，钩上之后就代表将其加到了group中，默认是加到上面提到的缺省group中，复选框后面的输入框里便是这个资源的名字，默认是这个资源的相对路径，也可以手动修改，点击后面的select可以打开group管理窗口，直接拖动资源，就可以为其更改group。</p>
 <p>注意，Addressables是根据名字加载资源的，当存在资源名字重复的情况，只会加载第一个，具体是哪个则不可控，所以要避免设置相同名字，一般使用相对路径加文件名，因为同一目录下不可存在相同名字的文件，以此可保证资源名称唯一。</p>
-<p><img src="https://s2.loli.net/2023/02/23/NYTPURE8jaHh3Zx.png"></p>
+<p><img data-src="https://s2.loli.net/2023/02/23/NYTPURE8jaHh3Zx.png"></p>
 <p>将所有资源都添加到group后，在group管理窗口的Build菜单中，选择New Build即可开始打包，每个group对应的bundle文件会生成到配置的路径下，对于远程的bundle，需要将资源和catalog以及hash文件上传到远端资源服务器。</p>
 <h3 id="9-运行模式"><a href="#9-运行模式" class="headerlink" title="9. 运行模式"></a>9. 运行模式</h3><p>Addressables有3种运行模式，在group管理窗口的Play Mode菜单中可以切换</p>
 <ul>
@@ -334,7 +334,7 @@
 <figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Addressables.Release(Handle);</span><br><span class="line"></span><br><span class="line">Addressables.Release(TObject);</span><br></pre></td></tr></table></figure>
 
 <h3 id="11-更新资源"><a href="#11-更新资源" class="headerlink" title="11. 更新资源"></a>11. 更新资源</h3><p>前面有提过，热更的过程很好理解，举个例子，一个资源名字为Image1的图片，因为需求变更，换成了另一个图，注意，这里只是换图，资源名不能变。重新打bundle包之后，所在的bundle包名字就变了，同时，还会更新catalog文件，这样当再次请求Image1资源时，就会根据最新的catalog中的对应关系，去新的bundle中加载最新的资源了。</p>
-<p><img src="https://s2.loli.net/2023/02/26/uoASCwtV14paMbX.png"></p>
+<p><img data-src="https://s2.loli.net/2023/02/26/uoASCwtV14paMbX.png"></p>
 <p>如上图，在第8步打包资源中，选择的是<code>New Build</code>选项，打出来的新的bundle文件，如果选择<code>Update a Previous Build</code>则是在上一次<code>New Build</code>的基础上，生成bundle文件。这两种方式的区别在于，catalog和hash文件的名字，<code>New Build</code>会根据当前时间创建生成新的catalog和hash文件，文件名中包含时间，而<code>Update</code>虽然更新了catalog则是和hash文件里的内容，但文件的名字不变。</p>
 <p>这样做的原因在于，无法更改一起打进安装包里的catalog文件，意思就是，这个安装包只认远程资源服务器上固定名字的catalog和hash文件，如果这两个文件的文件名发生改变，则应用端无法检测到。</p>
 <p>那么，Addressables是如何做到呢？</p>
@@ -491,20 +491,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

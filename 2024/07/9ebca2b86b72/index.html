@@ -140,17 +140,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -302,8 +302,8 @@
 <li>Public：CloudFlare通过地址转发到B2即可；</li>
 <li>Private：请求私有桶的数据时需要请求凭证，所以CloudFlare接收到没有凭证的请求后，需要添加请求凭证，然后再转发至B2，这中间需要使用它的Worker</li>
 </ul>
-<p><img src="https://blog-imgs.oynix.com/2024/08/e323b374d80d05c7e50491007706c1be.png"></p>
-<h3 id="2-创建Application-Key"><a href="#2-创建Application-Key" class="headerlink" title="2. 创建Application Key"></a>2. 创建Application Key</h3><p>也就是上面提到的请求凭证，通过key可以访问私有桶的数据。同样的，操作也和简洁，如下图，需要填一个key的名字，这个不需要全局唯一。另外，就是key的权限范围，按照最小可见性的安全原则，把这个key限制到刚刚创建的桶即可，而不是赋权所有的存储桶。<br><img src="https://blog-imgs.oynix.com/2024/08/d0185ea93f2c4e5110a254862ad2b401.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2024/08/e323b374d80d05c7e50491007706c1be.png"></p>
+<h3 id="2-创建Application-Key"><a href="#2-创建Application-Key" class="headerlink" title="2. 创建Application Key"></a>2. 创建Application Key</h3><p>也就是上面提到的请求凭证，通过key可以访问私有桶的数据。同样的，操作也和简洁，如下图，需要填一个key的名字，这个不需要全局唯一。另外，就是key的权限范围，按照最小可见性的安全原则，把这个key限制到刚刚创建的桶即可，而不是赋权所有的存储桶。<br><img data-src="https://blog-imgs.oynix.com/2024/08/d0185ea93f2c4e5110a254862ad2b401.png"></p>
 <p>创建完成后，会看到3个值：</p>
 <ul>
 <li>keyID</li>
@@ -313,11 +313,11 @@
 <p>其中，applicationKey只会显示这一次，需要手动保存一下，后面会用到。</p>
 <p>至此，B2相关内容完成。</p>
 <h3 id="3-创建Worker"><a href="#3-创建Worker" class="headerlink" title="3. 创建Worker"></a>3. 创建Worker</h3><p>CloudFlare的Worker类似于AWS里的Lambda，或者是阿里云的Function，是一种无服务函数服务，即Serverless，可用于处理短耗时任务，这里需要Worker做的任务是，接收图片请求，这个请求是请求B2存储桶中的图片数据，不带有请求凭证，需要Worker添加凭证，然后再转发至B2，大致流程便是如此。</p>
-<p>创建Worker的过程很简洁，打开CloudFlare的操作后台，简单几步就好了，创建之后并部署。<br><img src="https://blog-imgs.oynix.com/2024/08/cbfea6079833c8a2de691f27cf5dff39.png"></p>
+<p>创建Worker的过程很简洁，打开CloudFlare的操作后台，简单几步就好了，创建之后并部署。<br><img data-src="https://blog-imgs.oynix.com/2024/08/cbfea6079833c8a2de691f27cf5dff39.png"></p>
 <p>点开刚刚创建的Worker，可以看到它的代码是这样的，用js写的，默认导出一个名字是fetch的函数，其中的request参数，是客户端发过来的请求，返回值便是客户端接收到的响应，默认代码里返回了一个Hello World</p>
 <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"> * Welcome to Cloudflare Workers! This is your first worker.</span></span><br><span class="line"><span class="comment"> *</span></span><br><span class="line"><span class="comment"> * - Run &quot;npm run dev&quot; in your terminal to start a development server</span></span><br><span class="line"><span class="comment"> * - Open a browser tab at http://localhost:8787/ to see your worker in action</span></span><br><span class="line"><span class="comment"> * - Run &quot;npm run deploy&quot; to publish your worker</span></span><br><span class="line"><span class="comment"> *</span></span><br><span class="line"><span class="comment"> * Learn more at https://developers.cloudflare.com/workers/</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> &#123;</span><br><span class="line">  <span class="keyword">async</span> <span class="function"><span class="title">fetch</span>(<span class="params">request, env, ctx</span>)</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> Response(<span class="string">&#x27;Hello World!&#x27;</span>);</span><br><span class="line">  &#125;,</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 
-<h3 id="4-Worker的触发器"><a href="#4-Worker的触发器" class="headerlink" title="4. Worker的触发器"></a>4. Worker的触发器</h3><p>想要调用Worker，需要通过触发器，点开Worker的设置页签可以看到，有多种类型的触发器，这里我们使用第一个，也就是自定义域名触发器，点击添加之后，会自动在DNS里添加一条记录，同时也会自动申请证书，耐心等待即可，等待完成之后，便可以通过自定义的域名来访问Worker了，在浏览器中访问地址，可以看到页面返回了：Hello World！<br><img src="https://blog-imgs.oynix.com/2024/08/cae34c1618a6fa205828024a53be5c3e.png"></p>
+<h3 id="4-Worker的触发器"><a href="#4-Worker的触发器" class="headerlink" title="4. Worker的触发器"></a>4. Worker的触发器</h3><p>想要调用Worker，需要通过触发器，点开Worker的设置页签可以看到，有多种类型的触发器，这里我们使用第一个，也就是自定义域名触发器，点击添加之后，会自动在DNS里添加一条记录，同时也会自动申请证书，耐心等待即可，等待完成之后，便可以通过自定义的域名来访问Worker了，在浏览器中访问地址，可以看到页面返回了：Hello World！<br><img data-src="https://blog-imgs.oynix.com/2024/08/cae34c1618a6fa205828024a53be5c3e.png"></p>
 <p>至此，向自定义域名发送请求，通过Worker接收并处理请求，便走通了。</p>
 <h3 id="5-处理请求，转发请求"><a href="#5-处理请求，转发请求" class="headerlink" title="5. 处理请求，转发请求"></a>5. 处理请求，转发请求</h3><p>接下来，需要编写代码来完成，对于这个过程的代码，B2官方已经写好了，只要按照步骤来即可。在网页编写Worker代码不是很方便，CloudFlare推荐使用Wrangler工具，这个是官方的，主要用来管理Worker的代码，可以通过CLI来测试，部署，发布等等，用起来简单且方便。</p>
 <ul>
@@ -486,20 +486,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

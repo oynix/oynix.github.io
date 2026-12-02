@@ -136,17 +136,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -286,7 +286,7 @@
 <h3 id="1-引言"><a href="#1-引言" class="headerlink" title="1. 引言"></a>1. 引言</h3><p>如果抛开复杂的协议，只看网络的话，网络传输的就是二进制数据流，也就是一串，或者一长串0011、0101的数据。网络的目的是为了通信、为了交流，这些数据流的通信方式就是，发送方和接收方约定好每个位置的0或1代表着什么，这样接收方收到数据时，就知道发送方想要表达的意思了。但是，一个发送方不可能只给一个接收方发送数据，接收方也不能只接收一个发送方，而且发送方也不总是发送方，也有可能接收数据，因此，为了方便发送和接收，不出现五花八门的约定，大家便统一了数据的格式，这就是协议（protocol）。同时，为了更好的适应不同的情形所产生的需求，各种各样的协议应用而生，数据格式只是协议中的一部分，除此之外，每种协议还规定了各自的发送、接收的特点等等诸多细节，而TCP，就是这众多协议中的一员，这是一个相当复杂的协议，作为一个可靠性连接协议，你不知道它为了能让你的数据正确且完整的到达接收端在背后付出了多大的努力。</p>
 <h3 id="2-简介"><a href="#2-简介" class="headerlink" title="2. 简介"></a>2. 简介</h3><p>数据在TCP层称为流（Stream），数据分组称为分段（Segment）。数据在IP层称为Datagram，数据分组称为分片（Fragment）。UDP中分组称为Message。</p>
 <h3 id="3-运作方式"><a href="#3-运作方式" class="headerlink" title="3. 运作方式"></a>3. 运作方式</h3><p>TCP协议的运行划分为三个阶段：连接创建(connection establishment)、数据传送（data transfer）和连接终止（connection termination）。操作系统将TCP连接抽象为套接字表示的本地端点（local end-point），作为编程接口给程序使用。在TCP连接的生命期内，本地端点要经历一系列的状态改变。</p>
-<p>TCP在每一个要发送的数据包前面，都会添加一个数据头，这个数据头的长度是20个字节，长大概这个样子<br><img src="https://s2.loli.net/2022/04/18/KzldYFkO8nfXUQ2.png"><br>一行代表32个bit，也就是4个字节。前4个字节分别存储源端口和目标端口，序列号seq和确认号ack各占4个字节，接下来的4个字节存储标识位和窗口大小，最后4个字节存储校验和和紧急指针。</p>
+<p>TCP在每一个要发送的数据包前面，都会添加一个数据头，这个数据头的长度是20个字节，长大概这个样子<br><img data-src="https://s2.loli.net/2022/04/18/KzldYFkO8nfXUQ2.png"><br>一行代表32个bit，也就是4个字节。前4个字节分别存储源端口和目标端口，序列号seq和确认号ack各占4个字节，接下来的4个字节存储标识位和窗口大小，最后4个字节存储校验和和紧急指针。</p>
 <h4 id="3-1-创建通路"><a href="#3-1-创建通路" class="headerlink" title="3.1 创建通路"></a>3.1 创建通路</h4><p>TCP用三次握手创建一个连接，通常是服务器打开一个套接字socket进行监听listen，等待被动打开，客户端连接服务器，主动打开。服务器执行listen之后，会创建两个队列：</p>
 <ul>
 <li>SYN队列：存放完成两次握手的连接，长度由listen的参数backlog指定</li>
@@ -532,20 +532,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

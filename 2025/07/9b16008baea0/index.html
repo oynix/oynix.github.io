@@ -146,17 +146,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -310,29 +310,29 @@
 <p>接下来一一介绍。</p>
 <h3 id="2-缩放模式：ScaleType"><a href="#2-缩放模式：ScaleType" class="headerlink" title="2. 缩放模式：ScaleType"></a>2. 缩放模式：ScaleType</h3><p>下面说明中所用到的图片尺寸是：220x229</p>
 <h4 id="2-1-Center"><a href="#2-1-Center" class="headerlink" title="2.1 Center"></a>2.1 Center</h4><p>这种模式下，不对图片进行任何缩放，Image能展示多少便展示多少，示例图：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/07/3bcd6f6c71347d0175d3bd8660f0eafe.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/07/3bcd6f6c71347d0175d3bd8660f0eafe.png"></p>
 <p>如图所示，假定了3种情况，当Image比图片大，图片在Image中间显示，白色边框是Image的尺寸；尺寸相同时，刚好可以完整显示；当Image小于图片尺寸时，则只显示图片中心同等大小区域的像素。</p>
-<h4 id="2-2-CenterInside"><a href="#2-2-CenterInside" class="headerlink" title="2.2 CenterInside"></a>2.2 CenterInside</h4><p><img src="https://blog-imgs.oynix.com/2025/07/9cb23d7be367959532f000bc11d209db.png"></p>
+<h4 id="2-2-CenterInside"><a href="#2-2-CenterInside" class="headerlink" title="2.2 CenterInside"></a>2.2 CenterInside</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/9cb23d7be367959532f000bc11d209db.png"></p>
 <p>与Center类似，Image能完全显示图片时候则不进行任何缩放，仅显示；当不能完全显示时，则会按照原试图比例缩放，使得至少有一个方向完全填满Image。</p>
-<h4 id="2-3-CenterCrop"><a href="#2-3-CenterCrop" class="headerlink" title="2.3 CenterCrop"></a>2.3 CenterCrop</h4><p><img src="https://blog-imgs.oynix.com/2025/07/64280ca3f65d5f2992fc9088b93d6b7f.png"></p>
+<h4 id="2-3-CenterCrop"><a href="#2-3-CenterCrop" class="headerlink" title="2.3 CenterCrop"></a>2.3 CenterCrop</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/64280ca3f65d5f2992fc9088b93d6b7f.png"></p>
 <p>这种模式下会将Image区域填满，如果图片的大小过大或者过小，则按照原试图比例缩放，直到将Image的两个方向都填满，超出的部分则裁剪。</p>
-<h4 id="2-4-FitXY"><a href="#2-4-FitXY" class="headerlink" title="2.4 FitXY"></a>2.4 FitXY</h4><p><img src="https://blog-imgs.oynix.com/2025/07/7e50813c61dc89eb9f219711d4bc352b.png"></p>
+<h4 id="2-4-FitXY"><a href="#2-4-FitXY" class="headerlink" title="2.4 FitXY"></a>2.4 FitXY</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/7e50813c61dc89eb9f219711d4bc352b.png"></p>
 <p>这种模式最好理解，直接用图片的所有像素填满Image区域，所以当两个比例不同时，会出现图片变形。</p>
-<h4 id="2-5-FitCenter"><a href="#2-5-FitCenter" class="headerlink" title="2.5 FitCenter"></a>2.5 FitCenter</h4><p><img src="https://blog-imgs.oynix.com/2025/07/f3d4749123e109a74fccd5afcb5dacc7.png"></p>
+<h4 id="2-5-FitCenter"><a href="#2-5-FitCenter" class="headerlink" title="2.5 FitCenter"></a>2.5 FitCenter</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/f3d4749123e109a74fccd5afcb5dacc7.png"></p>
 <p>这种模式下，图片会以尽可能大的原始比例尺寸去显示，即当图片过大或者过小时，则按照原试图的比例进行缩放，直到至少填满Image的一个方向，如果比例相同则可以填满两个方向。乍一看和CenterInside有些像，二者的区别是，当可以完全显示时，CenterInside只是将图片放到Image中心而不进行缩放，而FitCenter会进行缩放，看示例图可以直观看出区别。</p>
-<h4 id="2-6-FitStart"><a href="#2-6-FitStart" class="headerlink" title="2.6 FitStart"></a>2.6 FitStart</h4><p><img src="https://blog-imgs.oynix.com/2025/07/6920ad8098e9c4492fb2ec77f5198468.png"></p>
+<h4 id="2-6-FitStart"><a href="#2-6-FitStart" class="headerlink" title="2.6 FitStart"></a>2.6 FitStart</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/6920ad8098e9c4492fb2ec77f5198468.png"></p>
 <p>与FitCenter类似，区别在于当图片不能填满Image区域时，会对齐Start方向，水平方向有空白区域时则对齐左侧，垂直方向有空白区域时，则对齐顶部。</p>
-<h4 id="2-7-FitEnd"><a href="#2-7-FitEnd" class="headerlink" title="2.7 FitEnd"></a>2.7 FitEnd</h4><p><img src="https://blog-imgs.oynix.com/2025/07/fa81357426864cd78c372aaa6f8dc940.png"></p>
+<h4 id="2-7-FitEnd"><a href="#2-7-FitEnd" class="headerlink" title="2.7 FitEnd"></a>2.7 FitEnd</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/fa81357426864cd78c372aaa6f8dc940.png"></p>
 <p>看过FitCenter和FitStart，这个模式就很好理解了，当图片不能填满Image区域时，则对齐右侧或者底部。</p>
 <h3 id="3-圆角"><a href="#3-圆角" class="headerlink" title="3. 圆角"></a>3. 圆角</h3><p>除了有多种可选的缩放模式，ScaleImage组件还实现了常见的圆角功能。常见的实现方式是用一张带圆角的图片，结合Mask遮罩来实现，这种方式可能会打断DrawCall合批，在网上搜索时，发现一种新思路：圆角处的扇形，也可以拆成多个三角形，当三角形的数量足够多时，就会无限接近扇形。两种方式在大多时候都没有太大区别，只是后者更灵活些。</p>
 <h4 id="3-1-思路"><a href="#3-1-思路" class="headerlink" title="3.1 思路"></a>3.1 思路</h4><p>Image代码中的<code>onPopulateMesh</code>方法，是通过<code>VertexHelper</code>来添加顶点和三角形来绘制图片。通过4个顶点和2个三角形，便可以绘制一个矩形的图片：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/07/a879c9bfd066b0202a3c2a53f3568185.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/07/a879c9bfd066b0202a3c2a53f3568185.png"></p>
 <p>所以，在明确了上一点之后，如果按照如下的方式拆分顶点和三角形，便可以实现类似圆角的效果：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/07/98aa3cc5d4dcaa9ec27e5b480c3769c1.png"></p>
-<h4 id="3-2-效果"><a href="#3-2-效果" class="headerlink" title="3.2 效果"></a>3.2 效果</h4><p><img src="https://blog-imgs.oynix.com/2025/07/56add399520d12b19e44518e6da09585.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/07/98aa3cc5d4dcaa9ec27e5b480c3769c1.png"></p>
+<h4 id="3-2-效果"><a href="#3-2-效果" class="headerlink" title="3.2 效果"></a>3.2 效果</h4><p><img data-src="https://blog-imgs.oynix.com/2025/07/56add399520d12b19e44518e6da09585.png"></p>
 <p>以上是不同数量的三角时，圆角呈现的效果，可以看出，当使用6个三角形时，棱角分明的感觉就很弱了，当三角形数量来到10时，视觉效果已经很圆滑，数量继续增加时，对效果不再有明显的提升。</p>
 <h3 id="4-使用"><a href="#4-使用" class="headerlink" title="4. 使用"></a>4. 使用</h3><p>GitHub上打包了一个<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4L1NjYWxlSW1hZ2UvcmVsZWFzZXM=">unitypackage<i class="fa fa-external-link-alt"></i></span>，导入项目后，Hierarchy窗口中右击菜单的UI子菜单中就可以看到ScaleImage选项，点击之后就可以添加。之后就可以在Inspector中看到如下图所示的设置：</p>
-<p><img src="https://blog-imgs.oynix.com/2025/07/12d4cc73cf97a392a0db787869629c88.png"></p>
+<p><img data-src="https://blog-imgs.oynix.com/2025/07/12d4cc73cf97a392a0db787869629c88.png"></p>
 <p>因为继承自UGUI的Image组件，所以上半部分是原始的属性，下面是额外增加的属性，因为本身增加的是处理缩放的内容，所以Image组件原本的ImageType属性隐藏了，不处理Sliced、Tiled和Filled这几种情况。</p>
 <p><code>Set Native Size</code>按钮用来快速将自身尺寸设置成图片的尺寸，<code>Use Parent Size</code>按钮用来快速将自身尺寸设置成和父组件的尺寸。</p>
 <p>勾选Round Corner后，将处理圆角参数，不勾选时则跳过。Radius Ratio是圆角的半径和边长的比例，变化范围0到0.5，实现时会选择使用较短的边；而Triangle Num则是动态设定圆角处三角形的数量，可根据实际情况调整，本着效果刚刚好设置即可，过高对效果没有帮助，反而会增加顶点和三角形的数量，增加绘制成本。</p>
@@ -499,20 +499,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

@@ -149,17 +149,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -304,8 +304,8 @@
 <h3 id="step1"> 1. 注册Bintray账号并创建仓库</h3>
 
 <p>使用Bintray当然要先注册个账号，<span class="exturl" data-url="aHR0cHM6Ly9iaW50cmF5LmNvbS9zaWdudXAvb3Nz">注册地址<i class="fa fa-external-link-alt"></i></span></p>
-<p><img src="https://i.loli.net/2021/07/02/nDrYj29khgLP3HQ.png" alt="注册界面"><br>我选的是<code>Sign up with Github</code>。<br>注册登录之后应该是这个样子， 点击<code>Add New Repository</code></p>
-<p><img src="https://i.loli.net/2021/07/02/lSWt5zHh7qaBY1r.png"><br><img src="https://i.loli.net/2021/07/02/7gemVscRGIrH2MQ.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/nDrYj29khgLP3HQ.png" alt="注册界面"><br>我选的是<code>Sign up with Github</code>。<br>注册登录之后应该是这个样子， 点击<code>Add New Repository</code></p>
+<p><img data-src="https://i.loli.net/2021/07/02/lSWt5zHh7qaBY1r.png"><br><img data-src="https://i.loli.net/2021/07/02/7gemVscRGIrH2MQ.png"></p>
 <ul>
 <li>Name：仓库的名字，写了之后不能再改，记住该名字，后面上传时会用到；</li>
 <li>Type：仓库类型，选择<code>Maven</code>；</li>
@@ -328,7 +328,7 @@
 
 <p><strong>还是那句话，注意区分project的build.gradle文件和Module的build.gradle文件，前者在project根目录下，后者在对应的Module目录下</strong></p>
 <ul>
-<li><p>修改project的build.gradle文件，添加下面这两句话<br><img src="https://i.loli.net/2021/07/02/3xVtoCEBzNfD6KT.png"><br><a target="_blank" rel="noopener" href="https://github.com/dcendents/android-maven-gradle-plugin"><em>Maven Github地址</em></a>：对应里面的说明选择使用的版本号<br><a target="_blank" rel="noopener" href="https://github.com/bintray/gradle-bintray-plugin"><em>Bintray Github地址</em></a>：对应里面的说明选择使用的版本号</p>
+<li><p>修改project的build.gradle文件，添加下面这两句话<br><img data-src="https://i.loli.net/2021/07/02/3xVtoCEBzNfD6KT.png"><br><a target="_blank" rel="noopener" href="https://github.com/dcendents/android-maven-gradle-plugin"><em>Maven Github地址</em></a>：对应里面的说明选择使用的版本号<br><a target="_blank" rel="noopener" href="https://github.com/bintray/gradle-bintray-plugin"><em>Bintray Github地址</em></a>：对应里面的说明选择使用的版本号</p>
 </li>
 <li><p>修改Module的build.gradle文件（这步有点乱，认真看）<br>需要配置3个信息：</p>
 </li>
@@ -340,7 +340,7 @@
 </ol>
 <p>为了看起来条理清晰，我把能独立的部分都独立到单独文件里了，便于阅读，以下分别说明。</p>
 <p><strong>1. Bintray账号信息和Developer信息</strong><br><code>AndroidStudio</code>创建项目时默认会在project根目录下创建<code>local.properties</code> 文件并添加到了<code>.gitignore</code> 文件中（如果没有请自行创建并添加至<code>.gitignore</code> 中），在其中添加以下内容：</p>
-<p><img src="https://i.loli.net/2021/07/02/NevJYK8bCSkWUV5.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/NevJYK8bCSkWUV5.png"></p>
 <ul>
 <li>bintray.user：Bintray注册的用户名</li>
 <li>bintray.apikey：Bintray的API key</li>
@@ -348,10 +348,10 @@
 <li>developer.name：姓名</li>
 <li>developer.email：邮箱地址</li>
 </ul>
-<p><em>查看API key方法：</em><br><img src="https://i.loli.net/2021/07/02/cPX6dYtHeijrZbl.png"><br><img src="https://i.loli.net/2021/07/02/78qtx2wumGjSy1d.png"></p>
+<p><em>查看API key方法：</em><br><img data-src="https://i.loli.net/2021/07/02/cPX6dYtHeijrZbl.png"><br><img data-src="https://i.loli.net/2021/07/02/78qtx2wumGjSy1d.png"></p>
 <p><strong>2. Project信息配置</strong></p>
 <p>在<em><strong>开源库Module目录</strong></em>下新建<code>project.properties</code>文件，添加以下内容：</p>
-<p><img src="https://i.loli.net/2021/07/02/ho8iIzSP3tBxJK4.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/ho8iIzSP3tBxJK4.png"></p>
 <ul>
 <li>project.name：开源库名字</li>
 <li>project.groupId：项目组ID，写包名</li>
@@ -389,12 +389,12 @@
 <hr>
 <h3 id="step5"> 5. Linked to jCenter</h3>
 
-<p><img src="https://i.loli.net/2021/07/02/LZm2MYtP8XJ1RjU.png"></p>
-<p><img src="https://i.loli.net/2021/07/02/HKzyexF9aZscOdW.png"></p>
-<p><img src="https://i.loli.net/2021/07/02/CNPLzhVtXdxnRI8.png"></p>
-<p><img src="https://i.loli.net/2021/07/02/Ed6kULb9QNpMDAa.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/LZm2MYtP8XJ1RjU.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/HKzyexF9aZscOdW.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/CNPLzhVtXdxnRI8.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/Ed6kULb9QNpMDAa.png"></p>
 <p><strong>按照上面4步，发送include request之后等待Bintray团队审核，审核完成后会收到邮件和站内信。</strong></p>
-<p><img src="https://i.loli.net/2021/07/02/bdaZXRcOkflTy96.png"></p>
+<p><img data-src="https://i.loli.net/2021/07/02/bdaZXRcOkflTy96.png"></p>
 <p><strong>至此第5步Linked to jCenter完成。</strong></p>
 <hr>
 <h3 id="如果遇到问题，请参考这两篇文章"><a href="#如果遇到问题，请参考这两篇文章" class="headerlink" title="如果遇到问题，请参考这两篇文章"></a>如果遇到问题，请参考这两篇文章</h3><ol>
@@ -547,20 +547,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

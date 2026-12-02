@@ -137,17 +137,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -285,7 +285,7 @@
 <span id="more"></span>
 
 <p>原作者的slogan是，喜欢写又臭又长的文章。这篇文章确实长的很，洋洋洒洒上万字，就这字数就过滤掉了很大一部分人，但是我喜欢。写的很好，里面内容有旧也有新，担心哪天点开这链接弹出来个404，所以摘抄点出来。</p>
-<h3 id="生命周期"><a href="#生命周期" class="headerlink" title="生命周期"></a>生命周期</h3><p>Fragment中有两个生命周期，一个自身的生命周期，另一个是其所包含的View的生命周期，其中的View是可以多次被创建和销毁的，所以在使用ViewModel时，要将数据与View的生命周期相关联。<br><img src="https://i.loli.net/2021/09/19/YHsuRZOc6TSxVJA.png"></p>
+<h3 id="生命周期"><a href="#生命周期" class="headerlink" title="生命周期"></a>生命周期</h3><p>Fragment中有两个生命周期，一个自身的生命周期，另一个是其所包含的View的生命周期，其中的View是可以多次被创建和销毁的，所以在使用ViewModel时，要将数据与View的生命周期相关联。<br><img data-src="https://i.loli.net/2021/09/19/YHsuRZOc6TSxVJA.png"></p>
 <h3 id="回退栈"><a href="#回退栈" class="headerlink" title="回退栈"></a>回退栈</h3><p>增加/移除/替换Fragment都是基于事务进行的，当提交事务时，将事务添加到了回退栈，那么在将事务从回退栈中弹出时，FragmentManager就会reverse its operation，反向执行事务的操作，也就是恢复成该事务执行之前的状态。按下返回键，如果回退栈不为空，则回退栈就会弹出事务来响应返回按钮事件。当然，也可以不将事务加到回退栈中。相关接口：</p>
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">FragmentTransaction.addToBackStack</span><br><span class="line">FragmentTransaction.popBackStack</span><br><span class="line">FragmentTransaction.disallowAddToBackStack</span><br></pre></td></tr></table></figure>
 
@@ -450,20 +450,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>

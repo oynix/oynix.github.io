@@ -137,17 +137,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">135</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">136</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">39</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">187</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
 
   </li>
         <li class="menu-item menu-item-message">
@@ -310,7 +310,7 @@
 <p>如果都是订阅链接，那么都用http类型就好，每个服务商的订阅地址对应一个provider，有几个就配置几个，名字不可重复。</p>
 <h4 id="3-proxy-groups"><a href="#3-proxy-groups" class="headerlink" title="3. proxy-groups"></a>3. proxy-groups</h4><p>首先需要说明一点，一个group中可能会包含多个节点，同一时刻的流量只能走组内的一个节点，至于使用哪个节点，有两种模式：手动选择和自动选择。</p>
 <p>手动选择模式，需要我们自己勾选使用的节点，选中之后不会自动改变，而自动模式则是根据延迟测速排序，自动选中最快的节点，测速会按照配置的间隔持续执行，每次测速结束后，都会更新选中的节点。</p>
-<p><img src="https://s2.loli.net/2024/05/25/aDIn2HOEbmVvcxJ.png"></p>
+<p><img data-src="https://s2.loli.net/2024/05/25/aDIn2HOEbmVvcxJ.png"></p>
 <p>我的配置大概长这个样子，配置了3个订阅地址，yunti、yiyuan和shadow，每个订阅设置了一个手动选择模式的组，yunti-select、yiyuan-select和shadow-select，select组中包含了对应订阅的所有节点。</p>
 <p>此外，针对较为好用的yunti订阅，我又将其按照地区单独建了几个自动的组，yunti-sg-auto、yunti-us-auto、yunti-jp-auto，等，其中，yunti-sg-auto中包含yunti订阅下所有在新加坡的节点，且该组为自动选择模式，始终选中最快的节点，其他组同理。</p>
 <p>在规则模式下，所有需要走代理的流量都会走PROXY组，而PROXY组的流量又会走我选中的组，平常多数时候都会选中一个auto的组，如有特殊需要，比如某个订阅的全部节点都挂了（这可能是常有的事），这个时候切换到其他订阅的select组，临时过渡，等到恢复再次切换回来。</p>
@@ -482,20 +482,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">187</span>
+          <span class="site-state-item-count">188</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">39</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">135</span>
+        <span class="site-state-item-count">136</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
