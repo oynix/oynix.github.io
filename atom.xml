@@ -6,7 +6,7 @@
   <link href="https://oynix.com/atom.xml" rel="self"/>
   <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <link href="https://oynix.com/"/>
-  <updated>2026-12-02T07:35:11.527Z</updated>
+  <updated>2026-12-02T08:48:32.768Z</updated>
   <id>https://oynix.com/</id>
   
   <author>
@@ -17,20 +17,16 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>开发了一个TOTP的Mac客户端</title>
-    <link href="https://oynix.com/2026/11/38c4669ca4f5/"/>
-    <id>https://oynix.com/2026/11/38c4669ca4f5/</id>
+    <title>写了一个TOTP的Mac客户端</title>
+    <link href="https://oynix.com/2026/11/0079dfcda8a4/"/>
+    <id>https://oynix.com/2026/11/0079dfcda8a4/</id>
     <published>2026-11-14T14:17:32.000Z</published>
-    <updated>2026-12-02T07:35:11.527Z</updated>
+    <updated>2026-12-02T08:48:32.768Z</updated>
     
-    <content type="html"><![CDATA[<p>今年一直在用Bitwarden</p>]]></content>
+    <content type="html"><![CDATA[<p>今年一直在用Bitwarden，订阅了一年，鉴于用的也不是很频繁，花这个钱没有节省太多时间，所以快到期时取消了。</p><span id="more"></span><p>今天突然发现无法自动填充二次验证的TOTP验证码了，然后意识到这是付费才有的功能，心想那就手动复制一下吧，也不费什么事，结果发现不让复制，直接显示的是6个星号*，心里顿时很气愤，不自动填充可以理解，怎么连展示都不给展示，于是，就自己vibe coding写了一个。</p><p>现在支持Mac客户端，纯本地计算，不用联网，也不用其他权限，避免了这类app的安全隐患问题。</p><p>目前提供了添加、导入、导出功能，这3个功能基本就满足日常使用了。另外还有搜索功能，当账号较多时，搜索实用性很高。</p><p>为了方便复制，在标题栏加了小图标，点击之后会展示所有账号，同时也可以搜索，点击即可复制。</p><ul><li><p>支持otpauth链接，也支持手动输入信息<br><img data-src="https://blog-imgs.oynix.com/2026/12/7d078546f022706b179cd218de3d984d.png"></p></li><li><p>点击item可直接复制，拖拽左侧的按钮可调整排序<br><img data-src="https://blog-imgs.oynix.com/2026/12/5ecfc9e1c59852e12e29023efc6a08cc.png"></p></li><li><p>标题栏的小按钮，可随时搜索、复制<br><img data-src="https://blog-imgs.oynix.com/2026/12/27c1482c19212b52443dc72818ea569d.png"></p></li></ul><p>下载地址：<br><span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4L2tleXB1bHNlL3JlbGVhc2Vz">https://github.com/oynix/keypulse/releases<i class="fa fa-external-link-alt"></i></span></p>]]></content>
     
     
-      
-      
-    <summary type="html">&lt;p&gt;今年一直在用Bitwarden&lt;/p&gt;
-</summary>
-      
+    <summary type="html">&lt;p&gt;今年一直在用Bitwarden，订阅了一年，鉴于用的也不是很频繁，花这个钱没有节省太多时间，所以快到期时取消了。&lt;/p&gt;</summary>
     
     
     
@@ -38,6 +34,8 @@
     
     
     <category term="Mac" scheme="https://oynix.com/tags/Mac/"/>
+    
+    <category term="TOTP" scheme="https://oynix.com/tags/TOTP/"/>
     
   </entry>
   
