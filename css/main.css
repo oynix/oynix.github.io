@@ -1246,7 +1246,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #ffe5fa;
+  background: #ff7183;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2786,4 +2786,17 @@ ul.breadcrumb li + li:last-child {
   .pagination {
     margin: 8px 0 0;
   }
+}
+.post-body img {
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
+}
+.post-body img:hover {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 6px 18px rgba(0,0,0,0.14);
+}
+.post-body img.emoji,
+.post-body img.inline {
+  border-radius: 0;
+  box-shadow: none;
 }
