@@ -19,7 +19,7 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"oynix.com","root":"/","scheme":"Gemini","version":"7.8.0","exturl":true,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"manual"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"gittabl","storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
+    var CONFIG = {"hostname":"oynix.com","root":"/","scheme":"Gemini","version":"7.8.0","exturl":true,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"manual"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"cf_comment","storage":true,"lazyload":false,"nav":null,"activeClass":"cf_comment"},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
   </script>
 
   <meta name="description" content="记录一下常用又常忘的正则环视。">
@@ -30,7 +30,7 @@
 <meta property="og:description" content="记录一下常用又常忘的正则环视。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-04-17T11:47:59.000Z">
-<meta property="article:modified_time" content="2022-04-17T12:22:32.000Z">
+<meta property="article:modified_time" content="2026-12-17T07:37:37.286Z">
 <meta property="article:author" content="oynix">
 <meta property="article:tag" content="正则">
 <meta name="twitter:card" content="summary">
@@ -399,6 +399,7 @@
 
           </div>
           
+    <div class="comments" id="cf-comments"></div>
 
 <script>
   window.addEventListener('tabs:register', () => {
@@ -617,6 +618,585 @@
   
 
   
+
+<style>
+  #cf-comments {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333;
+  }
+  .cfc-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px;
+    background: #fff;
+  }
+  .cfc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .cfc-admin-tip {
+    font-size: 12px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .cfc-reply-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f3f4f6;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #4b5563;
+  }
+  .cfc-reply-cancel {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .cfc-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 640px) {
+    .cfc-row { grid-template-columns: 1fr; }
+  }
+  .cfc-input, .cfc-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background: #fff;
+    color: #111827;
+  }
+  .cfc-input:focus, .cfc-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+  }
+  .cfc-textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+  .cfc-form-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .cfc-msg {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  .cfc-msg.error { color: #dc2626; }
+  .cfc-msg.success { color: #059669; }
+  .cfc-btn {
+    padding: 7px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .cfc-btn:hover { background: #1d4ed8; }
+  .cfc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .cfc-list { margin-top: 22px; }
+  .cfc-item {
+    padding: 14px 0;
+    border-top: 1px solid #f0f0f0;
+  }
+  .cfc-item-main {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .cfc-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #f3f4f6;
+    object-fit: cover;
+  }
+  .cfc-body { flex: 1; min-width: 0; }
+  .cfc-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .cfc-nick {
+    font-weight: 600;
+    color: #111827;
+    text-decoration: none;
+  }
+  a.cfc-nick:hover { color: #2563eb; text-decoration: underline; }
+  .cfc-admin-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 500;
+  }
+  .cfc-time {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+  .cfc-reply-btn {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .cfc-reply-btn:hover { color: #2563eb; }
+  .cfc-content {
+    color: #1f2937;
+    word-break: break-word;
+  }
+  .cfc-content p { margin: 4px 0; }
+  .cfc-content pre {
+    background: #f6f8fa;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  .cfc-content code {
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .cfc-content pre code { background: transparent; padding: 0; }
+  .cfc-content blockquote {
+    margin: 6px 0;
+    padding: 4px 12px;
+    border-left: 3px solid #d1d5db;
+    color: #6b7280;
+  }
+  .cfc-deleted {
+    color: #9ca3af;
+    font-style: italic;
+    font-size: 13px;
+  }
+  .cfc-reply-to {
+    color: #2563eb;
+    font-size: 13px;
+    margin-right: 4px;
+  }
+  /* 方案 A：所有回复统一 1 级缩进 */
+  .cfc-replies {
+    margin-left: 44px;
+    margin-top: 10px;
+    padding-left: 14px;
+    border-left: 2px solid #e5e7eb;
+  }
+  @media (max-width: 640px) {
+    .cfc-replies { margin-left: 18px; padding-left: 10px; }
+  }
+  .cfc-reply-item {
+    padding: 10px 0;
+    border-top: 1px dashed #f0f0f0;
+  }
+  .cfc-reply-item:first-child { border-top: none; padding-top: 4px; }
+  .cfc-reply-item .cfc-avatar { width: 30px; height: 30px; }
+  .cfc-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .cfc-pager button {
+    padding: 5px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .cfc-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .cfc-empty {
+    text-align: center;
+    color: #9ca3af;
+    padding: 20px 0;
+  }
+</style>
+
+<script>
+NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
+  var cfg = {
+    serverUrl: "https://comment.oynix.com".replace(/\/+$/, ''),
+    pageSize: Number(10) || 10,
+    placeholder: "撰写评论...（支持 Markdown 语法）",
+    avatarCdn: "https://cravatar.cn/avatar/",
+    avatarDefault: "monsterid",
+    adminBadge: "博主",
+    deletedText: "该评论已被删除",
+    postHash: "5a42b1e87487"
+  };
+
+  function resolvePostId() {
+    if (cfg.postHash) return String(cfg.postHash).trim();
+    var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    return parts[parts.length - 1] || '';
+  }
+
+  var postId = resolvePostId();
+  var rootEl = document.querySelector('#cf-comments');
+  if (!rootEl || !postId) return;
+
+  var state = {
+    page: 1,
+    totalPages: 1,
+    replyTarget: null,
+    isAdmin: false
+  };
+
+  function escHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  // 安全的轻量 Markdown 渲染器（先全量 HTML 转义再转换为白名单标签，防止 XSS）
+  function renderMarkdown(raw) {
+    var text = escHtml(raw || '').replace(/\r\n/g, '\n');
+    var codeBlocks = [];
+    text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, function (_, lang, code) {
+      var idx = codeBlocks.length;
+      codeBlocks.push('<pre><code>' + code.replace(/\n$/, '') + '</code></pre>');
+      return '@@CODEBLOCK_' + idx + '@@';
+    });
+
+    var inlineCodes = [];
+    text = text.replace(/`([^`\n]+)`/g, function (_, code) {
+      var idx = inlineCodes.length;
+      inlineCodes.push('<code>' + code + '</code>');
+      return '@@INLINECODE_' + idx + '@@';
+    });
+
+    // 链接（仅允许 http/https）
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + label + '</a>';
+    });
+    text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+
+    var lines = text.split('\n');
+    var html = [];
+    var inQuote = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^&gt;\s?/.test(line)) {
+        if (!inQuote) { html.push('<blockquote>'); inQuote = true; }
+        html.push('<p>' + line.replace(/^&gt;\s?/, '') + '</p>');
+      } else {
+        if (inQuote) { html.push('</blockquote>'); inQuote = false; }
+        if (line.trim() === '') {
+          continue;
+        }
+        if (/^@@CODEBLOCK_\d+@@$/.test(line.trim())) {
+          html.push(line.trim());
+        } else {
+          html.push('<p>' + line + '</p>');
+        }
+      }
+    }
+    if (inQuote) html.push('</blockquote>');
+
+    var out = html.join('');
+    out = out.replace(/@@INLINECODE_(\d+)@@/g, function (_, i) { return inlineCodes[Number(i)]; });
+    out = out.replace(/@@CODEBLOCK_(\d+)@@/g, function (_, i) { return codeBlocks[Number(i)]; });
+    return out;
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(Number(ts));
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function avatarUrl(md5) {
+    return cfg.avatarCdn + encodeURIComponent(md5 || '') + '?d=' + encodeURIComponent(cfg.avatarDefault) + '&s=80';
+  }
+
+  function collectClientMeta() {
+    return {
+      screen: window.screen ? (screen.width + 'x' + screen.height) : '',
+      viewport: window.innerWidth + 'x' + window.innerHeight,
+      pixelRatio: window.devicePixelRatio || 1,
+      timezone: (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
+      language: navigator.language || '',
+      languages: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 5) : [],
+      platform: navigator.platform || '',
+      pageUrl: location.href,
+      referrer: document.referrer || '',
+      touchPoints: navigator.maxTouchPoints || 0,
+      hardwareConcurrency: navigator.hardwareConcurrency || 0,
+      colorScheme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+    };
+  }
+
+  function renderShell() {
+    rootEl.innerHTML =
+      '<div class="cfc-card">' +
+        '<div class="cfc-header">' +
+          '<span id="cfc-count">评论</span>' +
+          '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
+        '</div>' +
+        '<div id="cfc-reply-banner" class="cfc-reply-banner" style="display:none">' +
+          '<span id="cfc-reply-text"></span>' +
+          '<button type="button" class="cfc-reply-cancel" id="cfc-reply-cancel">取消回复</button>' +
+        '</div>' +
+        '<form id="cfc-form">' +
+          '<div class="cfc-row">' +
+            '<input class="cfc-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
+            '<input class="cfc-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不会公开）" />' +
+            '<input class="cfc-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
+          '</div>' +
+          '<textarea class="cfc-textarea" name="content" required maxlength="5000" placeholder="' + escHtml(cfg.placeholder) + '"></textarea>' +
+          '<div class="cfc-form-foot">' +
+            '<span class="cfc-msg" id="cfc-msg">支持 Markdown 语法</span>' +
+            '<button class="cfc-btn" type="submit" id="cfc-submit">发表评论</button>' +
+          '</div>' +
+        '</form>' +
+        '<div class="cfc-list" id="cfc-list"><div class="cfc-empty">评论加载中...</div></div>' +
+        '<div class="cfc-pager" id="cfc-pager" style="display:none">' +
+          '<button type="button" id="cfc-prev">上一页</button>' +
+          '<span id="cfc-page-info"></span>' +
+          '<button type="button" id="cfc-next">下一页</button>' +
+        '</div>' +
+      '</div>';
+
+    var form = rootEl.querySelector('#cfc-form');
+    try {
+      var saved = JSON.parse(localStorage.getItem('cfc_guest_info') || '{}');
+      if (saved.nickname) form.elements.nickname.value = saved.nickname;
+      if (saved.email) form.elements.email.value = saved.email;
+      if (saved.website) form.elements.website.value = saved.website;
+    } catch (e) {}
+
+    rootEl.querySelector('#cfc-reply-cancel').addEventListener('click', function () {
+      state.replyTarget = null;
+      rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+    });
+
+    rootEl.querySelector('#cfc-prev').addEventListener('click', function () {
+      if (state.page > 1) loadComments(state.page - 1);
+    });
+    rootEl.querySelector('#cfc-next').addEventListener('click', function () {
+      if (state.page < state.totalPages) loadComments(state.page + 1);
+    });
+
+    form.addEventListener('submit', onSubmit);
+  }
+
+  function renderAuthorHtml(item) {
+    var nickText = escHtml(item.nickname);
+    var nickHtml = item.website
+      ? '<a class="cfc-nick" href="' + escHtml(item.website) + '" target="_blank" rel="noopener noreferrer nofollow">' + nickText + '</a>'
+      : '<span class="cfc-nick">' + nickText + '</span>';
+    var badgeHtml = item.is_admin ? '<span class="cfc-admin-badge">' + escHtml(cfg.adminBadge) + '</span>' : '';
+    return nickHtml + badgeHtml;
+  }
+
+  function renderCommentItem(item, isReply) {
+    var isDeleted = item.status === 'deleted';
+    var bodyHtml = isDeleted
+      ? '<div class="cfc-deleted">' + escHtml(cfg.deletedText) + '</div>'
+      : '<div class="cfc-content">' +
+          (isReply && item.reply_to_nickname ? '<span class="cfc-reply-to">@' + escHtml(item.reply_to_nickname) + '</span>' : '') +
+          renderMarkdown(item.content) +
+        '</div>';
+
+    var replyBtn = !isDeleted
+      ? '<button type="button" class="cfc-reply-btn" data-reply-id="' + item.id + '" data-reply-nick="' + escHtml(item.nickname) + '">回复</button>'
+      : '';
+
+    return (
+      '<div class="cfc-item-main">' +
+        '<img class="cfc-avatar" src="' + avatarUrl(item.email_md5) + '" alt="" loading="lazy" />' +
+        '<div class="cfc-body">' +
+          '<div class="cfc-meta">' +
+            renderAuthorHtml(item) +
+            '<span class="cfc-time">' + escHtml(fmtTime(item.created_at)) + '</span>' +
+            replyBtn +
+          '</div>' +
+          bodyHtml +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function loadComments(page) {
+    state.page = page || 1;
+    var listEl = rootEl.querySelector('#cfc-list');
+    var pagerEl = rootEl.querySelector('#cfc-pager');
+    var url = cfg.serverUrl + '/api/comments?post_id=' + encodeURIComponent(postId) + '&page=' + state.page + '&size=' + cfg.pageSize;
+
+    fetch(url, { credentials: 'include' })
+      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+      .then(function (result) {
+        if (!result.ok) {
+          listEl.innerHTML = '<div class="cfc-empty">' + escHtml(result.data.error || '评论加载失败') + '</div>';
+          pagerEl.style.display = 'none';
+          return;
+        }
+        var d = result.data;
+        rootEl.querySelector('#cfc-count').textContent = '评论 (' + (d.total_comments || 0) + ')';
+        state.totalPages = Math.max(1, d.total_pages || 1);
+
+        var items = d.comments || [];
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="cfc-empty">暂无评论，来抢个沙发吧~</div>';
+          pagerEl.style.display = 'none';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (c) {
+          var replies = c.replies || [];
+          var repliesHtml = replies.length > 0
+            ? '<div class="cfc-replies">' + replies.map(function (r) {
+                return '<div class="cfc-reply-item">' + renderCommentItem(r, true) + '</div>';
+              }).join('') + '</div>'
+            : '';
+          return '<div class="cfc-item">' + renderCommentItem(c, false) + repliesHtml + '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('.cfc-reply-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.replyTarget = {
+              id: Number(btn.getAttribute('data-reply-id')),
+              nickname: btn.getAttribute('data-reply-nick')
+            };
+            rootEl.querySelector('#cfc-reply-text').textContent = '正在回复 @' + state.replyTarget.nickname;
+            rootEl.querySelector('#cfc-reply-banner').style.display = 'flex';
+            var textarea = rootEl.querySelector('#cfc-form textarea[name="content"]');
+            textarea.focus();
+            textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+
+        if (state.totalPages > 1) {
+          pagerEl.style.display = 'flex';
+          rootEl.querySelector('#cfc-page-info').textContent = state.page + ' / ' + state.totalPages;
+          rootEl.querySelector('#cfc-prev').disabled = state.page <= 1;
+          rootEl.querySelector('#cfc-next').disabled = state.page >= state.totalPages;
+        } else {
+          pagerEl.style.display = 'none';
+        }
+      })
+      .catch(function () {
+        listEl.innerHTML = '<div class="cfc-empty">评论服务连接失败，请稍后重试</div>';
+      });
+  }
+
+  function checkMe() {
+    fetch(cfg.serverUrl + '/api/me', { credentials: 'include' })
+      .then(function (r) { return r.json(); })
+      .then(function (me) {
+        if (me && me.is_admin) {
+          state.isAdmin = true;
+          rootEl.querySelector('#cfc-admin-tip').style.display = 'inline-block';
+          var form = rootEl.querySelector('#cfc-form');
+          if (me.admin_email && !form.elements.email.value) {
+            form.elements.email.value = me.admin_email;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    var form = e.target;
+    var btn = rootEl.querySelector('#cfc-submit');
+    var msgEl = rootEl.querySelector('#cfc-msg');
+
+    var payload = {
+      post_id: postId,
+      nickname: form.elements.nickname.value.trim(),
+      email: form.elements.email.value.trim(),
+      website: form.elements.website.value.trim(),
+      content: form.elements.content.value.trim(),
+      parent_id: state.replyTarget ? state.replyTarget.id : null,
+      client_meta: collectClientMeta()
+    };
+
+    try {
+      localStorage.setItem('cfc_guest_info', JSON.stringify({
+        nickname: payload.nickname,
+        email: payload.email,
+        website: payload.website
+      }));
+    } catch (err) {}
+
+    btn.disabled = true;
+    msgEl.className = 'cfc-msg';
+    msgEl.textContent = '提交中...';
+
+    fetch(cfg.serverUrl + '/api/comments', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+      .then(function (result) {
+        if (!result.ok) {
+          msgEl.className = 'cfc-msg error';
+          msgEl.textContent = result.data.error || '提交失败';
+          return;
+        }
+        form.elements.content.value = '';
+        state.replyTarget = null;
+        rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+        msgEl.className = 'cfc-msg success';
+        msgEl.textContent = result.data.message || '发表成功';
+        loadComments(1);
+      })
+      .catch(function () {
+        msgEl.className = 'cfc-msg error';
+        msgEl.textContent = '网络错误，请稍后重试';
+      })
+      .finally(function () {
+        btn.disabled = false;
+      });
+  }
+
+  renderShell();
+  checkMe();
+  loadComments(1);
+});
+</script>
 
 </body>
 </html>
