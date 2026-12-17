@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>oynix</title>
+  <title>Hexo</title>
   
-  <subtitle>于无声处听惊雷，于无色处见繁花</subtitle>
+  
   <link href="https://oynix.com/atom.xml" rel="self"/>
   <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <link href="https://oynix.com/"/>
@@ -18,8 +18,8 @@
   
   <entry>
     <title>写了一个密码管理App：Keypulse</title>
-    <link href="https://oynix.com/2026/11/1dce2103bf8a/"/>
-    <id>https://oynix.com/2026/11/1dce2103bf8a/</id>
+    <link href="https://oynix.com/1dce2103bf8a/"/>
+    <id>https://oynix.com/1dce2103bf8a/</id>
     <published>2026-11-14T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.381Z</updated>
     
@@ -41,8 +41,8 @@
   
   <entry>
     <title>部署RustDesk服务端</title>
-    <link href="https://oynix.com/2026/11/60884fdc10bc/"/>
-    <id>https://oynix.com/2026/11/60884fdc10bc/</id>
+    <link href="https://oynix.com/60884fdc10bc/"/>
+    <id>https://oynix.com/60884fdc10bc/</id>
     <published>2026-11-08T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.380Z</updated>
     
@@ -68,8 +68,8 @@
   
   <entry>
     <title>解决Debian上Tailscale拦截所有DNS流量问题</title>
-    <link href="https://oynix.com/2026/11/71db783b6df2/"/>
-    <id>https://oynix.com/2026/11/71db783b6df2/</id>
+    <link href="https://oynix.com/71db783b6df2/"/>
+    <id>https://oynix.com/71db783b6df2/</id>
     <published>2026-11-01T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.382Z</updated>
     
@@ -93,8 +93,8 @@
   
   <entry>
     <title>使用certbot管理免费证书</title>
-    <link href="https://oynix.com/2026/10/10a7954d3fcf/"/>
-    <id>https://oynix.com/2026/10/10a7954d3fcf/</id>
+    <link href="https://oynix.com/10a7954d3fcf/"/>
+    <id>https://oynix.com/10a7954d3fcf/</id>
     <published>2026-10-18T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.378Z</updated>
     
@@ -116,8 +116,8 @@
   
   <entry>
     <title>通过Cloudflare部署博客</title>
-    <link href="https://oynix.com/2026/08/c08550ed68f7/"/>
-    <id>https://oynix.com/2026/08/c08550ed68f7/</id>
+    <link href="https://oynix.com/c08550ed68f7/"/>
+    <id>https://oynix.com/c08550ed68f7/</id>
     <published>2026-08-15T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.379Z</updated>
     
@@ -137,8 +137,8 @@
   
   <entry>
     <title>MacOS 上禁止应用自动更新</title>
-    <link href="https://oynix.com/2026/05/aeabe90473f3/"/>
-    <id>https://oynix.com/2026/05/aeabe90473f3/</id>
+    <link href="https://oynix.com/aeabe90473f3/"/>
+    <id>https://oynix.com/aeabe90473f3/</id>
     <published>2026-05-15T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.375Z</updated>
     
@@ -158,8 +158,8 @@
   
   <entry>
     <title>解决 MacOS 上 Tailscale 拦截所有 DNS 流量问题</title>
-    <link href="https://oynix.com/2026/04/b70662950966/"/>
-    <id>https://oynix.com/2026/04/b70662950966/</id>
+    <link href="https://oynix.com/b70662950966/"/>
+    <id>https://oynix.com/b70662950966/</id>
     <published>2026-04-18T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.377Z</updated>
     
@@ -181,8 +181,8 @@
   
   <entry>
     <title>在 ImmortalWrt 上配置 HomeProxy</title>
-    <link href="https://oynix.com/2026/04/77acdbe80043/"/>
-    <id>https://oynix.com/2026/04/77acdbe80043/</id>
+    <link href="https://oynix.com/77acdbe80043/"/>
+    <id>https://oynix.com/77acdbe80043/</id>
     <published>2026-04-11T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.374Z</updated>
     
@@ -207,8 +207,8 @@
   
   <entry>
     <title>在VPS上搭建代理节点</title>
-    <link href="https://oynix.com/2026/03/804ded9cc2a0/"/>
-    <id>https://oynix.com/2026/03/804ded9cc2a0/</id>
+    <link href="https://oynix.com/804ded9cc2a0/"/>
+    <id>https://oynix.com/804ded9cc2a0/</id>
     <published>2026-03-07T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.373Z</updated>
     
@@ -233,8 +233,8 @@
   
   <entry>
     <title>用IPv6远程访问家庭局域网中的Samba服务</title>
-    <link href="https://oynix.com/2025/11/c944ffa68903/"/>
-    <id>https://oynix.com/2025/11/c944ffa68903/</id>
+    <link href="https://oynix.com/c944ffa68903/"/>
+    <id>https://oynix.com/c944ffa68903/</id>
     <published>2025-11-16T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.371Z</updated>
     
@@ -256,8 +256,8 @@
   
   <entry>
     <title>NanoPi R5S 软路由：从零安装到常用服务部署</title>
-    <link href="https://oynix.com/2025/11/1a3001b9ade5/"/>
-    <id>https://oynix.com/2025/11/1a3001b9ade5/</id>
+    <link href="https://oynix.com/1a3001b9ade5/"/>
+    <id>https://oynix.com/1a3001b9ade5/</id>
     <published>2025-11-15T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.372Z</updated>
     
@@ -281,8 +281,8 @@
   
   <entry>
     <title>裁剪粒子系统</title>
-    <link href="https://oynix.com/2025/11/5f5af27a11fb/"/>
-    <id>https://oynix.com/2025/11/5f5af27a11fb/</id>
+    <link href="https://oynix.com/5f5af27a11fb/"/>
+    <id>https://oynix.com/5f5af27a11fb/</id>
     <published>2025-11-02T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.369Z</updated>
     
@@ -306,8 +306,8 @@
   
   <entry>
     <title>Asset的一生（二）</title>
-    <link href="https://oynix.com/2025/10/076f4db2b790/"/>
-    <id>https://oynix.com/2025/10/076f4db2b790/</id>
+    <link href="https://oynix.com/076f4db2b790/"/>
+    <id>https://oynix.com/076f4db2b790/</id>
     <published>2025-10-19T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.370Z</updated>
     
@@ -329,8 +329,8 @@
   
   <entry>
     <title>Asset的一生（一）</title>
-    <link href="https://oynix.com/2025/10/3b17f0e9cc5f/"/>
-    <id>https://oynix.com/2025/10/3b17f0e9cc5f/</id>
+    <link href="https://oynix.com/3b17f0e9cc5f/"/>
+    <id>https://oynix.com/3b17f0e9cc5f/</id>
     <published>2025-10-18T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.351Z</updated>
     
@@ -352,8 +352,8 @@
   
   <entry>
     <title>支持多种缩放模式的Unity图片组件 - ScaleImage</title>
-    <link href="https://oynix.com/2025/07/9b16008baea0/"/>
-    <id>https://oynix.com/2025/07/9b16008baea0/</id>
+    <link href="https://oynix.com/9b16008baea0/"/>
+    <id>https://oynix.com/9b16008baea0/</id>
     <published>2025-07-19T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.349Z</updated>
     
@@ -373,8 +373,8 @@
   
   <entry>
     <title>基于Backblaze和CloudFlare自建图床</title>
-    <link href="https://oynix.com/2024/07/9ebca2b86b72/"/>
-    <id>https://oynix.com/2024/07/9ebca2b86b72/</id>
+    <link href="https://oynix.com/9ebca2b86b72/"/>
+    <id>https://oynix.com/9ebca2b86b72/</id>
     <published>2024-07-20T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.350Z</updated>
     
@@ -396,8 +396,8 @@
   
   <entry>
     <title>使用CloudFlare解析多域名到同一地址</title>
-    <link href="https://oynix.com/2024/07/13d065586a3b/"/>
-    <id>https://oynix.com/2024/07/13d065586a3b/</id>
+    <link href="https://oynix.com/13d065586a3b/"/>
+    <id>https://oynix.com/13d065586a3b/</id>
     <published>2024-07-13T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.347Z</updated>
     
@@ -417,8 +417,8 @@
   
   <entry>
     <title>Unity Shader常用API总结</title>
-    <link href="https://oynix.com/2024/06/abac05b839aa/"/>
-    <id>https://oynix.com/2024/06/abac05b839aa/</id>
+    <link href="https://oynix.com/abac05b839aa/"/>
+    <id>https://oynix.com/abac05b839aa/</id>
     <published>2024-06-08T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.343Z</updated>
     
@@ -440,8 +440,8 @@
   
   <entry>
     <title>解决：aapt2 LoadedArsc.cpp:682] Unknown chunk type &#39;200&#39;问题</title>
-    <link href="https://oynix.com/2024/06/fa7099f2a585/"/>
-    <id>https://oynix.com/2024/06/fa7099f2a585/</id>
+    <link href="https://oynix.com/fa7099f2a585/"/>
+    <id>https://oynix.com/fa7099f2a585/</id>
     <published>2024-06-01T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.340Z</updated>
     
@@ -463,8 +463,8 @@
   
   <entry>
     <title>调整Mac顶部菜单栏图标间距</title>
-    <link href="https://oynix.com/2024/05/80196bd2d6d8/"/>
-    <id>https://oynix.com/2024/05/80196bd2d6d8/</id>
+    <link href="https://oynix.com/80196bd2d6d8/"/>
+    <id>https://oynix.com/80196bd2d6d8/</id>
     <published>2024-05-26T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.338Z</updated>
     
@@ -484,8 +484,8 @@
   
   <entry>
     <title>理解矩阵乘法</title>
-    <link href="https://oynix.com/2024/05/fb9c55582ea1/"/>
-    <id>https://oynix.com/2024/05/fb9c55582ea1/</id>
+    <link href="https://oynix.com/fb9c55582ea1/"/>
+    <id>https://oynix.com/fb9c55582ea1/</id>
     <published>2024-05-18T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.339Z</updated>
     
@@ -507,8 +507,8 @@
   
   <entry>
     <title>Unity基础纲要</title>
-    <link href="https://oynix.com/2024/05/c3c1723eef0a/"/>
-    <id>https://oynix.com/2024/05/c3c1723eef0a/</id>
+    <link href="https://oynix.com/c3c1723eef0a/"/>
+    <id>https://oynix.com/c3c1723eef0a/</id>
     <published>2024-05-15T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.345Z</updated>
     
@@ -530,8 +530,8 @@
   
   <entry>
     <title>如何在ClashX Pro上优雅地管理多个订阅服务</title>
-    <link href="https://oynix.com/2024/05/8af5ad586665/"/>
-    <id>https://oynix.com/2024/05/8af5ad586665/</id>
+    <link href="https://oynix.com/8af5ad586665/"/>
+    <id>https://oynix.com/8af5ad586665/</id>
     <published>2024-05-12T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.342Z</updated>
     
@@ -553,8 +553,8 @@
   
   <entry>
     <title>禁止nsurlsessiond偷跑流量</title>
-    <link href="https://oynix.com/2024/05/9e1b7252d9a6/"/>
-    <id>https://oynix.com/2024/05/9e1b7252d9a6/</id>
+    <link href="https://oynix.com/9e1b7252d9a6/"/>
+    <id>https://oynix.com/9e1b7252d9a6/</id>
     <published>2024-05-05T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.337Z</updated>
     
@@ -576,8 +576,8 @@
   
   <entry>
     <title>解决DisallowedUnityFramework问题</title>
-    <link href="https://oynix.com/2024/05/67f19ee5d550/"/>
-    <id>https://oynix.com/2024/05/67f19ee5d550/</id>
+    <link href="https://oynix.com/67f19ee5d550/"/>
+    <id>https://oynix.com/67f19ee5d550/</id>
     <published>2024-05-04T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.334Z</updated>
     
@@ -604,8 +604,8 @@
   
   <entry>
     <title>使用非绑定版本的Gradle自动编译UnityEditor导出的Android工程</title>
-    <link href="https://oynix.com/2024/04/9098ecdaa243/"/>
-    <id>https://oynix.com/2024/04/9098ecdaa243/</id>
+    <link href="https://oynix.com/9098ecdaa243/"/>
+    <id>https://oynix.com/9098ecdaa243/</id>
     <published>2024-04-20T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.333Z</updated>
     
@@ -625,8 +625,8 @@
   
   <entry>
     <title>MacOS输入法输出当前时间</title>
-    <link href="https://oynix.com/2024/03/168b4c071736/"/>
-    <id>https://oynix.com/2024/03/168b4c071736/</id>
+    <link href="https://oynix.com/168b4c071736/"/>
+    <id>https://oynix.com/168b4c071736/</id>
     <published>2024-03-17T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.330Z</updated>
     
@@ -647,8 +647,8 @@
   
   <entry>
     <title>Unity截图功能</title>
-    <link href="https://oynix.com/2024/03/be7f59aff3b8/"/>
-    <id>https://oynix.com/2024/03/be7f59aff3b8/</id>
+    <link href="https://oynix.com/be7f59aff3b8/"/>
+    <id>https://oynix.com/be7f59aff3b8/</id>
     <published>2024-03-16T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.336Z</updated>
     
@@ -668,8 +668,8 @@
   
   <entry>
     <title>Unity调整UGUI和粒子系统显示的层级</title>
-    <link href="https://oynix.com/2024/03/95f75d75dfdf/"/>
-    <id>https://oynix.com/2024/03/95f75d75dfdf/</id>
+    <link href="https://oynix.com/95f75d75dfdf/"/>
+    <id>https://oynix.com/95f75d75dfdf/</id>
     <published>2024-03-09T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.328Z</updated>
     
@@ -689,8 +689,8 @@
   
   <entry>
     <title>Unity的内存优化</title>
-    <link href="https://oynix.com/2024/03/8d7af1606e67/"/>
-    <id>https://oynix.com/2024/03/8d7af1606e67/</id>
+    <link href="https://oynix.com/8d7af1606e67/"/>
+    <id>https://oynix.com/8d7af1606e67/</id>
     <published>2024-03-02T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.331Z</updated>
     
@@ -710,8 +710,8 @@
   
   <entry>
     <title>Unity中AudioClip的导入设置</title>
-    <link href="https://oynix.com/2024/02/1e78fb0fc52b/"/>
-    <id>https://oynix.com/2024/02/1e78fb0fc52b/</id>
+    <link href="https://oynix.com/1e78fb0fc52b/"/>
+    <id>https://oynix.com/1e78fb0fc52b/</id>
     <published>2024-02-28T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.329Z</updated>
     
@@ -731,8 +731,8 @@
   
   <entry>
     <title>Unity导出XCode Workspace项目</title>
-    <link href="https://oynix.com/2024/02/634010e2a2fb/"/>
-    <id>https://oynix.com/2024/02/634010e2a2fb/</id>
+    <link href="https://oynix.com/634010e2a2fb/"/>
+    <id>https://oynix.com/634010e2a2fb/</id>
     <published>2024-02-24T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.326Z</updated>
     
@@ -756,8 +756,8 @@
   
   <entry>
     <title>CSharp使用代码在新Terminal窗口执行命令</title>
-    <link href="https://oynix.com/2024/02/e0d6075deeb3/"/>
-    <id>https://oynix.com/2024/02/e0d6075deeb3/</id>
+    <link href="https://oynix.com/e0d6075deeb3/"/>
+    <id>https://oynix.com/e0d6075deeb3/</id>
     <published>2024-02-24T12:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.326Z</updated>
     
@@ -779,8 +779,8 @@
   
   <entry>
     <title>在代码中通过MSBuild编译CSharp项目</title>
-    <link href="https://oynix.com/2024/02/c47887e5b021/"/>
-    <id>https://oynix.com/2024/02/c47887e5b021/</id>
+    <link href="https://oynix.com/c47887e5b021/"/>
+    <id>https://oynix.com/c47887e5b021/</id>
     <published>2024-02-17T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.325Z</updated>
     
@@ -802,8 +802,8 @@
   
   <entry>
     <title>快速排序</title>
-    <link href="https://oynix.com/2024/02/389a65957e41/"/>
-    <id>https://oynix.com/2024/02/389a65957e41/</id>
+    <link href="https://oynix.com/389a65957e41/"/>
+    <id>https://oynix.com/389a65957e41/</id>
     <published>2024-02-01T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.324Z</updated>
     
@@ -823,8 +823,8 @@
   
   <entry>
     <title>DateTime的DateTimeKind参数</title>
-    <link href="https://oynix.com/2024/01/d426654a2b3e/"/>
-    <id>https://oynix.com/2024/01/d426654a2b3e/</id>
+    <link href="https://oynix.com/d426654a2b3e/"/>
+    <id>https://oynix.com/d426654a2b3e/</id>
     <published>2024-01-27T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.321Z</updated>
     
@@ -844,8 +844,8 @@
   
   <entry>
     <title>XmlDocument里的NamespaceURI</title>
-    <link href="https://oynix.com/2024/01/1fca82f97779/"/>
-    <id>https://oynix.com/2024/01/1fca82f97779/</id>
+    <link href="https://oynix.com/1fca82f97779/"/>
+    <id>https://oynix.com/1fca82f97779/</id>
     <published>2024-01-20T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.319Z</updated>
     
@@ -867,8 +867,8 @@
   
   <entry>
     <title>关于CRLF和LF的问题</title>
-    <link href="https://oynix.com/2024/01/cd00c2893b3c/"/>
-    <id>https://oynix.com/2024/01/cd00c2893b3c/</id>
+    <link href="https://oynix.com/cd00c2893b3c/"/>
+    <id>https://oynix.com/cd00c2893b3c/</id>
     <published>2024-01-13T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.318Z</updated>
     
@@ -888,8 +888,8 @@
   
   <entry>
     <title>Unity使用VideoPlayer</title>
-    <link href="https://oynix.com/2023/11/aacc07153e25/"/>
-    <id>https://oynix.com/2023/11/aacc07153e25/</id>
+    <link href="https://oynix.com/aacc07153e25/"/>
+    <id>https://oynix.com/aacc07153e25/</id>
     <published>2023-11-27T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.320Z</updated>
     
@@ -910,8 +910,8 @@
   
   <entry>
     <title>StaggeredAdapter列表适配器</title>
-    <link href="https://oynix.com/2023/11/e288442792d6/"/>
-    <id>https://oynix.com/2023/11/e288442792d6/</id>
+    <link href="https://oynix.com/e288442792d6/"/>
+    <id>https://oynix.com/e288442792d6/</id>
     <published>2023-11-17T13:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.317Z</updated>
     
@@ -931,8 +931,8 @@
   
   <entry>
     <title>UnityEditor版本升级注意事项</title>
-    <link href="https://oynix.com/2023/08/04648d3461d3/"/>
-    <id>https://oynix.com/2023/08/04648d3461d3/</id>
+    <link href="https://oynix.com/04648d3461d3/"/>
+    <id>https://oynix.com/04648d3461d3/</id>
     <published>2023-08-26T03:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.322Z</updated>
     
@@ -952,8 +952,8 @@
   
   <entry>
     <title>CloudFlare免费加速GithubPages</title>
-    <link href="https://oynix.com/2023/08/46171706eb65/"/>
-    <id>https://oynix.com/2023/08/46171706eb65/</id>
+    <link href="https://oynix.com/46171706eb65/"/>
+    <id>https://oynix.com/46171706eb65/</id>
     <published>2023-08-13T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.315Z</updated>
     
@@ -976,8 +976,8 @@
   
   <entry>
     <title>Unity一键导出和打包的辅助工具</title>
-    <link href="https://oynix.com/2023/07/147fd5ec7e49/"/>
-    <id>https://oynix.com/2023/07/147fd5ec7e49/</id>
+    <link href="https://oynix.com/147fd5ec7e49/"/>
+    <id>https://oynix.com/147fd5ec7e49/</id>
     <published>2023-07-02T09:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.311Z</updated>
     
@@ -999,8 +999,8 @@
   
   <entry>
     <title>MacOS直接安装pkg文件</title>
-    <link href="https://oynix.com/2023/06/2e2e22a9c548/"/>
-    <id>https://oynix.com/2023/06/2e2e22a9c548/</id>
+    <link href="https://oynix.com/2e2e22a9c548/"/>
+    <id>https://oynix.com/2e2e22a9c548/</id>
     <published>2023-06-30T09:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.311Z</updated>
     
@@ -1020,8 +1020,8 @@
   
   <entry>
     <title>Unity中处理多平台的Deep Link</title>
-    <link href="https://oynix.com/2023/06/3ab8ef24552d/"/>
-    <id>https://oynix.com/2023/06/3ab8ef24552d/</id>
+    <link href="https://oynix.com/3ab8ef24552d/"/>
+    <id>https://oynix.com/3ab8ef24552d/</id>
     <published>2023-06-28T13:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.313Z</updated>
     
@@ -1048,8 +1048,8 @@
   
   <entry>
     <title>如何在一个设备上配置多个git ssh key</title>
-    <link href="https://oynix.com/2023/06/259f429ddfb0/"/>
-    <id>https://oynix.com/2023/06/259f429ddfb0/</id>
+    <link href="https://oynix.com/259f429ddfb0/"/>
+    <id>https://oynix.com/259f429ddfb0/</id>
     <published>2023-06-24T14:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.306Z</updated>
     
@@ -1072,8 +1072,8 @@
   
   <entry>
     <title>微信公众号接入ChatGPT</title>
-    <link href="https://oynix.com/2023/06/1e82fb7532f5/"/>
-    <id>https://oynix.com/2023/06/1e82fb7532f5/</id>
+    <link href="https://oynix.com/1e82fb7532f5/"/>
+    <id>https://oynix.com/1e82fb7532f5/</id>
     <published>2023-06-24T02:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.310Z</updated>
     
@@ -1097,8 +1097,8 @@
   
   <entry>
     <title>Unity Canvas的3种Render Mode</title>
-    <link href="https://oynix.com/2023/06/ceef9634c68d/"/>
-    <id>https://oynix.com/2023/06/ceef9634c68d/</id>
+    <link href="https://oynix.com/ceef9634c68d/"/>
+    <id>https://oynix.com/ceef9634c68d/</id>
     <published>2023-06-23T15:17:32.000Z</published>
     <updated>2026-12-17T07:37:37.304Z</updated>
     
@@ -1120,8 +1120,8 @@
   
   <entry>
     <title>解决CleanMyMac一直弹窗让输密码问题</title>
-    <link href="https://oynix.com/2023/06/9109419df2ac/"/>
-    <id>https://oynix.com/2023/06/9109419df2ac/</id>
+    <link href="https://oynix.com/9109419df2ac/"/>
+    <id>https://oynix.com/9109419df2ac/</id>
     <published>2023-06-22T05:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.302Z</updated>
     
@@ -1143,8 +1143,8 @@
   
   <entry>
     <title>关于Addressables分组</title>
-    <link href="https://oynix.com/2023/06/ba689e5e1c9c/"/>
-    <id>https://oynix.com/2023/06/ba689e5e1c9c/</id>
+    <link href="https://oynix.com/ba689e5e1c9c/"/>
+    <id>https://oynix.com/ba689e5e1c9c/</id>
     <published>2023-06-20T13:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.307Z</updated>
     
@@ -1166,8 +1166,8 @@
   
   <entry>
     <title>Unity接入ILRuntime和使用</title>
-    <link href="https://oynix.com/2023/06/da23d74be8e6/"/>
-    <id>https://oynix.com/2023/06/da23d74be8e6/</id>
+    <link href="https://oynix.com/da23d74be8e6/"/>
+    <id>https://oynix.com/da23d74be8e6/</id>
     <published>2023-06-17T10:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.301Z</updated>
     
@@ -1189,8 +1189,8 @@
   
   <entry>
     <title>Clash下禁止域名出站</title>
-    <link href="https://oynix.com/2023/05/8e6c3dc2f5b4/"/>
-    <id>https://oynix.com/2023/05/8e6c3dc2f5b4/</id>
+    <link href="https://oynix.com/8e6c3dc2f5b4/"/>
+    <id>https://oynix.com/8e6c3dc2f5b4/</id>
     <published>2023-05-26T00:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.298Z</updated>
     
@@ -1212,8 +1212,8 @@
   
   <entry>
     <title>PyPDF2中关于EOF问题</title>
-    <link href="https://oynix.com/2023/05/23d18905bbb6/"/>
-    <id>https://oynix.com/2023/05/23d18905bbb6/</id>
+    <link href="https://oynix.com/23d18905bbb6/"/>
+    <id>https://oynix.com/23d18905bbb6/</id>
     <published>2023-05-21T12:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.308Z</updated>
     
@@ -1235,8 +1235,8 @@
   
   <entry>
     <title>Unity Addressables 的使用</title>
-    <link href="https://oynix.com/2023/02/746a488dd815/"/>
-    <id>https://oynix.com/2023/02/746a488dd815/</id>
+    <link href="https://oynix.com/746a488dd815/"/>
+    <id>https://oynix.com/746a488dd815/</id>
     <published>2023-02-20T10:57:32.000Z</published>
     <updated>2026-12-17T07:37:37.300Z</updated>
     
@@ -1258,8 +1258,8 @@
   
   <entry>
     <title>Git撤销文件修改</title>
-    <link href="https://oynix.com/2023/02/f69d9a8a88f7/"/>
-    <id>https://oynix.com/2023/02/f69d9a8a88f7/</id>
+    <link href="https://oynix.com/f69d9a8a88f7/"/>
+    <id>https://oynix.com/f69d9a8a88f7/</id>
     <published>2023-02-18T06:09:29.000Z</published>
     <updated>2026-12-17T07:37:37.297Z</updated>
     
@@ -1279,8 +1279,8 @@
   
   <entry>
     <title>Leetcode1 两数之和</title>
-    <link href="https://oynix.com/2022/11/4d7787912d0e/"/>
-    <id>https://oynix.com/2022/11/4d7787912d0e/</id>
+    <link href="https://oynix.com/4d7787912d0e/"/>
+    <id>https://oynix.com/4d7787912d0e/</id>
     <published>2022-11-09T06:54:30.000Z</published>
     <updated>2026-12-17T07:37:37.295Z</updated>
     
@@ -1302,8 +1302,8 @@
   
   <entry>
     <title>MacOS上关于mds_stores进程失控问题</title>
-    <link href="https://oynix.com/2022/08/ff70bc52f6f1/"/>
-    <id>https://oynix.com/2022/08/ff70bc52f6f1/</id>
+    <link href="https://oynix.com/ff70bc52f6f1/"/>
+    <id>https://oynix.com/ff70bc52f6f1/</id>
     <published>2022-08-15T02:26:19.000Z</published>
     <updated>2026-12-17T07:37:37.295Z</updated>
     
@@ -1323,8 +1323,8 @@
   
   <entry>
     <title>PropertyValuesHolder动画</title>
-    <link href="https://oynix.com/2022/08/0d756bb512d6/"/>
-    <id>https://oynix.com/2022/08/0d756bb512d6/</id>
+    <link href="https://oynix.com/0d756bb512d6/"/>
+    <id>https://oynix.com/0d756bb512d6/</id>
     <published>2022-08-13T05:26:43.000Z</published>
     <updated>2026-12-17T07:37:37.294Z</updated>
     
@@ -1344,8 +1344,8 @@
   
   <entry>
     <title>Android自定义View</title>
-    <link href="https://oynix.com/2022/08/ea9fa0ecc1ab/"/>
-    <id>https://oynix.com/2022/08/ea9fa0ecc1ab/</id>
+    <link href="https://oynix.com/ea9fa0ecc1ab/"/>
+    <id>https://oynix.com/ea9fa0ecc1ab/</id>
     <published>2022-08-12T14:32:26.000Z</published>
     <updated>2026-12-17T07:37:37.293Z</updated>
     
@@ -1365,8 +1365,8 @@
   
   <entry>
     <title>File.listFiles()返回null的问题</title>
-    <link href="https://oynix.com/2022/08/07d52a8ad8ea/"/>
-    <id>https://oynix.com/2022/08/07d52a8ad8ea/</id>
+    <link href="https://oynix.com/07d52a8ad8ea/"/>
+    <id>https://oynix.com/07d52a8ad8ea/</id>
     <published>2022-08-11T01:55:28.000Z</published>
     <updated>2026-12-17T07:37:37.293Z</updated>
     
@@ -1388,8 +1388,8 @@
   
   <entry>
     <title>adb安装xapk</title>
-    <link href="https://oynix.com/2022/08/05ff3c086eb9/"/>
-    <id>https://oynix.com/2022/08/05ff3c086eb9/</id>
+    <link href="https://oynix.com/05ff3c086eb9/"/>
+    <id>https://oynix.com/05ff3c086eb9/</id>
     <published>2022-08-10T11:04:42.000Z</published>
     <updated>2026-12-17T07:37:37.291Z</updated>
     
@@ -1413,8 +1413,8 @@
   
   <entry>
     <title>Shell相关汇总</title>
-    <link href="https://oynix.com/2022/08/8d305fafd271/"/>
-    <id>https://oynix.com/2022/08/8d305fafd271/</id>
+    <link href="https://oynix.com/8d305fafd271/"/>
+    <id>https://oynix.com/8d305fafd271/</id>
     <published>2022-08-08T23:41:45.000Z</published>
     <updated>2026-12-17T07:37:37.291Z</updated>
     
@@ -1436,8 +1436,8 @@
   
   <entry>
     <title>Android工具类产品方法汇总</title>
-    <link href="https://oynix.com/2022/08/9572fa288aa3/"/>
-    <id>https://oynix.com/2022/08/9572fa288aa3/</id>
+    <link href="https://oynix.com/9572fa288aa3/"/>
+    <id>https://oynix.com/9572fa288aa3/</id>
     <published>2022-08-05T02:33:17.000Z</published>
     <updated>2026-12-17T07:37:37.293Z</updated>
     
@@ -1457,8 +1457,8 @@
   
   <entry>
     <title>Linux配置Android打包环境</title>
-    <link href="https://oynix.com/2022/07/06840e78224e/"/>
-    <id>https://oynix.com/2022/07/06840e78224e/</id>
+    <link href="https://oynix.com/06840e78224e/"/>
+    <id>https://oynix.com/06840e78224e/</id>
     <published>2022-07-16T16:25:19.000Z</published>
     <updated>2026-12-17T07:37:37.291Z</updated>
     
@@ -1480,8 +1480,8 @@
   
   <entry>
     <title>AWS Lambda + API Gateway 搭建全流程</title>
-    <link href="https://oynix.com/2022/07/b3dc6ccd3531/"/>
-    <id>https://oynix.com/2022/07/b3dc6ccd3531/</id>
+    <link href="https://oynix.com/b3dc6ccd3531/"/>
+    <id>https://oynix.com/b3dc6ccd3531/</id>
     <published>2022-07-16T03:29:37.000Z</published>
     <updated>2026-12-17T07:37:37.292Z</updated>
     
@@ -1505,8 +1505,8 @@
   
   <entry>
     <title>网络是怎样连接的</title>
-    <link href="https://oynix.com/2022/05/59bdca15c1ab/"/>
-    <id>https://oynix.com/2022/05/59bdca15c1ab/</id>
+    <link href="https://oynix.com/59bdca15c1ab/"/>
+    <id>https://oynix.com/59bdca15c1ab/</id>
     <published>2022-05-25T11:10:30.000Z</published>
     <updated>2026-12-17T07:37:37.290Z</updated>
     
@@ -1528,8 +1528,8 @@
   
   <entry>
     <title>xargs 命令</title>
-    <link href="https://oynix.com/2022/05/29a89e1de21a/"/>
-    <id>https://oynix.com/2022/05/29a89e1de21a/</id>
+    <link href="https://oynix.com/29a89e1de21a/"/>
+    <id>https://oynix.com/29a89e1de21a/</id>
     <published>2022-05-17T12:38:32.000Z</published>
     <updated>2026-12-17T07:37:37.288Z</updated>
     
@@ -1551,8 +1551,8 @@
   
   <entry>
     <title>URL编码与解码</title>
-    <link href="https://oynix.com/2022/05/c8402f1ad2bc/"/>
-    <id>https://oynix.com/2022/05/c8402f1ad2bc/</id>
+    <link href="https://oynix.com/c8402f1ad2bc/"/>
+    <id>https://oynix.com/c8402f1ad2bc/</id>
     <published>2022-05-17T11:53:36.000Z</published>
     <updated>2026-12-17T07:37:37.289Z</updated>
     
@@ -1572,8 +1572,8 @@
   
   <entry>
     <title>修改shell输出字体颜色</title>
-    <link href="https://oynix.com/2022/05/762ef30da28d/"/>
-    <id>https://oynix.com/2022/05/762ef30da28d/</id>
+    <link href="https://oynix.com/762ef30da28d/"/>
+    <id>https://oynix.com/762ef30da28d/</id>
     <published>2022-05-17T11:18:25.000Z</published>
     <updated>2026-12-17T07:37:37.288Z</updated>
     
@@ -1595,8 +1595,8 @@
   
   <entry>
     <title>shell tr命令</title>
-    <link href="https://oynix.com/2022/05/4db3067484b9/"/>
-    <id>https://oynix.com/2022/05/4db3067484b9/</id>
+    <link href="https://oynix.com/4db3067484b9/"/>
+    <id>https://oynix.com/4db3067484b9/</id>
     <published>2022-05-17T10:44:16.000Z</published>
     <updated>2026-12-17T07:37:37.289Z</updated>
     
@@ -1618,8 +1618,8 @@
   
   <entry>
     <title>sed命令</title>
-    <link href="https://oynix.com/2022/05/4ead947635ec/"/>
-    <id>https://oynix.com/2022/05/4ead947635ec/</id>
+    <link href="https://oynix.com/4ead947635ec/"/>
+    <id>https://oynix.com/4ead947635ec/</id>
     <published>2022-05-16T13:15:27.000Z</published>
     <updated>2022-05-18T03:37:59.000Z</updated>
     
@@ -1641,8 +1641,8 @@
   
   <entry>
     <title>shell多进程并发</title>
-    <link href="https://oynix.com/2022/05/b5dfca80ccdc/"/>
-    <id>https://oynix.com/2022/05/b5dfca80ccdc/</id>
+    <link href="https://oynix.com/b5dfca80ccdc/"/>
+    <id>https://oynix.com/b5dfca80ccdc/</id>
     <published>2022-05-11T09:25:17.000Z</published>
     <updated>2026-12-17T07:37:37.285Z</updated>
     
@@ -1664,8 +1664,8 @@
   
   <entry>
     <title>极简爬虫ons.ooo</title>
-    <link href="https://oynix.com/2022/05/d12c8c8873b9/"/>
-    <id>https://oynix.com/2022/05/d12c8c8873b9/</id>
+    <link href="https://oynix.com/d12c8c8873b9/"/>
+    <id>https://oynix.com/d12c8c8873b9/</id>
     <published>2022-05-11T03:11:47.000Z</published>
     <updated>2026-12-17T07:37:37.287Z</updated>
     
@@ -1685,8 +1685,8 @@
   
   <entry>
     <title>JetBrains证书服务器</title>
-    <link href="https://oynix.com/2022/05/e530fd32e706/"/>
-    <id>https://oynix.com/2022/05/e530fd32e706/</id>
+    <link href="https://oynix.com/e530fd32e706/"/>
+    <id>https://oynix.com/e530fd32e706/</id>
     <published>2022-05-09T14:13:01.000Z</published>
     <updated>2026-12-17T07:37:37.284Z</updated>
     
@@ -1706,8 +1706,8 @@
   
   <entry>
     <title>Android存储文件路径汇总</title>
-    <link href="https://oynix.com/2022/05/d92796c6f991/"/>
-    <id>https://oynix.com/2022/05/d92796c6f991/</id>
+    <link href="https://oynix.com/d92796c6f991/"/>
+    <id>https://oynix.com/d92796c6f991/</id>
     <published>2022-05-06T14:10:56.000Z</published>
     <updated>2026-12-17T07:37:37.286Z</updated>
     
@@ -1727,8 +1727,8 @@
   
   <entry>
     <title>SharedFlow和StateFlow</title>
-    <link href="https://oynix.com/2022/05/c6c8e621c68d/"/>
-    <id>https://oynix.com/2022/05/c6c8e621c68d/</id>
+    <link href="https://oynix.com/c6c8e621c68d/"/>
+    <id>https://oynix.com/c6c8e621c68d/</id>
     <published>2022-05-04T04:25:47.000Z</published>
     <updated>2026-12-17T07:37:37.284Z</updated>
     
@@ -1752,8 +1752,8 @@
   
   <entry>
     <title>Kotlin的Channel</title>
-    <link href="https://oynix.com/2022/05/73d35e73cb4b/"/>
-    <id>https://oynix.com/2022/05/73d35e73cb4b/</id>
+    <link href="https://oynix.com/73d35e73cb4b/"/>
+    <id>https://oynix.com/73d35e73cb4b/</id>
     <published>2022-05-04T01:12:29.000Z</published>
     <updated>2026-12-17T07:37:37.283Z</updated>
     
@@ -1775,8 +1775,8 @@
   
   <entry>
     <title>Kotlin Flow</title>
-    <link href="https://oynix.com/2022/05/7c7d27d1e028/"/>
-    <id>https://oynix.com/2022/05/7c7d27d1e028/</id>
+    <link href="https://oynix.com/7c7d27d1e028/"/>
+    <id>https://oynix.com/7c7d27d1e028/</id>
     <published>2022-05-03T10:33:33.000Z</published>
     <updated>2026-12-17T07:37:37.282Z</updated>
     
@@ -1798,8 +1798,8 @@
   
   <entry>
     <title>Retrofit使用</title>
-    <link href="https://oynix.com/2022/05/bc84547e2f8f/"/>
-    <id>https://oynix.com/2022/05/bc84547e2f8f/</id>
+    <link href="https://oynix.com/bc84547e2f8f/"/>
+    <id>https://oynix.com/bc84547e2f8f/</id>
     <published>2022-05-02T05:12:43.000Z</published>
     <updated>2026-12-17T07:37:37.282Z</updated>
     
@@ -1821,8 +1821,8 @@
   
   <entry>
     <title>OkHttp使用</title>
-    <link href="https://oynix.com/2022/05/00848bfa0634/"/>
-    <id>https://oynix.com/2022/05/00848bfa0634/</id>
+    <link href="https://oynix.com/00848bfa0634/"/>
+    <id>https://oynix.com/00848bfa0634/</id>
     <published>2022-05-01T06:24:58.000Z</published>
     <updated>2026-12-17T07:37:37.281Z</updated>
     
@@ -1844,8 +1844,8 @@
   
   <entry>
     <title>Kotlin之属性代理</title>
-    <link href="https://oynix.com/2022/05/e6c09fe4c2de/"/>
-    <id>https://oynix.com/2022/05/e6c09fe4c2de/</id>
+    <link href="https://oynix.com/e6c09fe4c2de/"/>
+    <id>https://oynix.com/e6c09fe4c2de/</id>
     <published>2022-04-30T16:07:08.000Z</published>
     <updated>2026-12-17T07:37:37.280Z</updated>
     
@@ -1867,8 +1867,8 @@
   
   <entry>
     <title>LeakCanary分析</title>
-    <link href="https://oynix.com/2022/04/af8dbc800f86/"/>
-    <id>https://oynix.com/2022/04/af8dbc800f86/</id>
+    <link href="https://oynix.com/af8dbc800f86/"/>
+    <id>https://oynix.com/af8dbc800f86/</id>
     <published>2022-04-30T15:14:18.000Z</published>
     <updated>2026-12-17T07:37:37.281Z</updated>
     
@@ -1888,8 +1888,8 @@
   
   <entry>
     <title>Linux命令--tee</title>
-    <link href="https://oynix.com/2022/04/f44b08c2e67e/"/>
-    <id>https://oynix.com/2022/04/f44b08c2e67e/</id>
+    <link href="https://oynix.com/f44b08c2e67e/"/>
+    <id>https://oynix.com/f44b08c2e67e/</id>
     <published>2022-04-30T08:43:32.000Z</published>
     <updated>2026-12-17T07:37:37.280Z</updated>
     
@@ -1911,8 +1911,8 @@
   
   <entry>
     <title>Android WebView使用</title>
-    <link href="https://oynix.com/2022/04/fdc247989967/"/>
-    <id>https://oynix.com/2022/04/fdc247989967/</id>
+    <link href="https://oynix.com/fdc247989967/"/>
+    <id>https://oynix.com/fdc247989967/</id>
     <published>2022-04-28T03:45:06.000Z</published>
     <updated>2026-12-17T07:37:37.279Z</updated>
     
@@ -1934,8 +1934,8 @@
   
   <entry>
     <title>SurfaceView的使用</title>
-    <link href="https://oynix.com/2022/04/7d919f167132/"/>
-    <id>https://oynix.com/2022/04/7d919f167132/</id>
+    <link href="https://oynix.com/7d919f167132/"/>
+    <id>https://oynix.com/7d919f167132/</id>
     <published>2022-04-27T13:33:45.000Z</published>
     <updated>2026-12-17T07:37:37.279Z</updated>
     
@@ -1957,8 +1957,8 @@
   
   <entry>
     <title>shell字符串操作</title>
-    <link href="https://oynix.com/2022/04/ff5ca87b121e/"/>
-    <id>https://oynix.com/2022/04/ff5ca87b121e/</id>
+    <link href="https://oynix.com/ff5ca87b121e/"/>
+    <id>https://oynix.com/ff5ca87b121e/</id>
     <published>2022-04-25T14:11:54.000Z</published>
     <updated>2026-12-17T07:37:37.281Z</updated>
     
@@ -1980,8 +1980,8 @@
   
   <entry>
     <title>vim常用命令</title>
-    <link href="https://oynix.com/2022/04/ed69ccf8e1eb/"/>
-    <id>https://oynix.com/2022/04/ed69ccf8e1eb/</id>
+    <link href="https://oynix.com/ed69ccf8e1eb/"/>
+    <id>https://oynix.com/ed69ccf8e1eb/</id>
     <published>2022-04-23T14:45:47.000Z</published>
     <updated>2026-12-17T07:37:37.279Z</updated>
     
@@ -2003,8 +2003,8 @@
   
   <entry>
     <title>Android之从桌面启动应用全过程</title>
-    <link href="https://oynix.com/2022/04/1b49758d3a97/"/>
-    <id>https://oynix.com/2022/04/1b49758d3a97/</id>
+    <link href="https://oynix.com/1b49758d3a97/"/>
+    <id>https://oynix.com/1b49758d3a97/</id>
     <published>2022-04-22T13:02:44.000Z</published>
     <updated>2026-12-17T07:37:37.284Z</updated>
     
@@ -2024,8 +2024,8 @@
   
   <entry>
     <title>解决Android ViewBinding爆红</title>
-    <link href="https://oynix.com/2022/04/d5217b2a959b/"/>
-    <id>https://oynix.com/2022/04/d5217b2a959b/</id>
+    <link href="https://oynix.com/d5217b2a959b/"/>
+    <id>https://oynix.com/d5217b2a959b/</id>
     <published>2022-04-21T09:06:01.000Z</published>
     <updated>2026-12-17T07:37:37.278Z</updated>
     
@@ -2045,8 +2045,8 @@
   
   <entry>
     <title>Kotlin的inline，noinline，crossline</title>
-    <link href="https://oynix.com/2022/04/db78d37c58ab/"/>
-    <id>https://oynix.com/2022/04/db78d37c58ab/</id>
+    <link href="https://oynix.com/db78d37c58ab/"/>
+    <id>https://oynix.com/db78d37c58ab/</id>
     <published>2022-04-20T17:13:31.000Z</published>
     <updated>2026-12-17T07:37:37.278Z</updated>
     
@@ -2066,8 +2066,8 @@
   
   <entry>
     <title>Java和Kotlin的范型</title>
-    <link href="https://oynix.com/2022/04/a59fca43ac2f/"/>
-    <id>https://oynix.com/2022/04/a59fca43ac2f/</id>
+    <link href="https://oynix.com/a59fca43ac2f/"/>
+    <id>https://oynix.com/a59fca43ac2f/</id>
     <published>2022-04-19T15:29:16.000Z</published>
     <updated>2026-12-17T07:37:37.278Z</updated>
     
@@ -2089,8 +2089,8 @@
   
   <entry>
     <title>Kotlin的KClass，Java的Class</title>
-    <link href="https://oynix.com/2022/04/cf0bb291ed6f/"/>
-    <id>https://oynix.com/2022/04/cf0bb291ed6f/</id>
+    <link href="https://oynix.com/cf0bb291ed6f/"/>
+    <id>https://oynix.com/cf0bb291ed6f/</id>
     <published>2022-04-18T04:46:33.000Z</published>
     <updated>2026-12-17T07:37:37.277Z</updated>
     
@@ -2114,8 +2114,8 @@
   
   <entry>
     <title>TCP介绍</title>
-    <link href="https://oynix.com/2022/04/6ebf82e50b22/"/>
-    <id>https://oynix.com/2022/04/6ebf82e50b22/</id>
+    <link href="https://oynix.com/6ebf82e50b22/"/>
+    <id>https://oynix.com/6ebf82e50b22/</id>
     <published>2022-04-17T13:28:01.000Z</published>
     <updated>2026-12-17T07:37:37.276Z</updated>
     
@@ -2135,8 +2135,8 @@
   
   <entry>
     <title>正则环视</title>
-    <link href="https://oynix.com/2022/04/5a42b1e87487/"/>
-    <id>https://oynix.com/2022/04/5a42b1e87487/</id>
+    <link href="https://oynix.com/5a42b1e87487/"/>
+    <id>https://oynix.com/5a42b1e87487/</id>
     <published>2022-04-17T11:47:59.000Z</published>
     <updated>2026-12-17T07:37:37.286Z</updated>
     
@@ -2156,8 +2156,8 @@
   
   <entry>
     <title>Android之ConstraintLayout</title>
-    <link href="https://oynix.com/2022/04/f9b981637aaf/"/>
-    <id>https://oynix.com/2022/04/f9b981637aaf/</id>
+    <link href="https://oynix.com/f9b981637aaf/"/>
+    <id>https://oynix.com/f9b981637aaf/</id>
     <published>2022-04-17T09:22:55.000Z</published>
     <updated>2026-12-17T07:37:37.285Z</updated>
     
@@ -2179,8 +2179,8 @@
   
   <entry>
     <title>清理MacOS</title>
-    <link href="https://oynix.com/2022/04/7dd9c2fda1db/"/>
-    <id>https://oynix.com/2022/04/7dd9c2fda1db/</id>
+    <link href="https://oynix.com/7dd9c2fda1db/"/>
+    <id>https://oynix.com/7dd9c2fda1db/</id>
     <published>2022-04-17T08:27:12.000Z</published>
     <updated>2026-12-17T07:37:37.277Z</updated>
     
@@ -2200,8 +2200,8 @@
   
   <entry>
     <title>Hexo+Next主题配置</title>
-    <link href="https://oynix.com/2022/04/418a1812996e/"/>
-    <id>https://oynix.com/2022/04/418a1812996e/</id>
+    <link href="https://oynix.com/418a1812996e/"/>
+    <id>https://oynix.com/418a1812996e/</id>
     <published>2022-04-15T15:44:12.000Z</published>
     <updated>2026-12-17T07:37:37.276Z</updated>
     
@@ -2223,8 +2223,8 @@
   
   <entry>
     <title>Android之FileProvider</title>
-    <link href="https://oynix.com/2022/04/5a1944b34d5b/"/>
-    <id>https://oynix.com/2022/04/5a1944b34d5b/</id>
+    <link href="https://oynix.com/5a1944b34d5b/"/>
+    <id>https://oynix.com/5a1944b34d5b/</id>
     <published>2022-04-15T13:39:59.000Z</published>
     <updated>2026-12-17T07:37:37.276Z</updated>
     
@@ -2246,8 +2246,8 @@
   
   <entry>
     <title>Java之synchronized关键字</title>
-    <link href="https://oynix.com/2022/04/b6a48f964362/"/>
-    <id>https://oynix.com/2022/04/b6a48f964362/</id>
+    <link href="https://oynix.com/b6a48f964362/"/>
+    <id>https://oynix.com/b6a48f964362/</id>
     <published>2022-04-14T15:03:51.000Z</published>
     <updated>2026-12-17T07:37:37.274Z</updated>
     
@@ -2269,8 +2269,8 @@
   
   <entry>
     <title>DialogFragment的onViewCreated未调用问题</title>
-    <link href="https://oynix.com/2022/04/3681fc671c81/"/>
-    <id>https://oynix.com/2022/04/3681fc671c81/</id>
+    <link href="https://oynix.com/3681fc671c81/"/>
+    <id>https://oynix.com/3681fc671c81/</id>
     <published>2022-04-13T15:02:44.000Z</published>
     <updated>2026-12-17T07:37:37.275Z</updated>
     
@@ -2292,8 +2292,8 @@
   
   <entry>
     <title>go mod命令</title>
-    <link href="https://oynix.com/2022/04/012444d8e7c5/"/>
-    <id>https://oynix.com/2022/04/012444d8e7c5/</id>
+    <link href="https://oynix.com/012444d8e7c5/"/>
+    <id>https://oynix.com/012444d8e7c5/</id>
     <published>2022-04-13T10:45:26.000Z</published>
     <updated>2026-12-17T07:37:37.274Z</updated>
     
@@ -2313,8 +2313,8 @@
   
   <entry>
     <title>leetcode76 最小覆盖字串问题</title>
-    <link href="https://oynix.com/2022/04/f16ad84fc2f9/"/>
-    <id>https://oynix.com/2022/04/f16ad84fc2f9/</id>
+    <link href="https://oynix.com/f16ad84fc2f9/"/>
+    <id>https://oynix.com/f16ad84fc2f9/</id>
     <published>2022-04-12T13:14:59.000Z</published>
     <updated>2026-12-17T07:37:37.273Z</updated>
     
@@ -2334,8 +2334,8 @@
   
   <entry>
     <title>算法之二分法</title>
-    <link href="https://oynix.com/2022/04/7a879fc9a448/"/>
-    <id>https://oynix.com/2022/04/7a879fc9a448/</id>
+    <link href="https://oynix.com/7a879fc9a448/"/>
+    <id>https://oynix.com/7a879fc9a448/</id>
     <published>2022-04-11T14:14:51.000Z</published>
     <updated>2026-12-17T07:37:37.273Z</updated>
     
@@ -2357,8 +2357,8 @@
   
   <entry>
     <title>C中的几个关键字</title>
-    <link href="https://oynix.com/2022/04/6fd157c2d45f/"/>
-    <id>https://oynix.com/2022/04/6fd157c2d45f/</id>
+    <link href="https://oynix.com/6fd157c2d45f/"/>
+    <id>https://oynix.com/6fd157c2d45f/</id>
     <published>2022-04-09T14:57:33.000Z</published>
     <updated>2026-12-17T07:37:37.271Z</updated>
     
@@ -2374,8 +2374,8 @@
   
   <entry>
     <title>Android命令之sdkmanager</title>
-    <link href="https://oynix.com/2022/04/0e26f28d0c25/"/>
-    <id>https://oynix.com/2022/04/0e26f28d0c25/</id>
+    <link href="https://oynix.com/0e26f28d0c25/"/>
+    <id>https://oynix.com/0e26f28d0c25/</id>
     <published>2022-04-08T18:48:44.000Z</published>
     <updated>2026-12-17T07:37:37.274Z</updated>
     
@@ -2395,8 +2395,8 @@
   
   <entry>
     <title>Shell脚本调试</title>
-    <link href="https://oynix.com/2022/04/3df8037997dd/"/>
-    <id>https://oynix.com/2022/04/3df8037997dd/</id>
+    <link href="https://oynix.com/3df8037997dd/"/>
+    <id>https://oynix.com/3df8037997dd/</id>
     <published>2022-04-08T18:41:17.000Z</published>
     <updated>2026-12-17T07:37:37.272Z</updated>
     
@@ -2416,8 +2416,8 @@
   
   <entry>
     <title>MacOS命令之sed</title>
-    <link href="https://oynix.com/2022/04/f3649fd27956/"/>
-    <id>https://oynix.com/2022/04/f3649fd27956/</id>
+    <link href="https://oynix.com/f3649fd27956/"/>
+    <id>https://oynix.com/f3649fd27956/</id>
     <published>2022-04-08T16:08:23.000Z</published>
     <updated>2026-12-17T07:37:37.272Z</updated>
     
@@ -2439,8 +2439,8 @@
   
   <entry>
     <title>Kotlin基础</title>
-    <link href="https://oynix.com/2022/04/470a9330a8ff/"/>
-    <id>https://oynix.com/2022/04/470a9330a8ff/</id>
+    <link href="https://oynix.com/470a9330a8ff/"/>
+    <id>https://oynix.com/470a9330a8ff/</id>
     <published>2022-04-08T12:59:52.000Z</published>
     <updated>2026-12-17T07:37:37.271Z</updated>
     
@@ -2462,8 +2462,8 @@
   
   <entry>
     <title>c/c++指针与数组</title>
-    <link href="https://oynix.com/2022/04/b146d2e0d12b/"/>
-    <id>https://oynix.com/2022/04/b146d2e0d12b/</id>
+    <link href="https://oynix.com/b146d2e0d12b/"/>
+    <id>https://oynix.com/b146d2e0d12b/</id>
     <published>2022-04-05T07:13:16.000Z</published>
     <updated>2026-12-17T07:37:37.270Z</updated>
     
@@ -2483,8 +2483,8 @@
   
   <entry>
     <title>把代码藏到png里</title>
-    <link href="https://oynix.com/2022/04/89bdf64eea68/"/>
-    <id>https://oynix.com/2022/04/89bdf64eea68/</id>
+    <link href="https://oynix.com/89bdf64eea68/"/>
+    <id>https://oynix.com/89bdf64eea68/</id>
     <published>2022-04-04T03:21:50.000Z</published>
     <updated>2026-12-17T07:37:37.269Z</updated>
     
@@ -2504,8 +2504,8 @@
   
   <entry>
     <title>AndroidStudio logcat过滤器</title>
-    <link href="https://oynix.com/2022/04/c282d7e3711f/"/>
-    <id>https://oynix.com/2022/04/c282d7e3711f/</id>
+    <link href="https://oynix.com/c282d7e3711f/"/>
+    <id>https://oynix.com/c282d7e3711f/</id>
     <published>2022-04-04T02:51:41.000Z</published>
     <updated>2026-12-17T07:37:37.268Z</updated>
     
@@ -2525,8 +2525,8 @@
   
   <entry>
     <title>获取文件的md5/sha1/sha256</title>
-    <link href="https://oynix.com/2022/04/576d53e2ea44/"/>
-    <id>https://oynix.com/2022/04/576d53e2ea44/</id>
+    <link href="https://oynix.com/576d53e2ea44/"/>
+    <id>https://oynix.com/576d53e2ea44/</id>
     <published>2022-04-04T01:02:28.000Z</published>
     <updated>2026-12-17T07:37:37.270Z</updated>
     
@@ -2548,8 +2548,8 @@
   
   <entry>
     <title>keytool命令使用</title>
-    <link href="https://oynix.com/2022/04/6920df894e5f/"/>
-    <id>https://oynix.com/2022/04/6920df894e5f/</id>
+    <link href="https://oynix.com/6920df894e5f/"/>
+    <id>https://oynix.com/6920df894e5f/</id>
     <published>2022-04-03T18:20:38.000Z</published>
     <updated>2026-12-17T07:37:37.268Z</updated>
     
@@ -2571,8 +2571,8 @@
   
   <entry>
     <title>shell常用语法</title>
-    <link href="https://oynix.com/2022/04/740e031ce254/"/>
-    <id>https://oynix.com/2022/04/740e031ce254/</id>
+    <link href="https://oynix.com/740e031ce254/"/>
+    <id>https://oynix.com/740e031ce254/</id>
     <published>2022-04-03T03:40:41.000Z</published>
     <updated>2026-12-17T07:37:37.268Z</updated>
     
@@ -2592,8 +2592,8 @@
   
   <entry>
     <title>JNI使用总结</title>
-    <link href="https://oynix.com/2022/03/aea0472175e5/"/>
-    <id>https://oynix.com/2022/03/aea0472175e5/</id>
+    <link href="https://oynix.com/aea0472175e5/"/>
+    <id>https://oynix.com/aea0472175e5/</id>
     <published>2022-03-27T14:22:06.000Z</published>
     <updated>2026-12-17T07:37:37.267Z</updated>
     
@@ -2615,8 +2615,8 @@
   
   <entry>
     <title>Android基础之Service</title>
-    <link href="https://oynix.com/2022/03/0907ab9bd01c/"/>
-    <id>https://oynix.com/2022/03/0907ab9bd01c/</id>
+    <link href="https://oynix.com/0907ab9bd01c/"/>
+    <id>https://oynix.com/0907ab9bd01c/</id>
     <published>2022-03-19T14:28:18.000Z</published>
     <updated>2026-12-17T07:37:37.266Z</updated>
     
@@ -2638,8 +2638,8 @@
   
   <entry>
     <title>Java volatile关键字</title>
-    <link href="https://oynix.com/2022/03/7fb798f2eef3/"/>
-    <id>https://oynix.com/2022/03/7fb798f2eef3/</id>
+    <link href="https://oynix.com/7fb798f2eef3/"/>
+    <id>https://oynix.com/7fb798f2eef3/</id>
     <published>2022-03-02T01:28:15.000Z</published>
     <updated>2026-12-17T07:37:37.266Z</updated>
     
@@ -2662,8 +2662,8 @@
   
   <entry>
     <title>Android之EventBus</title>
-    <link href="https://oynix.com/2022/02/099513e44c7f/"/>
-    <id>https://oynix.com/2022/02/099513e44c7f/</id>
+    <link href="https://oynix.com/099513e44c7f/"/>
+    <id>https://oynix.com/099513e44c7f/</id>
     <published>2022-02-26T15:01:04.000Z</published>
     <updated>2026-12-17T07:37:37.267Z</updated>
     
@@ -2681,8 +2681,8 @@
   
   <entry>
     <title>Android通信机制Binder宏观介绍</title>
-    <link href="https://oynix.com/2022/02/74a6ff7a4474/"/>
-    <id>https://oynix.com/2022/02/74a6ff7a4474/</id>
+    <link href="https://oynix.com/74a6ff7a4474/"/>
+    <id>https://oynix.com/74a6ff7a4474/</id>
     <published>2022-02-13T05:43:45.000Z</published>
     <updated>2026-12-17T07:37:37.265Z</updated>
     
@@ -2704,8 +2704,8 @@
   
   <entry>
     <title>Android系统启动过程</title>
-    <link href="https://oynix.com/2022/01/4af40fdb4a00/"/>
-    <id>https://oynix.com/2022/01/4af40fdb4a00/</id>
+    <link href="https://oynix.com/4af40fdb4a00/"/>
+    <id>https://oynix.com/4af40fdb4a00/</id>
     <published>2022-01-18T07:04:15.000Z</published>
     <updated>2026-12-17T07:37:37.264Z</updated>
     
@@ -2725,8 +2725,8 @@
   
   <entry>
     <title>Linux命令--cat</title>
-    <link href="https://oynix.com/2021/12/c16940345164/"/>
-    <id>https://oynix.com/2021/12/c16940345164/</id>
+    <link href="https://oynix.com/c16940345164/"/>
+    <id>https://oynix.com/c16940345164/</id>
     <published>2021-12-23T08:04:23.000Z</published>
     <updated>2026-12-17T07:37:37.265Z</updated>
     
@@ -2746,8 +2746,8 @@
   
   <entry>
     <title>iPhone数据备份到移动硬盘</title>
-    <link href="https://oynix.com/2021/12/53d4d127026a/"/>
-    <id>https://oynix.com/2021/12/53d4d127026a/</id>
+    <link href="https://oynix.com/53d4d127026a/"/>
+    <id>https://oynix.com/53d4d127026a/</id>
     <published>2021-12-18T02:00:13.000Z</published>
     <updated>2026-12-17T07:37:37.263Z</updated>
     
@@ -2767,8 +2767,8 @@
   
   <entry>
     <title>Android之事件传递</title>
-    <link href="https://oynix.com/2021/10/c5a24f040ab4/"/>
-    <id>https://oynix.com/2021/10/c5a24f040ab4/</id>
+    <link href="https://oynix.com/c5a24f040ab4/"/>
+    <id>https://oynix.com/c5a24f040ab4/</id>
     <published>2021-10-02T08:51:11.000Z</published>
     <updated>2026-12-17T07:37:37.263Z</updated>
     
@@ -2790,8 +2790,8 @@
   
   <entry>
     <title>Activity、Window和DecorView的关系</title>
-    <link href="https://oynix.com/2021/09/9fd8392c2130/"/>
-    <id>https://oynix.com/2021/09/9fd8392c2130/</id>
+    <link href="https://oynix.com/9fd8392c2130/"/>
+    <id>https://oynix.com/9fd8392c2130/</id>
     <published>2021-09-25T12:33:36.000Z</published>
     <updated>2026-12-17T07:37:37.262Z</updated>
     
@@ -2812,8 +2812,8 @@
   
   <entry>
     <title>Android Context</title>
-    <link href="https://oynix.com/2021/09/af6e257818b9/"/>
-    <id>https://oynix.com/2021/09/af6e257818b9/</id>
+    <link href="https://oynix.com/af6e257818b9/"/>
+    <id>https://oynix.com/af6e257818b9/</id>
     <published>2021-09-21T07:31:30.000Z</published>
     <updated>2026-12-17T07:37:37.262Z</updated>
     
@@ -2835,8 +2835,8 @@
   
   <entry>
     <title>Android适配</title>
-    <link href="https://oynix.com/2021/09/3907d4e375b5/"/>
-    <id>https://oynix.com/2021/09/3907d4e375b5/</id>
+    <link href="https://oynix.com/3907d4e375b5/"/>
+    <id>https://oynix.com/3907d4e375b5/</id>
     <published>2021-09-20T11:32:49.000Z</published>
     <updated>2026-12-17T07:37:37.261Z</updated>
     
@@ -2858,8 +2858,8 @@
   
   <entry>
     <title>Android Fragment</title>
-    <link href="https://oynix.com/2021/09/8810331e150a/"/>
-    <id>https://oynix.com/2021/09/8810331e150a/</id>
+    <link href="https://oynix.com/8810331e150a/"/>
+    <id>https://oynix.com/8810331e150a/</id>
     <published>2021-09-19T12:00:21.000Z</published>
     <updated>2026-12-17T07:37:37.262Z</updated>
     
@@ -2881,8 +2881,8 @@
   
   <entry>
     <title>Android之检查知否开了代理</title>
-    <link href="https://oynix.com/2021/09/10f3f5637578/"/>
-    <id>https://oynix.com/2021/09/10f3f5637578/</id>
+    <link href="https://oynix.com/10f3f5637578/"/>
+    <id>https://oynix.com/10f3f5637578/</id>
     <published>2021-09-19T11:46:43.000Z</published>
     <updated>2026-12-17T07:37:37.260Z</updated>
     
@@ -2904,8 +2904,8 @@
   
   <entry>
     <title>多apk导出与安装</title>
-    <link href="https://oynix.com/2021/09/0b2bb4ebed80/"/>
-    <id>https://oynix.com/2021/09/0b2bb4ebed80/</id>
+    <link href="https://oynix.com/0b2bb4ebed80/"/>
+    <id>https://oynix.com/0b2bb4ebed80/</id>
     <published>2021-09-17T06:13:29.000Z</published>
     <updated>2026-12-17T07:37:37.260Z</updated>
     
@@ -2925,8 +2925,8 @@
   
   <entry>
     <title>Android之drawable和mipmap的区别</title>
-    <link href="https://oynix.com/2021/09/58788ef67dbf/"/>
-    <id>https://oynix.com/2021/09/58788ef67dbf/</id>
+    <link href="https://oynix.com/58788ef67dbf/"/>
+    <id>https://oynix.com/58788ef67dbf/</id>
     <published>2021-09-16T14:40:24.000Z</published>
     <updated>2026-12-17T07:37:37.258Z</updated>
     
@@ -2946,8 +2946,8 @@
   
   <entry>
     <title>AAB介绍以及bundletool的使用</title>
-    <link href="https://oynix.com/2021/09/09986fb81e90/"/>
-    <id>https://oynix.com/2021/09/09986fb81e90/</id>
+    <link href="https://oynix.com/09986fb81e90/"/>
+    <id>https://oynix.com/09986fb81e90/</id>
     <published>2021-09-16T12:58:13.000Z</published>
     <updated>2026-12-17T07:37:37.261Z</updated>
     
@@ -2969,8 +2969,8 @@
   
   <entry>
     <title>Android混淆配置</title>
-    <link href="https://oynix.com/2021/09/98812d2d5e25/"/>
-    <id>https://oynix.com/2021/09/98812d2d5e25/</id>
+    <link href="https://oynix.com/98812d2d5e25/"/>
+    <id>https://oynix.com/98812d2d5e25/</id>
     <published>2021-09-16T12:33:35.000Z</published>
     <updated>2026-12-17T07:37:37.259Z</updated>
     
@@ -2990,8 +2990,8 @@
   
   <entry>
     <title>Android 9发送http请求</title>
-    <link href="https://oynix.com/2021/09/cb9c38a07150/"/>
-    <id>https://oynix.com/2021/09/cb9c38a07150/</id>
+    <link href="https://oynix.com/cb9c38a07150/"/>
+    <id>https://oynix.com/cb9c38a07150/</id>
     <published>2021-09-09T09:50:23.000Z</published>
     <updated>2026-12-17T07:37:37.257Z</updated>
     
@@ -3013,8 +3013,8 @@
   
   <entry>
     <title>Java之反射</title>
-    <link href="https://oynix.com/2021/09/c1853a000a6e/"/>
-    <id>https://oynix.com/2021/09/c1853a000a6e/</id>
+    <link href="https://oynix.com/c1853a000a6e/"/>
+    <id>https://oynix.com/c1853a000a6e/</id>
     <published>2021-09-06T10:52:37.000Z</published>
     <updated>2026-12-17T07:37:37.259Z</updated>
     
@@ -3036,8 +3036,8 @@
   
   <entry>
     <title>使用HtmlCompat改变字体样式</title>
-    <link href="https://oynix.com/2021/09/f6b0ced41fd6/"/>
-    <id>https://oynix.com/2021/09/f6b0ced41fd6/</id>
+    <link href="https://oynix.com/f6b0ced41fd6/"/>
+    <id>https://oynix.com/f6b0ced41fd6/</id>
     <published>2021-09-04T01:24:00.000Z</published>
     <updated>2026-12-17T07:37:37.256Z</updated>
     
@@ -3058,8 +3058,8 @@
   
   <entry>
     <title>Hexo+Github快速搭建个人博客</title>
-    <link href="https://oynix.com/2021/09/55a24dccc9aa/"/>
-    <id>https://oynix.com/2021/09/55a24dccc9aa/</id>
+    <link href="https://oynix.com/55a24dccc9aa/"/>
+    <id>https://oynix.com/55a24dccc9aa/</id>
     <published>2021-09-01T11:44:09.000Z</published>
     <updated>2026-12-17T07:37:37.256Z</updated>
     
@@ -3082,8 +3082,8 @@
   
   <entry>
     <title>数据结构之排序算法</title>
-    <link href="https://oynix.com/2021/08/c02afdb56e9c/"/>
-    <id>https://oynix.com/2021/08/c02afdb56e9c/</id>
+    <link href="https://oynix.com/c02afdb56e9c/"/>
+    <id>https://oynix.com/c02afdb56e9c/</id>
     <published>2021-08-30T15:02:40.000Z</published>
     <updated>2026-12-17T07:37:37.255Z</updated>
     
@@ -3107,8 +3107,8 @@
   
   <entry>
     <title>Android基础之Handler</title>
-    <link href="https://oynix.com/2021/08/79d5914b2375/"/>
-    <id>https://oynix.com/2021/08/79d5914b2375/</id>
+    <link href="https://oynix.com/79d5914b2375/"/>
+    <id>https://oynix.com/79d5914b2375/</id>
     <published>2021-08-29T10:06:24.000Z</published>
     <updated>2026-12-17T07:37:37.257Z</updated>
     
@@ -3129,8 +3129,8 @@
   
   <entry>
     <title>Android基础之singleTask</title>
-    <link href="https://oynix.com/2021/08/765699b0dec3/"/>
-    <id>https://oynix.com/2021/08/765699b0dec3/</id>
+    <link href="https://oynix.com/765699b0dec3/"/>
+    <id>https://oynix.com/765699b0dec3/</id>
     <published>2021-08-26T04:25:19.000Z</published>
     <updated>2026-12-17T07:37:37.254Z</updated>
     
@@ -3150,8 +3150,8 @@
   
   <entry>
     <title>Kotlin之let、apply、also、with</title>
-    <link href="https://oynix.com/2021/08/a911d3b22245/"/>
-    <id>https://oynix.com/2021/08/a911d3b22245/</id>
+    <link href="https://oynix.com/a911d3b22245/"/>
+    <id>https://oynix.com/a911d3b22245/</id>
     <published>2021-08-25T01:53:08.000Z</published>
     <updated>2026-12-17T07:37:37.253Z</updated>
     
@@ -3171,8 +3171,8 @@
   
   <entry>
     <title>Room的使用</title>
-    <link href="https://oynix.com/2021/08/da5376c38dfd/"/>
-    <id>https://oynix.com/2021/08/da5376c38dfd/</id>
+    <link href="https://oynix.com/da5376c38dfd/"/>
+    <id>https://oynix.com/da5376c38dfd/</id>
     <published>2021-08-24T11:49:22.000Z</published>
     <updated>2026-12-17T07:37:37.254Z</updated>
     
@@ -3197,12 +3197,12 @@
   
   <entry>
     <title>管理 MacOS 上的 Python 环境版本</title>
-    <link href="https://oynix.com/2021/06/56ea6b63b2f8/"/>
-    <id>https://oynix.com/2021/06/56ea6b63b2f8/</id>
+    <link href="https://oynix.com/56ea6b63b2f8/"/>
+    <id>https://oynix.com/56ea6b63b2f8/</id>
     <published>2021-06-08T17:26:02.000Z</published>
     <updated>2026-12-17T07:37:37.252Z</updated>
     
-    <content type="html"><![CDATA[<h3 id="00-前言"><a href="#00-前言" class="headerlink" title="00.前言"></a>00.前言</h3><p>MacOS 上的 Python不同版本的环境一直是个让人头大的问题，原因在于，系统预先安装了2.7版本，但这是个老版本了，老版本是不能卸载的，一些系统程序都在依赖它。</p><p>现在市面上开发的新程序多数在用3.x版本，部分老代码还在用2.x版本，两个大版本还是有些区别的，无法完全兼容，这就让管理多版本共存成了个问题。</p><p>当然，也有一些管理工具，如pyenv，但其实python的venv模块已经足够了，下面会简单说一说使用。</p><span id="more"></span> <h3 id="01-卸载干净"><a href="#01-卸载干净" class="headerlink" title="01.卸载干净"></a>01.卸载干净</h3><p>据不完全统计，目前发现了以下这些还算固定的安装目录：</p><ul><li><p>自己安装的Python在这个目录，即通过官网下载的安装程序安装<br>/Library/Frameworks/Python.framework</p></li><li><p>Python应用目录<br>/Applications/Python3.x</p></li><li><p>通过brew命令安装在这个目录，brew是个包管理工具，使用它安装的都在Cellar目录<br>/usr/local/Cellar</p></li><li><p>通过CommandLineTools安装在这个目录，这是个Xcode带的工具包<br>/Libaray/Developer/CommandLineTools/Library/Frameworks</p></li><li><p>系统预安装的在这个目录，这个看看就行了，不能删<br>/System/Library/Frameworks/Python.framework</p></li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">which</span> python</span><br><span class="line">$ <span class="built_in">which</span> python3</span><br></pre></td></tr></table></figure><p>通过这两个命令，找到python可执行程序</p><ul><li>/usr/local/bin，这个目录下的，可以删除</li><li>/usr/bin，这个目录下的，想删也删不了，没权限。Catalina以下的通过关闭SIP可以操作/usr/bin目录下的文件，但以上的版本关掉SIP也不行了。我在早年间通过这种方式在/usr/bin目录下放了一个python3的可执行程序，现在升级到了Big Sur版本，导致这个可执行文件删不掉了，除了重装系统，我也没想到什么好办法，暂时就先这么放着。</li></ul><p>终端窗口执行python会进入2.7的交互解释环境，执行python3会报错command not found</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ python3</span><br><span class="line">-bash: python3: <span class="built_in">command</span> not found</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">which</span> python</span><br><span class="line">/usr/bin/python</span><br><span class="line"></span><br><span class="line">$ python</span><br><span class="line">WARNING: Python 2.7 is not recommended. </span><br><span class="line">This version is included <span class="keyword">in</span> macOS <span class="keyword">for</span> compatibility with legacy software. </span><br></pre></td></tr></table></figure><p>至此，现在系统里应该只剩下系统预安装的python2.7了，可执行文件在/usr/bin目录，同时/usr/local/bin目录不再有python可执行文件。</p><h3 id="02-安装最新"><a href="#02-安装最新" class="headerlink" title="02.安装最新"></a>02.安装最新</h3><p>直接用brew安装就好，别再用其他的各路神仙工具了，听我一句劝，不要在意别人怎么怂恿，就用brew就可以了，这个是macOS上最普遍、最通用的包管理工具，用最简单的方式做最大的事，多了不起。</p><p>如果不是新买的机器，应该都装了brew工具了，要是没装，那就先装一下，一行代码，等着就好了</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ ruby -e <span class="string">&quot;<span class="subst">$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)</span>&quot;</span></span><br></pre></td></tr></table></figure><p>如果发现访问困难，卡住、网速慢，可以使用国内镜像网站，下面这个是中科大的，速度还可以</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ ruby -e <span class="string">&quot;<span class="subst">$(curl -fsSL https://cdn.jsdelivr.net/gh/ineo6/homebrew-install/install)</span>&quot;</span></span><br></pre></td></tr></table></figure><p>然后，安装python3，一行代码，还是等着就好了，python3有多个版本，3.6、3.7、3.8以及最新的3.9，不指定版本会默认安装最新，如果有需要，可以指定版本：<span class="exturl" data-url="bWFpbHRvOiYjMTEyOyYjMTIxOyYjeDc0OyYjeDY4OyYjMTExOyYjeDZlOyYjeDQwOyYjNTE7JiN4MmU7JiN4Nzg7">&#112;&#121;&#x74;&#x68;&#111;&#x6e;&#x40;&#51;&#x2e;&#x78;<i class="fa fa-external-link-alt"></i></span>，如果同时存在多个3.x，要注意名字的区分</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ brew install python3</span><br></pre></td></tr></table></figure><p>这里唠叨几句pip，pip是python的包管理工具，前身是easy_install，这两者的关系是，python是可执行文件，pip是python的一个模块，可有也可无，非必需，建议还是用pip，毕竟其他方式管理包很麻烦。如果意外把pip删除了也可以单独安装</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装</span></span><br><span class="line">$ python3 -m ensurepip</span><br><span class="line">$ python3 -m pip install pip --upgrade</span><br><span class="line"><span class="comment"># 目标位置</span></span><br><span class="line">$ <span class="built_in">which</span> pip</span><br><span class="line">/usr/<span class="built_in">local</span>/bin/pip</span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">$ python3 -m pip uninstall pip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 默认会安装这个三个，再安装用pip install &#123;package&#125;即可</span></span><br><span class="line">$ pip list -v</span><br><span class="line">pip          21.1.2    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br><span class="line">setuptools   57.0.0    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br><span class="line">wheel        0.36.2    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br></pre></td></tr></table></figure><p>一个pip关联一个python可执行文件，像上面这样，就是将pip关联到了python3，通过这个pip安装的包只有python3可调用到，系统自带的python调用不到，如果有需要，也可以为系统python可执行文件也装个pip工具，但要注意名字的区分</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装</span></span><br><span class="line">$ python -m ensurepip</span><br><span class="line"><span class="comment"># python是系统自带的，但没有操作系统目录的权限，所以需要加上--user</span></span><br><span class="line">$ python -m pip install pip --upgrade --user</span><br><span class="line"><span class="comment"># --user后会安装到当前用户目录库下，我的在这</span></span><br><span class="line">$ <span class="built_in">cd</span> /Users/&#123;username&#125;/Library/Python/2.7/bin</span><br><span class="line"><span class="comment"># 然后在pip同样的位置创建一个软连接就可以了</span></span><br><span class="line">$ ln -s /Users/&#123;username&#125;/Library/Python/2.7/bin/pip /usr/<span class="built_in">local</span>/bin/pip2</span><br><span class="line"><span class="comment"># 目标位置</span></span><br><span class="line">$ <span class="built_in">which</span> pip2</span><br><span class="line">/usr/<span class="built_in">local</span>/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">python -m pip uninstall</span><br><span class="line"></span><br><span class="line"><span class="comment"># 这个就比较多了，而且都在系统目录里，咱也操作不了</span></span><br><span class="line"><span class="comment"># 再安装要加--user，这样会安装到当前用户目录库文件下: pip2 install &#123;package&#125; --user</span></span><br><span class="line"><span class="comment"># /Users/&#123;username&#125;/Library/Python/2.7/lib/python/site-packages</span></span><br><span class="line">$ pip2 list -v</span><br><span class="line">altgraph   0.10.2  /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">asn1crypto 0.24.0  /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">bdist-mpkg 0.5.0   /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">bonjour-py 0.3     /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br></pre></td></tr></table></figure><h3 id="03-日常使用"><a href="#03-日常使用" class="headerlink" title="03.日常使用"></a>03.日常使用</h3><p>日常使用是通过venv模块，一般一个项目使用一个venv环境，互相独立、互不干扰。</p><p>这种模式，就像是在一座大房子（机器）里可以建造很多不同类型（版本）的小房间（虚拟环境），每个小房间（虚拟环境）里的操作的影响范围只限于在这个房间（虚拟环境）内，各个房间（虚拟环境）互相独立互不影响，房间（虚拟环境）可以随时创建（新建）和拆除（删除）。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 切换到项目的根目录下</span></span><br><span class="line">$ <span class="built_in">cd</span> PyProj</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个venv环境，第二个参数venvDir是环境目录的名称，一般使用venv，可随意，合法即可</span></span><br><span class="line">$ python3 -m venv venvDir</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看虚拟环境，可看到如下内容</span></span><br><span class="line">$ ls -l venvDir</span><br><span class="line">drwxr-xr-x  12 username  staff  384 Jun  8 23:44 bin</span><br><span class="line">drwxr-xr-x   2 username  staff   64 Jun  8 23:44 include</span><br><span class="line">drwxr-xr-x   3 username  staff   96 Jun  8 23:44 lib</span><br><span class="line">-rw-r--r--   1 username  staff   90 Jun  8 23:44 pyvenv.cfg</span><br><span class="line"></span><br><span class="line"><span class="comment"># 激活当前venv环境，之后每行前面会多个(venvDir)，表示在该环境中</span></span><br><span class="line">$ <span class="built_in">source</span> venvDir/bin/activate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看python可执行文件位置，此时在虚拟环境中，只有一个python，所以不要再输入python3</span></span><br><span class="line">(venvDir)$ <span class="built_in">which</span> python</span><br><span class="line">PyPorj/venvDir/bin/python</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看pip</span></span><br><span class="line">(venvDir)$ <span class="built_in">which</span> pip</span><br><span class="line">PyPorj/venvDir/bin/pip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 此时的python可执行程序和pip可执行程序只在当前环境内有效，若要退出当前环境则执行</span></span><br><span class="line">(venvDir)$ deactivate</span><br></pre></td></tr></table></figure><p>注意，如果在IDE（如PyCharm）的Terminal里执行创建venv的命令，可能会报权限的错，使用系统的终端便可正常使用。</p><h3 id="04-附录"><a href="#04-附录" class="headerlink" title="04.附录"></a>04.附录</h3><ul><li><p>查看pip版本</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ pip -V</span><br></pre></td></tr></table></figure></li><li><p>用pip安装package时，加上–user参数，会安装到当前用户的库目录中，只对当前用户有效，不加–user会安装到全局目录，对所有用户有效。如果你的电脑只有一个用户，那么二者没有区别</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ pip install --user</span><br><span class="line">～/Library/Python/3.9/lib/python/site-packages/</span><br><span class="line"></span><br><span class="line">$ pip install</span><br><span class="line">/usr/<span class="built_in">local</span>/lib/python3.9/site-packages/</span><br></pre></td></tr></table></figure></li><li><p>brew安装目录<br>/usr/local/Cellar<br>Homebrew配置目录<br>/usr/lcoal/etc<br>Homebrew命令目录<br>/usr/local/bin</p></li><li><p>brew常用命令<br>brew install FORMULA<br>brew cleanup<br>bew searh FORMULA<br>brew info FORMULA<br>brew upgrade FORMULA<br>brew update</p></li></ul>]]></content>
+    <content type="html"><![CDATA[<h3 id="00-前言"><a href="#00-前言" class="headerlink" title="00.前言"></a>00.前言</h3><p>MacOS 上的 Python不同版本的环境一直是个让人头大的问题，原因在于，系统预先安装了2.7版本，但这是个老版本了，老版本是不能卸载的，一些系统程序都在依赖它。</p><p>现在市面上开发的新程序多数在用3.x版本，部分老代码还在用2.x版本，两个大版本还是有些区别的，无法完全兼容，这就让管理多版本共存成了个问题。</p><p>当然，也有一些管理工具，如pyenv，但其实python的venv模块已经足够了，下面会简单说一说使用。</p><span id="more"></span> <h3 id="01-卸载干净"><a href="#01-卸载干净" class="headerlink" title="01.卸载干净"></a>01.卸载干净</h3><p>据不完全统计，目前发现了以下这些还算固定的安装目录：</p><ul><li><p>自己安装的Python在这个目录，即通过官网下载的安装程序安装<br>/Library/Frameworks/Python.framework</p></li><li><p>Python应用目录<br>/Applications/Python3.x</p></li><li><p>通过brew命令安装在这个目录，brew是个包管理工具，使用它安装的都在Cellar目录<br>/usr/local/Cellar</p></li><li><p>通过CommandLineTools安装在这个目录，这是个Xcode带的工具包<br>/Libaray/Developer/CommandLineTools/Library/Frameworks</p></li><li><p>系统预安装的在这个目录，这个看看就行了，不能删<br>/System/Library/Frameworks/Python.framework</p></li></ul><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">which</span> python</span><br><span class="line">$ <span class="built_in">which</span> python3</span><br></pre></td></tr></table></figure><p>通过这两个命令，找到python可执行程序</p><ul><li>/usr/local/bin，这个目录下的，可以删除</li><li>/usr/bin，这个目录下的，想删也删不了，没权限。Catalina以下的通过关闭SIP可以操作/usr/bin目录下的文件，但以上的版本关掉SIP也不行了。我在早年间通过这种方式在/usr/bin目录下放了一个python3的可执行程序，现在升级到了Big Sur版本，导致这个可执行文件删不掉了，除了重装系统，我也没想到什么好办法，暂时就先这么放着。</li></ul><p>终端窗口执行python会进入2.7的交互解释环境，执行python3会报错command not found</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ python3</span><br><span class="line">-bash: python3: <span class="built_in">command</span> not found</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">which</span> python</span><br><span class="line">/usr/bin/python</span><br><span class="line"></span><br><span class="line">$ python</span><br><span class="line">WARNING: Python 2.7 is not recommended. </span><br><span class="line">This version is included <span class="keyword">in</span> macOS <span class="keyword">for</span> compatibility with legacy software. </span><br></pre></td></tr></table></figure><p>至此，现在系统里应该只剩下系统预安装的python2.7了，可执行文件在/usr/bin目录，同时/usr/local/bin目录不再有python可执行文件。</p><h3 id="02-安装最新"><a href="#02-安装最新" class="headerlink" title="02.安装最新"></a>02.安装最新</h3><p>直接用brew安装就好，别再用其他的各路神仙工具了，听我一句劝，不要在意别人怎么怂恿，就用brew就可以了，这个是macOS上最普遍、最通用的包管理工具，用最简单的方式做最大的事，多了不起。</p><p>如果不是新买的机器，应该都装了brew工具了，要是没装，那就先装一下，一行代码，等着就好了</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ ruby -e <span class="string">&quot;<span class="subst">$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)</span>&quot;</span></span><br></pre></td></tr></table></figure><p>如果发现访问困难，卡住、网速慢，可以使用国内镜像网站，下面这个是中科大的，速度还可以</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ ruby -e <span class="string">&quot;<span class="subst">$(curl -fsSL https://cdn.jsdelivr.net/gh/ineo6/homebrew-install/install)</span>&quot;</span></span><br></pre></td></tr></table></figure><p>然后，安装python3，一行代码，还是等着就好了，python3有多个版本，3.6、3.7、3.8以及最新的3.9，不指定版本会默认安装最新，如果有需要，可以指定版本：<span class="exturl" data-url="bWFpbHRvOiYjeDcwOyYjMTIxOyYjMTE2OyYjMTA0OyYjeDZmOyYjMTEwOyYjNjQ7JiN4MzM7JiM0NjsmIzEyMDs=">&#x70;&#121;&#116;&#104;&#x6f;&#110;&#64;&#x33;&#46;&#120;<i class="fa fa-external-link-alt"></i></span>，如果同时存在多个3.x，要注意名字的区分</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ brew install python3</span><br></pre></td></tr></table></figure><p>这里唠叨几句pip，pip是python的包管理工具，前身是easy_install，这两者的关系是，python是可执行文件，pip是python的一个模块，可有也可无，非必需，建议还是用pip，毕竟其他方式管理包很麻烦。如果意外把pip删除了也可以单独安装</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装</span></span><br><span class="line">$ python3 -m ensurepip</span><br><span class="line">$ python3 -m pip install pip --upgrade</span><br><span class="line"><span class="comment"># 目标位置</span></span><br><span class="line">$ <span class="built_in">which</span> pip</span><br><span class="line">/usr/<span class="built_in">local</span>/bin/pip</span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">$ python3 -m pip uninstall pip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 默认会安装这个三个，再安装用pip install &#123;package&#125;即可</span></span><br><span class="line">$ pip list -v</span><br><span class="line">pip          21.1.2    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br><span class="line">setuptools   57.0.0    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br><span class="line">wheel        0.36.2    /usr/<span class="built_in">local</span>/lib/python3.9/site-packages     pip</span><br></pre></td></tr></table></figure><p>一个pip关联一个python可执行文件，像上面这样，就是将pip关联到了python3，通过这个pip安装的包只有python3可调用到，系统自带的python调用不到，如果有需要，也可以为系统python可执行文件也装个pip工具，但要注意名字的区分</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装</span></span><br><span class="line">$ python -m ensurepip</span><br><span class="line"><span class="comment"># python是系统自带的，但没有操作系统目录的权限，所以需要加上--user</span></span><br><span class="line">$ python -m pip install pip --upgrade --user</span><br><span class="line"><span class="comment"># --user后会安装到当前用户目录库下，我的在这</span></span><br><span class="line">$ <span class="built_in">cd</span> /Users/&#123;username&#125;/Library/Python/2.7/bin</span><br><span class="line"><span class="comment"># 然后在pip同样的位置创建一个软连接就可以了</span></span><br><span class="line">$ ln -s /Users/&#123;username&#125;/Library/Python/2.7/bin/pip /usr/<span class="built_in">local</span>/bin/pip2</span><br><span class="line"><span class="comment"># 目标位置</span></span><br><span class="line">$ <span class="built_in">which</span> pip2</span><br><span class="line">/usr/<span class="built_in">local</span>/bin</span><br><span class="line"></span><br><span class="line"><span class="comment"># 卸载</span></span><br><span class="line">python -m pip uninstall</span><br><span class="line"></span><br><span class="line"><span class="comment"># 这个就比较多了，而且都在系统目录里，咱也操作不了</span></span><br><span class="line"><span class="comment"># 再安装要加--user，这样会安装到当前用户目录库文件下: pip2 install &#123;package&#125; --user</span></span><br><span class="line"><span class="comment"># /Users/&#123;username&#125;/Library/Python/2.7/lib/python/site-packages</span></span><br><span class="line">$ pip2 list -v</span><br><span class="line">altgraph   0.10.2  /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">asn1crypto 0.24.0  /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">bdist-mpkg 0.5.0   /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br><span class="line">bonjour-py 0.3     /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python</span><br></pre></td></tr></table></figure><h3 id="03-日常使用"><a href="#03-日常使用" class="headerlink" title="03.日常使用"></a>03.日常使用</h3><p>日常使用是通过venv模块，一般一个项目使用一个venv环境，互相独立、互不干扰。</p><p>这种模式，就像是在一座大房子（机器）里可以建造很多不同类型（版本）的小房间（虚拟环境），每个小房间（虚拟环境）里的操作的影响范围只限于在这个房间（虚拟环境）内，各个房间（虚拟环境）互相独立互不影响，房间（虚拟环境）可以随时创建（新建）和拆除（删除）。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 切换到项目的根目录下</span></span><br><span class="line">$ <span class="built_in">cd</span> PyProj</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个venv环境，第二个参数venvDir是环境目录的名称，一般使用venv，可随意，合法即可</span></span><br><span class="line">$ python3 -m venv venvDir</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看虚拟环境，可看到如下内容</span></span><br><span class="line">$ ls -l venvDir</span><br><span class="line">drwxr-xr-x  12 username  staff  384 Jun  8 23:44 bin</span><br><span class="line">drwxr-xr-x   2 username  staff   64 Jun  8 23:44 include</span><br><span class="line">drwxr-xr-x   3 username  staff   96 Jun  8 23:44 lib</span><br><span class="line">-rw-r--r--   1 username  staff   90 Jun  8 23:44 pyvenv.cfg</span><br><span class="line"></span><br><span class="line"><span class="comment"># 激活当前venv环境，之后每行前面会多个(venvDir)，表示在该环境中</span></span><br><span class="line">$ <span class="built_in">source</span> venvDir/bin/activate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看python可执行文件位置，此时在虚拟环境中，只有一个python，所以不要再输入python3</span></span><br><span class="line">(venvDir)$ <span class="built_in">which</span> python</span><br><span class="line">PyPorj/venvDir/bin/python</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看pip</span></span><br><span class="line">(venvDir)$ <span class="built_in">which</span> pip</span><br><span class="line">PyPorj/venvDir/bin/pip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 此时的python可执行程序和pip可执行程序只在当前环境内有效，若要退出当前环境则执行</span></span><br><span class="line">(venvDir)$ deactivate</span><br></pre></td></tr></table></figure><p>注意，如果在IDE（如PyCharm）的Terminal里执行创建venv的命令，可能会报权限的错，使用系统的终端便可正常使用。</p><h3 id="04-附录"><a href="#04-附录" class="headerlink" title="04.附录"></a>04.附录</h3><ul><li><p>查看pip版本</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ pip -V</span><br></pre></td></tr></table></figure></li><li><p>用pip安装package时，加上–user参数，会安装到当前用户的库目录中，只对当前用户有效，不加–user会安装到全局目录，对所有用户有效。如果你的电脑只有一个用户，那么二者没有区别</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ pip install --user</span><br><span class="line">～/Library/Python/3.9/lib/python/site-packages/</span><br><span class="line"></span><br><span class="line">$ pip install</span><br><span class="line">/usr/<span class="built_in">local</span>/lib/python3.9/site-packages/</span><br></pre></td></tr></table></figure></li><li><p>brew安装目录<br>/usr/local/Cellar<br>Homebrew配置目录<br>/usr/lcoal/etc<br>Homebrew命令目录<br>/usr/local/bin</p></li><li><p>brew常用命令<br>brew install FORMULA<br>brew cleanup<br>bew searh FORMULA<br>brew info FORMULA<br>brew upgrade FORMULA<br>brew update</p></li></ul>]]></content>
     
     
     <summary type="html">&lt;h3 id=&quot;00-前言&quot;&gt;&lt;a href=&quot;#00-前言&quot; class=&quot;headerlink&quot; title=&quot;00.前言&quot;&gt;&lt;/a&gt;00.前言&lt;/h3&gt;&lt;p&gt;MacOS 上的 Python不同版本的环境一直是个让人头大的问题，原因在于，系统预先安装了2.7版本，但这是个老版本了，老版本是不能卸载的，一些系统程序都在依赖它。&lt;/p&gt;
@@ -3222,8 +3222,8 @@
   
   <entry>
     <title>CircleImageView</title>
-    <link href="https://oynix.com/2020/02/79bebe7bce6d/"/>
-    <id>https://oynix.com/2020/02/79bebe7bce6d/</id>
+    <link href="https://oynix.com/79bebe7bce6d/"/>
+    <id>https://oynix.com/79bebe7bce6d/</id>
     <published>2020-02-16T08:26:24.000Z</published>
     <updated>2026-12-17T07:37:37.250Z</updated>
     
@@ -3247,8 +3247,8 @@
   
   <entry>
     <title>Paint常用方法说明</title>
-    <link href="https://oynix.com/2020/02/04b64dfbe9a2/"/>
-    <id>https://oynix.com/2020/02/04b64dfbe9a2/</id>
+    <link href="https://oynix.com/04b64dfbe9a2/"/>
+    <id>https://oynix.com/04b64dfbe9a2/</id>
     <published>2020-02-12T12:03:48.000Z</published>
     <updated>2026-12-17T07:37:37.253Z</updated>
     
@@ -3270,8 +3270,8 @@
   
   <entry>
     <title>Flask API 单元测试 unittest，mock &amp;&amp; patch</title>
-    <link href="https://oynix.com/2019/12/1266f364267c/"/>
-    <id>https://oynix.com/2019/12/1266f364267c/</id>
+    <link href="https://oynix.com/1266f364267c/"/>
+    <id>https://oynix.com/1266f364267c/</id>
     <published>2019-12-12T03:33:55.000Z</published>
     <updated>2026-12-17T07:37:37.251Z</updated>
     
@@ -3294,8 +3294,8 @@
   
   <entry>
     <title>React - Webpack 项目脚手架搭建</title>
-    <link href="https://oynix.com/2019/11/32c478db4a2b/"/>
-    <id>https://oynix.com/2019/11/32c478db4a2b/</id>
+    <link href="https://oynix.com/32c478db4a2b/"/>
+    <id>https://oynix.com/32c478db4a2b/</id>
     <published>2019-11-28T15:29:33.000Z</published>
     <updated>2026-12-17T07:37:37.251Z</updated>
     
@@ -3319,8 +3319,8 @@
   
   <entry>
     <title>RHEL(Red Hat Enterprise Linux) 安装 zip、unzip</title>
-    <link href="https://oynix.com/2019/11/d902d403cec2/"/>
-    <id>https://oynix.com/2019/11/d902d403cec2/</id>
+    <link href="https://oynix.com/d902d403cec2/"/>
+    <id>https://oynix.com/d902d403cec2/</id>
     <published>2019-11-28T11:05:24.000Z</published>
     <updated>2026-12-17T07:37:37.250Z</updated>
     
@@ -3342,8 +3342,8 @@
   
   <entry>
     <title>yum 安装最新版本 mysql</title>
-    <link href="https://oynix.com/2019/11/a540edbb4859/"/>
-    <id>https://oynix.com/2019/11/a540edbb4859/</id>
+    <link href="https://oynix.com/a540edbb4859/"/>
+    <id>https://oynix.com/a540edbb4859/</id>
     <published>2019-11-25T09:28:07.000Z</published>
     <updated>2026-12-17T07:37:37.255Z</updated>
     
@@ -3368,8 +3368,8 @@
   
   <entry>
     <title>nginx路由匹配</title>
-    <link href="https://oynix.com/2019/11/a737a63d509f/"/>
-    <id>https://oynix.com/2019/11/a737a63d509f/</id>
+    <link href="https://oynix.com/a737a63d509f/"/>
+    <id>https://oynix.com/a737a63d509f/</id>
     <published>2019-11-25T06:10:06.000Z</published>
     <updated>2026-12-17T07:37:37.250Z</updated>
     
@@ -3389,8 +3389,8 @@
   
   <entry>
     <title>nginx 转发错误 13 permission denied</title>
-    <link href="https://oynix.com/2019/11/a1bf622186ff/"/>
-    <id>https://oynix.com/2019/11/a1bf622186ff/</id>
+    <link href="https://oynix.com/a1bf622186ff/"/>
+    <id>https://oynix.com/a1bf622186ff/</id>
     <published>2019-11-23T16:19:25.000Z</published>
     <updated>2026-12-17T07:37:37.249Z</updated>
     
@@ -3411,8 +3411,8 @@
   
   <entry>
     <title>ELK 单机部署，多 beat 节点</title>
-    <link href="https://oynix.com/2019/11/60757107ed17/"/>
-    <id>https://oynix.com/2019/11/60757107ed17/</id>
+    <link href="https://oynix.com/60757107ed17/"/>
+    <id>https://oynix.com/60757107ed17/</id>
     <published>2019-11-17T15:31:35.000Z</published>
     <updated>2026-12-17T07:37:37.249Z</updated>
     
@@ -3435,8 +3435,8 @@
   
   <entry>
     <title>Elastic Beanstalk (EB) 引入 CloudWatch Log 服务</title>
-    <link href="https://oynix.com/2019/11/42670001e839/"/>
-    <id>https://oynix.com/2019/11/42670001e839/</id>
+    <link href="https://oynix.com/42670001e839/"/>
+    <id>https://oynix.com/42670001e839/</id>
     <published>2019-11-12T05:18:03.000Z</published>
     <updated>2026-12-17T07:37:37.248Z</updated>
     
@@ -3460,8 +3460,8 @@
   
   <entry>
     <title>保持ssh远程连接不断开</title>
-    <link href="https://oynix.com/2019/09/8a33e05ed2b2/"/>
-    <id>https://oynix.com/2019/09/8a33e05ed2b2/</id>
+    <link href="https://oynix.com/8a33e05ed2b2/"/>
+    <id>https://oynix.com/8a33e05ed2b2/</id>
     <published>2019-09-18T15:02:15.000Z</published>
     <updated>2026-12-17T07:37:37.248Z</updated>
     
@@ -3485,8 +3485,8 @@
   
   <entry>
     <title>在AWS Lambda中使用psycopg2连接Redshift</title>
-    <link href="https://oynix.com/2019/09/8ab128bc064d/"/>
-    <id>https://oynix.com/2019/09/8ab128bc064d/</id>
+    <link href="https://oynix.com/8ab128bc064d/"/>
+    <id>https://oynix.com/8ab128bc064d/</id>
     <published>2019-09-17T14:55:54.000Z</published>
     <updated>2026-12-17T07:37:37.247Z</updated>
     
@@ -3512,8 +3512,8 @@
   
   <entry>
     <title>在Spark中加载Redshift数据问题汇总</title>
-    <link href="https://oynix.com/2019/09/0858075fe9aa/"/>
-    <id>https://oynix.com/2019/09/0858075fe9aa/</id>
+    <link href="https://oynix.com/0858075fe9aa/"/>
+    <id>https://oynix.com/0858075fe9aa/</id>
     <published>2019-09-16T16:13:10.000Z</published>
     <updated>2026-12-17T07:37:37.248Z</updated>
     
@@ -3537,8 +3537,8 @@
   
   <entry>
     <title>「AWS」入门安装aws cli</title>
-    <link href="https://oynix.com/2019/08/72b944dc483e/"/>
-    <id>https://oynix.com/2019/08/72b944dc483e/</id>
+    <link href="https://oynix.com/72b944dc483e/"/>
+    <id>https://oynix.com/72b944dc483e/</id>
     <published>2019-08-22T12:57:37.000Z</published>
     <updated>2026-12-17T07:37:37.246Z</updated>
     
@@ -3562,8 +3562,8 @@
   
   <entry>
     <title>Golang 项目结构</title>
-    <link href="https://oynix.com/2019/08/658f0518c9c5/"/>
-    <id>https://oynix.com/2019/08/658f0518c9c5/</id>
+    <link href="https://oynix.com/658f0518c9c5/"/>
+    <id>https://oynix.com/658f0518c9c5/</id>
     <published>2019-08-20T15:28:16.000Z</published>
     <updated>2026-12-17T07:37:37.246Z</updated>
     
@@ -3585,8 +3585,8 @@
   
   <entry>
     <title>AWS EMR 上运行 Spark + Kinesis: NoSuchMethodError: org.apache.spark.internal.Logging</title>
-    <link href="https://oynix.com/2019/08/88a374159ba9/"/>
-    <id>https://oynix.com/2019/08/88a374159ba9/</id>
+    <link href="https://oynix.com/88a374159ba9/"/>
+    <id>https://oynix.com/88a374159ba9/</id>
     <published>2019-08-13T15:47:58.000Z</published>
     <updated>2026-12-17T07:37:37.245Z</updated>
     
@@ -3610,8 +3610,8 @@
   
   <entry>
     <title>摸摸「浮点数」的底</title>
-    <link href="https://oynix.com/2019/06/96f371e1637d/"/>
-    <id>https://oynix.com/2019/06/96f371e1637d/</id>
+    <link href="https://oynix.com/96f371e1637d/"/>
+    <id>https://oynix.com/96f371e1637d/</id>
     <published>2019-06-08T09:24:27.000Z</published>
     <updated>2026-12-17T07:37:37.245Z</updated>
     
@@ -3639,8 +3639,8 @@
   
   <entry>
     <title>「原码 反码 补码 移码」一探究竟（下）</title>
-    <link href="https://oynix.com/2019/01/8b876e38c252/"/>
-    <id>https://oynix.com/2019/01/8b876e38c252/</id>
+    <link href="https://oynix.com/8b876e38c252/"/>
+    <id>https://oynix.com/8b876e38c252/</id>
     <published>2019-01-17T18:39:41.000Z</published>
     <updated>2026-12-17T07:37:37.244Z</updated>
     
@@ -3663,8 +3663,8 @@
   
   <entry>
     <title>「原码 反码 补码 移码」一探究竟（中）</title>
-    <link href="https://oynix.com/2019/01/6b6cdea0969b/"/>
-    <id>https://oynix.com/2019/01/6b6cdea0969b/</id>
+    <link href="https://oynix.com/6b6cdea0969b/"/>
+    <id>https://oynix.com/6b6cdea0969b/</id>
     <published>2019-01-16T17:40:28.000Z</published>
     <updated>2026-12-17T07:37:37.243Z</updated>
     
@@ -3685,8 +3685,8 @@
   
   <entry>
     <title>「原码 反码 补码 移码」一探究竟（上）</title>
-    <link href="https://oynix.com/2019/01/3c07e0b60f9b/"/>
-    <id>https://oynix.com/2019/01/3c07e0b60f9b/</id>
+    <link href="https://oynix.com/3c07e0b60f9b/"/>
+    <id>https://oynix.com/3c07e0b60f9b/</id>
     <published>2019-01-13T18:04:11.000Z</published>
     <updated>2026-12-17T07:37:37.244Z</updated>
     
@@ -3710,8 +3710,8 @@
   
   <entry>
     <title>Goland调整Terminal窗口字体大小</title>
-    <link href="https://oynix.com/2018/12/0db7611ea53f/"/>
-    <id>https://oynix.com/2018/12/0db7611ea53f/</id>
+    <link href="https://oynix.com/0db7611ea53f/"/>
+    <id>https://oynix.com/0db7611ea53f/</id>
     <published>2018-12-04T07:41:26.000Z</published>
     <updated>2026-12-17T07:37:37.241Z</updated>
     
@@ -3735,8 +3735,8 @@
   
   <entry>
     <title>Golang websocket client读取数据</title>
-    <link href="https://oynix.com/2018/11/96674222cb9b/"/>
-    <id>https://oynix.com/2018/11/96674222cb9b/</id>
+    <link href="https://oynix.com/96674222cb9b/"/>
+    <id>https://oynix.com/96674222cb9b/</id>
     <published>2018-11-20T16:00:35.000Z</published>
     <updated>2026-12-17T07:37:37.241Z</updated>
     
@@ -3761,8 +3761,8 @@
   
   <entry>
     <title>Android WebView加载URL不显示图片</title>
-    <link href="https://oynix.com/2018/10/d7f25563d331/"/>
-    <id>https://oynix.com/2018/10/d7f25563d331/</id>
+    <link href="https://oynix.com/d7f25563d331/"/>
+    <id>https://oynix.com/d7f25563d331/</id>
     <published>2018-10-13T06:24:26.000Z</published>
     <updated>2026-12-17T07:37:37.238Z</updated>
     
@@ -3785,8 +3785,8 @@
   
   <entry>
     <title>Program type already present: org.iq80.leveldb.CompressionType</title>
-    <link href="https://oynix.com/2018/08/d6f0337e1e06/"/>
-    <id>https://oynix.com/2018/08/d6f0337e1e06/</id>
+    <link href="https://oynix.com/d6f0337e1e06/"/>
+    <id>https://oynix.com/d6f0337e1e06/</id>
     <published>2018-08-07T02:56:07.000Z</published>
     <updated>2026-12-17T07:37:37.243Z</updated>
     
@@ -3809,8 +3809,8 @@
   
   <entry>
     <title>[翻译]种子词</title>
-    <link href="https://oynix.com/2018/08/8e5f32986875/"/>
-    <id>https://oynix.com/2018/08/8e5f32986875/</id>
+    <link href="https://oynix.com/8e5f32986875/"/>
+    <id>https://oynix.com/8e5f32986875/</id>
     <published>2018-08-01T16:45:41.000Z</published>
     <updated>2026-12-17T07:37:37.238Z</updated>
     
@@ -3833,8 +3833,8 @@
   
   <entry>
     <title>[翻译]比特币确定性钱包</title>
-    <link href="https://oynix.com/2018/08/800659a4f08a/"/>
-    <id>https://oynix.com/2018/08/800659a4f08a/</id>
+    <link href="https://oynix.com/800659a4f08a/"/>
+    <id>https://oynix.com/800659a4f08a/</id>
     <published>2018-08-01T15:32:02.000Z</published>
     <updated>2026-12-17T07:37:37.240Z</updated>
     
@@ -3858,8 +3858,8 @@
   
   <entry>
     <title>[翻译]Bitcoin Address介绍</title>
-    <link href="https://oynix.com/2018/08/58b982a50b05/"/>
-    <id>https://oynix.com/2018/08/58b982a50b05/</id>
+    <link href="https://oynix.com/58b982a50b05/"/>
+    <id>https://oynix.com/58b982a50b05/</id>
     <published>2018-08-01T14:33:23.000Z</published>
     <updated>2026-12-17T07:37:37.243Z</updated>
     
@@ -3883,8 +3883,8 @@
   
   <entry>
     <title>Linux服务器常用命令</title>
-    <link href="https://oynix.com/2018/07/9d9a7652416f/"/>
-    <id>https://oynix.com/2018/07/9d9a7652416f/</id>
+    <link href="https://oynix.com/9d9a7652416f/"/>
+    <id>https://oynix.com/9d9a7652416f/</id>
     <published>2018-07-29T15:53:41.000Z</published>
     <updated>2026-12-17T07:37:37.236Z</updated>
     
@@ -3904,8 +3904,8 @@
   
   <entry>
     <title>持续集成与自动化测试 Continuous Integration，CI</title>
-    <link href="https://oynix.com/2018/05/047b8117092e/"/>
-    <id>https://oynix.com/2018/05/047b8117092e/</id>
+    <link href="https://oynix.com/047b8117092e/"/>
+    <id>https://oynix.com/047b8117092e/</id>
     <published>2018-05-29T05:00:32.000Z</published>
     <updated>2026-12-17T07:37:37.237Z</updated>
     
@@ -3929,8 +3929,8 @@
   
   <entry>
     <title>Java继承机制的弊端</title>
-    <link href="https://oynix.com/2018/05/9eea25a99ac6/"/>
-    <id>https://oynix.com/2018/05/9eea25a99ac6/</id>
+    <link href="https://oynix.com/9eea25a99ac6/"/>
+    <id>https://oynix.com/9eea25a99ac6/</id>
     <published>2018-05-22T11:52:03.000Z</published>
     <updated>2026-12-17T07:37:37.237Z</updated>
     
@@ -3953,8 +3953,8 @@
   
   <entry>
     <title>Android使用netty框架配置SSL适配7.0以上的系统</title>
-    <link href="https://oynix.com/2018/05/126e07ee5590/"/>
-    <id>https://oynix.com/2018/05/126e07ee5590/</id>
+    <link href="https://oynix.com/126e07ee5590/"/>
+    <id>https://oynix.com/126e07ee5590/</id>
     <published>2018-05-18T09:00:11.000Z</published>
     <updated>2026-12-17T07:37:37.236Z</updated>
     
@@ -3976,8 +3976,8 @@
   
   <entry>
     <title>MySql的modify和change区别</title>
-    <link href="https://oynix.com/2018/04/c5c55a98db2f/"/>
-    <id>https://oynix.com/2018/04/c5c55a98db2f/</id>
+    <link href="https://oynix.com/c5c55a98db2f/"/>
+    <id>https://oynix.com/c5c55a98db2f/</id>
     <published>2018-04-27T05:32:04.000Z</published>
     <updated>2026-12-17T07:37:37.234Z</updated>
     
@@ -3999,8 +3999,8 @@
   
   <entry>
     <title>「巧用Gradle构建Android应用」读书整理</title>
-    <link href="https://oynix.com/2018/04/7f249ff0114f/"/>
-    <id>https://oynix.com/2018/04/7f249ff0114f/</id>
+    <link href="https://oynix.com/7f249ff0114f/"/>
+    <id>https://oynix.com/7f249ff0114f/</id>
     <published>2018-04-23T14:37:30.000Z</published>
     <updated>2026-12-17T07:37:37.235Z</updated>
     
@@ -4022,8 +4022,8 @@
   
   <entry>
     <title>gradle各个版本资源</title>
-    <link href="https://oynix.com/2017/12/245bd9a7d843/"/>
-    <id>https://oynix.com/2017/12/245bd9a7d843/</id>
+    <link href="https://oynix.com/245bd9a7d843/"/>
+    <id>https://oynix.com/245bd9a7d843/</id>
     <published>2017-12-20T09:02:41.000Z</published>
     <updated>2026-12-17T07:37:37.233Z</updated>
     
@@ -4046,8 +4046,8 @@
   
   <entry>
     <title>HelloKotlin - Error:Gradle-failed to create directory</title>
-    <link href="https://oynix.com/2017/12/5eb5373e78b9/"/>
-    <id>https://oynix.com/2017/12/5eb5373e78b9/</id>
+    <link href="https://oynix.com/5eb5373e78b9/"/>
+    <id>https://oynix.com/5eb5373e78b9/</id>
     <published>2017-12-04T05:37:07.000Z</published>
     <updated>2026-12-17T07:37:37.234Z</updated>
     
@@ -4070,8 +4070,8 @@
   
   <entry>
     <title>Windows下编译OpenSSL</title>
-    <link href="https://oynix.com/2017/11/8075f4cfc7d0/"/>
-    <id>https://oynix.com/2017/11/8075f4cfc7d0/</id>
+    <link href="https://oynix.com/8075f4cfc7d0/"/>
+    <id>https://oynix.com/8075f4cfc7d0/</id>
     <published>2017-11-20T12:53:53.000Z</published>
     <updated>2026-12-17T07:37:37.235Z</updated>
     
@@ -4094,8 +4094,8 @@
   
   <entry>
     <title>「Effective Java」读书整理</title>
-    <link href="https://oynix.com/2017/11/2ef3b58e394c/"/>
-    <id>https://oynix.com/2017/11/2ef3b58e394c/</id>
+    <link href="https://oynix.com/2ef3b58e394c/"/>
+    <id>https://oynix.com/2ef3b58e394c/</id>
     <published>2017-11-07T08:33:53.000Z</published>
     <updated>2026-12-17T07:37:37.232Z</updated>
     
@@ -4116,8 +4116,8 @@
   
   <entry>
     <title>Android YuvImage直接旋转</title>
-    <link href="https://oynix.com/2017/10/55d1969a6d85/"/>
-    <id>https://oynix.com/2017/10/55d1969a6d85/</id>
+    <link href="https://oynix.com/55d1969a6d85/"/>
+    <id>https://oynix.com/55d1969a6d85/</id>
     <published>2017-10-26T10:58:53.000Z</published>
     <updated>2026-12-17T07:37:37.231Z</updated>
     
@@ -4140,8 +4140,8 @@
   
   <entry>
     <title>ScrollView在SlidingUpPanelLayout中下滑无效问题</title>
-    <link href="https://oynix.com/2017/10/467b20f46805/"/>
-    <id>https://oynix.com/2017/10/467b20f46805/</id>
+    <link href="https://oynix.com/467b20f46805/"/>
+    <id>https://oynix.com/467b20f46805/</id>
     <published>2017-10-24T12:42:53.000Z</published>
     <updated>2026-12-17T07:37:37.231Z</updated>
     
@@ -4163,8 +4163,8 @@
   
   <entry>
     <title>手把手教你实现RecyclerView的下拉刷新和上拉加载更多</title>
-    <link href="https://oynix.com/2017/10/f49b7256166f/"/>
-    <id>https://oynix.com/2017/10/f49b7256166f/</id>
+    <link href="https://oynix.com/f49b7256166f/"/>
+    <id>https://oynix.com/f49b7256166f/</id>
     <published>2017-10-12T01:11:53.000Z</published>
     <updated>2026-12-17T07:37:37.230Z</updated>
     
@@ -4190,8 +4190,8 @@
   
   <entry>
     <title>几分钟完成发布开源库到jCenter</title>
-    <link href="https://oynix.com/2017/10/cb79da36ff8f/"/>
-    <id>https://oynix.com/2017/10/cb79da36ff8f/</id>
+    <link href="https://oynix.com/cb79da36ff8f/"/>
+    <id>https://oynix.com/cb79da36ff8f/</id>
     <published>2017-10-10T02:22:53.000Z</published>
     <updated>2026-12-17T07:37:37.226Z</updated>
     
@@ -4215,8 +4215,8 @@
   
   <entry>
     <title>Android Drawable 和 xml文件转化关系</title>
-    <link href="https://oynix.com/2017/09/62fb68592e6c/"/>
-    <id>https://oynix.com/2017/09/62fb68592e6c/</id>
+    <link href="https://oynix.com/62fb68592e6c/"/>
+    <id>https://oynix.com/62fb68592e6c/</id>
     <published>2017-09-04T08:58:53.000Z</published>
     <updated>2026-12-17T07:37:37.228Z</updated>
     
@@ -4239,8 +4239,8 @@
   
   <entry>
     <title>Android改变图片属性之饱和度</title>
-    <link href="https://oynix.com/2017/09/fac81723890f/"/>
-    <id>https://oynix.com/2017/09/fac81723890f/</id>
+    <link href="https://oynix.com/fac81723890f/"/>
+    <id>https://oynix.com/fac81723890f/</id>
     <published>2017-09-04T06:04:53.000Z</published>
     <updated>2026-12-17T07:37:37.227Z</updated>
     
@@ -4263,8 +4263,8 @@
   
   <entry>
     <title>Android 自定义样式通知栏的坑RemoteServiceException</title>
-    <link href="https://oynix.com/2017/07/600728001ea9/"/>
-    <id>https://oynix.com/2017/07/600728001ea9/</id>
+    <link href="https://oynix.com/600728001ea9/"/>
+    <id>https://oynix.com/600728001ea9/</id>
     <published>2017-07-12T06:58:53.000Z</published>
     <updated>2026-12-17T07:37:37.224Z</updated>
     
@@ -4290,8 +4290,8 @@
   
   <entry>
     <title>Android获取系统相册所有图片</title>
-    <link href="https://oynix.com/2017/06/70f814330051/"/>
-    <id>https://oynix.com/2017/06/70f814330051/</id>
+    <link href="https://oynix.com/70f814330051/"/>
+    <id>https://oynix.com/70f814330051/</id>
     <published>2017-06-05T03:15:53.000Z</published>
     <updated>2026-12-17T07:37:37.222Z</updated>
     
@@ -4312,8 +4312,8 @@
   
   <entry>
     <title>正则表达式(Regular Expression)</title>
-    <link href="https://oynix.com/2017/05/b9d14f0915b6/"/>
-    <id>https://oynix.com/2017/05/b9d14f0915b6/</id>
+    <link href="https://oynix.com/b9d14f0915b6/"/>
+    <id>https://oynix.com/b9d14f0915b6/</id>
     <published>2017-05-11T02:37:53.000Z</published>
     <updated>2026-12-17T07:37:37.229Z</updated>
     
