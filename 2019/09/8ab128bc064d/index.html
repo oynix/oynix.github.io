@@ -1046,15 +1046,37 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
     );
   }
 
+  var shellRendered = false;
+
+  function ensureShell() {
+    if (shellRendered) return;
+    renderShell();
+    shellRendered = true;
+    rootEl.style.display = '';
+    checkMe();
+  }
+
   function loadComments(page) {
     state.page = page || 1;
-    var listEl = rootEl.querySelector('#cfc-list');
-    var pagerEl = rootEl.querySelector('#cfc-pager');
     var url = cfg.serverUrl + '/api/comments?post_id=' + encodeURIComponent(postId) + '&page=' + state.page + '&size=' + cfg.pageSize;
 
     fetch(url, { credentials: 'include' })
-      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: res.ok, status: res.status, data: d };
+        });
+      })
       .then(function (result) {
+        // 不在白名单中（404）时完全不显示评论区
+        if (result.status === 404) {
+          rootEl.innerHTML = '';
+          rootEl.style.display = 'none';
+          shellRendered = false;
+          return;
+        }
+        ensureShell();
+        var listEl = rootEl.querySelector('#cfc-list');
+        var pagerEl = rootEl.querySelector('#cfc-pager');
         if (!result.ok) {
           listEl.innerHTML = '<div class="cfc-empty">' + escHtml(result.data.error || '评论加载失败') + '</div>';
           pagerEl.style.display = 'none';
@@ -1105,7 +1127,10 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         }
       })
       .catch(function () {
-        listEl.innerHTML = '<div class="cfc-empty">评论服务连接失败，请稍后重试</div>';
+        if (shellRendered) {
+          var listEl = rootEl.querySelector('#cfc-list');
+          if (listEl) listEl.innerHTML = '<div class="cfc-empty">评论服务连接失败，请稍后重试</div>';
+        }
       });
   }
 
@@ -1182,8 +1207,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       });
   }
 
-  renderShell();
-  checkMe();
+  rootEl.style.display = 'none';
   loadComments(1);
 });
 </script>
