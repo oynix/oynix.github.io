@@ -425,7 +425,6 @@
 
           </div>
           
-    <div class="comments" id="gitalk-container"></div>
 
 <script>
   window.addEventListener('tabs:register', () => {
@@ -644,26 +643,6 @@
   
 
   
-
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
-
-<script>
-NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
-  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
-    var gitalk = new Gitalk({
-      clientID    : '70fea9109cf120e422df',
-      clientSecret: 'f988e3db3d5c32bf420ceff04fa7de68ce924020',
-      repo        : 'oynix.github.io',
-      owner       : 'oynix',
-      admin       : ['oynix'],
-      id          : 'b891d1a204fbb5cc1593d0d196b60c31',
-        language: '',
-      distractionFreeMode: true
-    });
-    gitalk.render('gitalk-container');
-  }, window.Gitalk);
-});
-</script>
 
 </body>
 </html>
