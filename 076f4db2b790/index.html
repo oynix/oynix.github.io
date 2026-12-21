@@ -1,300 +1,118 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-code-theme="catppuccin-latte">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/p.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/p.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/p.png">
-  <link rel="mask-icon" href="/images/p.png" color="#222">
-  <meta http-equiv="Cache-Control" content="no-transform">
-  <meta http-equiv="Cache-Control" content="no-siteapp">
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asset的一生（二） · oynix&#39;s writting</title>
+<meta name="description" content="oynix&#39;s writting">
 
-<link rel="stylesheet" href="/css/main.css">
-
-<link rel="stylesheet" href="https://fonts.loli.net/css?family=Roboto Mono:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"oynix.com","root":"/","scheme":"Gemini","version":"7.8.0","exturl":true,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"manual"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"cf_comment","storage":true,"lazyload":false,"nav":null,"activeClass":"cf_comment"},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
-  </script>
-
-  <meta name="description" content="转载：原文地址">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Asset的一生（二）">
-<meta property="og:url" content="https://oynix.com/076f4db2b790/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="转载：原文地址">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/3605ea45576b4504b32152cec776b29c.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/8e9c2f0f08c505b1f1bcd7a24b63e444.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/002dc2c43ddfe255ccecb7e9b8a4da4f.gif">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/65fb4378f2fc812d8f81faf4bf2a341f.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/638ae7c1fa44fb4d5b73d97ba8f94560.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/cb70b6ba3a14dd1c41d0250a8c2a88bb.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/9b1774d9c938760c974fda4d944bddc5.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/0c993c2b6e60b355d116f18ede9dfa82.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/24cac18fb43aa7f80d61ef8f712aac4f.png">
-<meta property="og:image" content="https://blog-imgs.oynix.com/2025/10/47a2b3804ec9f79d0a3a230be69bfdc9.png">
-<meta property="article:published_time" content="2025-10-19T14:17:32.000Z">
-<meta property="article:modified_time" content="2026-12-17T07:37:37.370Z">
-<meta property="article:author" content="oynix">
-<meta property="article:tag" content="Unity">
-<meta property="article:tag" content="Repost">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png">
-
-<link rel="canonical" href="https://oynix.com/076f4db2b790/">
+<link rel="icon" href="/images/p.png">
+<link rel="apple-touch-icon" href="/images/p.png">
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writting" href="/atom.xml">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+  :root {
+    --img-max-height: 460px;
+    --img-mobile-max-height: 380px;
+    --img-portrait-max-height: 420px;
+    --img-box-max-width: 85%;
+    --img-sm-max-width: 360px;
+  }
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FDBNTK34GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FDBNTK34GB');
 </script>
 
-  <title>Asset的一生（二） | Hexo</title>
-  
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDBNTK34GB"></script>
-    <script>
-      if (CONFIG.hostname === location.hostname) {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-FDBNTK34GB');
-      }
-    </script>
 
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
-<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">Hexo</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">137</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
-
-  </li>
-        <li class="menu-item menu-item-articles">
-
-    <a href="/articles/" rel="section"><i class="fa fa-blog fa-fw"></i>技术博客</a>
-
-  </li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-        <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
-</div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
-
-    </div>
-  </div>
-
-</div>
-    </header>
-
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <div class="site-shell">
     
-  <div class="reading-progress-bar"></div>
-
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
-
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content post posts-expand">
-            
-
-    
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://oynix.com/076f4db2b790/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/p.png">
-      <meta itemprop="name" content="oynix">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Hexo">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Asset的一生（二）
-        </h1>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2025-10-19 22:17:32" itemprop="dateCreated datePublished" datetime="2025-10-19T22:17:32+08:00">2025-10-19</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Unity/" itemprop="url" rel="index"><span itemprop="name">Unity</span></a>
-                </span>
-            </span>
-
-          
-            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-eye"></i>
-              </span>
-              <span class="post-meta-item-text">阅读次数：</span>
-              <span id="busuanzi_value_page_pv"></span>
-            </span>
-            <span class="post-meta-item" title="本文字数">
-              <span class="post-meta-item-icon">
-                <i class="far fa-file-word"></i>
-              </span>
-                <span class="post-meta-item-text">本文字数：</span>
-              <span>11k</span>
-            </span>
-            <span class="post-meta-item" title="阅读时长">
-              <span class="post-meta-item-icon">
-                <i class="far fa-clock"></i>
-              </span>
-                <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>10 分钟</span>
-            </span>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-brand" href="/">oynix&#39;s writting</a>
+    <nav class="tab-nav" aria-label="主导航">
       
-        <p>转载：<span class="exturl" data-url="aHR0cHM6Ly9kZXZlbG9wZXIudW5pdHkuY24vcHJvamVjdHMvNjE1NjYyMjNlZGJjMmEwMDIxNTU3MzY0">原文地址<i class="fa fa-external-link-alt"></i></span></p>
+        
+          
+          <a
+            class="tab-item is-active"
+            href="/"
+            
+            aria-current="page"
+          >博客</a>
+        
+      
+        
+          
+          <a
+            class="tab-item"
+            href="/articles/"
+            
+            
+          >分享</a>
+        
+      
+        
+          
+            <button type="button" class="tab-item tab-search-btn" id="relax-search-trigger" aria-label="搜索">
+              <svg class="tab-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>搜索</span>
+            </button>
+          
+        
+      
+    </nav>
+  </div>
+</header>
+
+    <main class="site-main">
+      
+<article class="post-article">
+  <header class="post-header">
+    <h1 class="post-title">Asset的一生（二）</h1>
+    <div class="post-meta">
+      
+        <time datetime="2025-10-19T14:17:32.000Z">2025-10-19</time>
+      
+      
+        <span class="meta-dot">·</span>
+        <a class="post-meta-cat" href="/categories/Unity/">Unity</a>
+      
+    </div>
+  </header>
+
+  
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="post-toc-title">目录</div>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Asset%E4%B8%8EAssetBundle"><span class="toc-text">3.Asset与AssetBundle</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BB%80%E4%B9%88%E6%98%AFAssetBundle%EF%BC%9F"><span class="toc-text">1.什么是AssetBundle？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-AssetBundle%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-text">2.AssetBundle的参数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-AssetBundle%E7%9A%84%E8%AF%86%E5%88%AB"><span class="toc-text">3.AssetBundle的识别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-AssetBundle%E7%9A%84%E7%AD%96%E7%95%A5"><span class="toc-text">4.AssetBundle的策略</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Asset%E7%9A%84%E5%8A%A0%E8%BD%BD%E5%8F%8A%E7%AE%A1%E7%90%86"><span class="toc-text">4.Asset的加载及管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Editor%E5%92%8CRuntime%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6%E4%B8%8D%E5%90%8C"><span class="toc-text">1.Editor和Runtime加载机制不同</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%BA%8F%E5%88%97%E5%8C%96%E5%92%8C%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="toc-text">2.序列化和反序列化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-TypeTree%EF%BC%88%E5%85%BC%E5%AE%B9%E6%80%A7%E4%B9%8B%E6%A0%91%EF%BC%89"><span class="toc-text">3.TypeTree（兼容性之树）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%90%8C%E6%AD%A5%E5%92%8C%E5%BC%82%E6%AD%A5"><span class="toc-text">4.同步和异步</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Preload%E4%B8%8EPresistent"><span class="toc-text">5.Preload与Presistent</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Asset%E7%9A%84%E5%8D%B8%E8%BD%BD"><span class="toc-text">5.Asset的卸载</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-UnloadUnusedAssets"><span class="toc-text">1.UnloadUnusedAssets</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-AssetBundle-Unload"><span class="toc-text">2.AssetBundle.Unload</span></a></li></ol></li></ol>
+    </aside>
+  
+
+  <div class="prose post-content">
+    <p>转载：<a target="_blank" rel="noopener" href="https://developer.unity.cn/projects/61566223edbc2a0021557364">原文地址</a></p>
 <span id="more"></span>
 
 <blockquote>
 <p>Unity Asset的简单介绍</p>
 </blockquote>
 <p>由于篇幅问题，所以分了两篇，继续我们上一篇的介绍吧~</p>
-<h2 id="3-Asset与AssetBundle"><a href="#3-Asset与AssetBundle" class="headerlink" title="3.Asset与AssetBundle"></a>3.Asset与AssetBundle</h2><h3 id="1-什么是AssetBundle？"><a href="#1-什么是AssetBundle？" class="headerlink" title="1.什么是AssetBundle？"></a>1.什么是AssetBundle？</h3><p><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5LmNuLzIwMjEuMS9Eb2N1bWVudGF0aW9uL01hbnVhbC9Bc3NldEJ1bmRsZXNJbnRyby5odG1s">AssetBundle<i class="fa fa-external-link-alt"></i></span>是什么？严格来说，AssetBundle是Asset的一个集合，是个压缩包。是什么？严格来说，AssetBundle是Asset的一个集合，是个压缩包。相比直接使用Asset，它有如下几个好处：</p>
+<h2 id="3-Asset与AssetBundle"><a href="#3-Asset与AssetBundle" class="headerlink" title="3.Asset与AssetBundle"></a>3.Asset与AssetBundle</h2><h3 id="1-什么是AssetBundle？"><a href="#1-什么是AssetBundle？" class="headerlink" title="1.什么是AssetBundle？"></a>1.什么是AssetBundle？</h3><p><a target="_blank" rel="noopener" href="https://docs.unity.cn/2021.1/Documentation/Manual/AssetBundlesIntro.html">AssetBundle</a>是什么？严格来说，AssetBundle是Asset的一个集合，是个压缩包。是什么？严格来说，AssetBundle是Asset的一个集合，是个压缩包。相比直接使用Asset，它有如下几个好处：</p>
 <ol>
-<li><p>可以帮我们解决文件之间的依赖关系，一个项目中里面的资源依赖是非常复杂的，AssetBundle可以帮我们解决这样的问题，即<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5M2QuY29tL01hbnVhbC9Bc3NldEJ1bmRsZXMtRGVwZW5kZW5jaWVzLmh0bWw=">Dependencies<i class="fa fa-external-link-alt"></i></span>，但是也可能造成资源冗余的新问题。</p>
+<li><p>可以帮我们解决文件之间的依赖关系，一个项目中里面的资源依赖是非常复杂的，AssetBundle可以帮我们解决这样的问题，即<a target="_blank" rel="noopener" href="https://docs.unity3d.com/Manual/AssetBundles-Dependencies.html">Dependencies</a>，但是也可能造成资源冗余的新问题。</p>
 </li>
 <li><p>可以做一个跨平台，在打包的时候我们希望在不同的平台上用不同的东西，比如说不同平台不同的文件格式，希望打成不同的bundle。</p>
 </li>
@@ -305,11 +123,11 @@
 </ol>
 <p>所以说AssetBundle实际上是Unity的一套虚拟文件系统，它延展了Unity的跨平台性，使我们的Build Pipline的代码是可以一致性的，也就是说我们只需要写一份代码就可以打各个平台的AB，只需要简单的调整一些参数即可。</p>
 <p>AssetBundle简单来说由两部分组成的，一部分就是压缩的内容，叫内容体，还有一部分就是它的头。也就是摘要信息，官方示意图如下：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/48119d8cd31836be6659a229b06da3a3.png"></p>
 <p>实际的AssetBundle要比这个更复杂，它包裹了很多层，最里面那层是大家经常看到的cab为开头的这种key（如下图，我们用AssetStudio查看AssetBundle时就可以看见这个key），再外面一层叫artifactKey，两层去包裹这样的一个AssetBundle。</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/3605ea45576b4504b32152cec776b29c.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/3605ea45576b4504b32152cec776b29c.png"></p>
 <p>还有种特殊的AssetBundle，就是Scene，它是一个单独的AssetBundle，因为它和其他的Asset的处理方式是不一样的，所以Asset和Scene是不能打到一起的，要分开打。</p>
-<p>当我们加载一个AssetBundle的时候，它的头会立刻加载进内存，这个也是我们在Profiler里面经常看到的SerializedFile。剩下的内容，也就是Bundle里面的Asset，它是按需加载的。也就是说如果我们不去加载这个Asset，它是不会从包体里被加载到内存中的。但是有一个例外，就是默认的<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5LmNuLzIwMjEuMS9Eb2N1bWVudGF0aW9uL01hbnVhbC9Bc3NldEJ1bmRsZXMtQ2FjaGUuaHRtbA==">LZMA<i class="fa fa-external-link-alt"></i></span>的压缩，这种压缩格式用一个数据流代表整个AssetBundle，因此要读取里面任意一个Asset的时候需要解压整个数据流。</p>
+<p>当我们加载一个AssetBundle的时候，它的头会立刻加载进内存，这个也是我们在Profiler里面经常看到的SerializedFile。剩下的内容，也就是Bundle里面的Asset，它是按需加载的。也就是说如果我们不去加载这个Asset，它是不会从包体里被加载到内存中的。但是有一个例外，就是默认的<a target="_blank" rel="noopener" href="https://docs.unity.cn/2021.1/Documentation/Manual/AssetBundles-Cache.html">LZMA</a>的压缩，这种压缩格式用一个数据流代表整个AssetBundle，因此要读取里面任意一个Asset的时候需要解压整个数据流。</p>
 <h3 id="2-AssetBundle的参数"><a href="#2-AssetBundle的参数" class="headerlink" title="2.AssetBundle的参数"></a>2.AssetBundle的参数</h3><p>当我们调用Unity的API去打AssetBundle的时候，实际上有很多的参数可以供我们选择。如果没有选择合适的参数，就可能会导致在包体，内存以及加载时间等方面造成很多的浪费。</p>
 <p>实际上我们经常用到的有这么几个：</p>
 <ol>
@@ -330,25 +148,25 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">public class AssetBundleEditor : Editor</span><br><span class="line">&#123;</span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithUncompresse&quot;)]</span><br><span class="line">    public static void BuildBundleWithUncompresse()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, BuildAssetBundleOptions.UncompressedAssetBundle, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithTypeTree&quot;)]</span><br><span class="line">    public static void BuildBundleWithTypeTree()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithoutTypeTree&quot;)]</span><br><span class="line">    public static void BuildBundleWithoutTypeTree()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, </span><br><span class="line">            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.DisableWriteTypeTree, BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    [MenuItem(&quot;Build/BuildBundleWithoutExtraName&quot;)]</span><br><span class="line">    public static void BuildBundleWithoutExtraName()</span><br><span class="line">    &#123;</span><br><span class="line">        BuildPipeline.BuildAssetBundles(Application.streamingAssetsPath, </span><br><span class="line">            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.DisableLoadAssetByFileName | BuildAssetBundleOptions.DisableLoadAssetByFileNameWithExtension,</span><br><span class="line">            BuildTarget.StandaloneWindows64);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>同样的Prefab在四种设置下得到的AssetBundle大小如下图：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/8e9c2f0f08c505b1f1bcd7a24b63e444.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/8e9c2f0f08c505b1f1bcd7a24b63e444.png"></p>
 <p>可以发现在都使用压缩的情况下，用和不用TypeTree大小差了将近30%，可见如果不写入TypeTree，那么当AssetBundle很多的时候，可以节省的大小是非常可观的。个人测试了下，大约2.5G的AssetBundle，如果不写入TypeTree可以缩小到2.2G。</p>
 <p>但是也会发现，不写入FileName这些，AssetBundle似乎并没有什么缩小，这是因为我们的AssetBundle太小了，名字只有一个sphere，所以基本看不出大小上的变化，若点击查看详情，可以发现大约有1字节的变化。DisableLoadAssetByFileName更主要的是针对CPU Time和运行时内存的优化。</p>
 <p>接下来来看看运行时的情况，写一个简单的Demo，来看下不同参数打出来的AssetBundle在内存中的使用情况。点击按钮的时候调用下面代码，加载我们的AssetBundle，首先测试的是使用ChunkBasedCompression打出的AssetBundle：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">void LoadAsset()</span><br><span class="line">&#123;</span><br><span class="line">    AssetBundle ab = AssetBundle.LoadFromFile(Path.Combine(Application.streamingAssetsPath, &quot;sphere&quot;));</span><br><span class="line">    Instantiate(ab.LoadAsset(&quot;Sphere&quot;));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>然后我们打个EXE文件出来测试，一定要在运行时环境测试，build时勾选Development Build。然后运行我们的exe文件，Profiler窗口选择我们运行的程序，点击Load按钮，Take Sample查看Memory项，如下图：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/002dc2c43ddfe255ccecb7e9b8a4da4f.gif"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/002dc2c43ddfe255ccecb7e9b8a4da4f.gif"></p>
 <p>会发现我们的AssetBundle被加载进了内存（如下图），前面提到CAB-xxx包含的是AssetBundle头的信息，因此后面跟着的大小也是AssetBundle头的大小。</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/65fb4378f2fc812d8f81faf4bf2a341f.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/65fb4378f2fc812d8f81faf4bf2a341f.png"></p>
 <p>注意，如果在编辑器里面运行这个Demo测试，你会发现在SerializedFile下加载了茫茫多的资源，这也是因为Unity编辑器为了保证我们编辑时的体验，会预先加载一部分资源，因此我们需要打包出来在运行时测试，得到的结果才是真实环境下的结果。</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/638ae7c1fa44fb4d5b73d97ba8f94560.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/638ae7c1fa44fb4d5b73d97ba8f94560.png"></p>
 <p>然后我们把再加上DisableWriteTypeTree选项来测试一下，得到的结果如下，会发现不写入TypeTree的话，内存空间同样减少了一大截。</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/cb70b6ba3a14dd1c41d0250a8c2a88bb.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/cb70b6ba3a14dd1c41d0250a8c2a88bb.png"></p>
 <p>接着我们使用DisableLoadAssetByFileName(WithExtension)来打测试一下，会发现我们的Asset加载不出来了，因为LoadAsset(“Sphere”)的结果为null了，只有使用全路径才能正确的加载。</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/9b1774d9c938760c974fda4d944bddc5.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/9b1774d9c938760c974fda4d944bddc5.png"></p>
 <h3 id="3-AssetBundle的识别"><a href="#3-AssetBundle的识别" class="headerlink" title="3.AssetBundle的识别"></a>3.AssetBundle的识别</h3><p>当我们前后两次打出AssetBundle的时候，如何判断哪些AssetBundle是有差异的，哪些AssetBundle是没有发生变化的呢？</p>
 <p>很多人会通过计算两次打出来AssetBundle的md5来判断是否发生变化，实际上这种方式是不推荐的。因为在Unity打包的过程中，有一些因素是不稳定的，可能导致你两次打包之后的AssetBundle，虽然你里面的东西没有变，但是打出来的Binary不是严格一致的，从而md5也是不一样的。所以不建议算打出来之后的AssetBundle。那怎么算呢？我们可以算Library里的文件的md5，或者是原文件以及对应的meta文件的md5，用这些算出来的hash做为AssetBundle的变化依据是可以的。</p>
-<p>在跟AssetBundle一起生成出来的 .manifest 文件中，包含有 AssetFileHash 的字段，可以用来作为我们的识别依据。此外在 .manifest 中还有个<span class="exturl" data-url="aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3poLWNuLyVFNSVCRSVBQSVFNyU5MiVCMCVFNSU4NiU5NyVFOSVBNCU5OCVFNiVBMCVBMSVFOSVBOSU5Nw==">CRC<i class="fa fa-external-link-alt"></i></span>（cyclic redundancy check）的字段用来判断AssetBundle的完整性，也常常被加入识别依据当中。</p>
+<p>在跟AssetBundle一起生成出来的 .manifest 文件中，包含有 AssetFileHash 的字段，可以用来作为我们的识别依据。此外在 .manifest 中还有个<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-cn/%E5%BE%AA%E7%92%B0%E5%86%97%E9%A4%98%E6%A0%A1%E9%A9%97">CRC</a>（cyclic redundancy check）的字段用来判断AssetBundle的完整性，也常常被加入识别依据当中。</p>
 <h3 id="4-AssetBundle的策略"><a href="#4-AssetBundle的策略" class="headerlink" title="4.AssetBundle的策略"></a>4.AssetBundle的策略</h3><p>那么我们AssetBundle的大小怎么样是最合适的呢？简单来说不要去走极端，打的过大或过小都是不好的。</p>
 <p>AssetBundle过大的问题：</p>
 <ol>
@@ -365,10 +183,10 @@
 <h2 id="4-Asset的加载及管理"><a href="#4-Asset的加载及管理" class="headerlink" title="4.Asset的加载及管理"></a>4.Asset的加载及管理</h2><h3 id="1-Editor和Runtime加载机制不同"><a href="#1-Editor和Runtime加载机制不同" class="headerlink" title="1.Editor和Runtime加载机制不同"></a>1.Editor和Runtime加载机制不同</h3><p>比如说前面查看Profiler时看的SerializedFile项，在Editor下可以到五十几个，为什么呢？因为使用Unity编辑器的时候，Unity首先保证的是开发过程中的流畅度。因为开发环境的设备一般比较好，所以会尽量把一些资源都提前加载进来，甚至有些情况下，会去额外的加载一些数据来方便和加速大家的编辑和制作过程。</p>
 <p>而在Runtime的时候，Unity会严格保证按需加载的方式，来尽量节省目标设备上的内存和CPU，所以它们是完全不一样的两套模式，加载机制也都是完全不一样的。因此我们不能用以Editor的Profiler去当做衡量标准，一定要去Profiler真机，这个才是最终的衡量标准。</p>
 <h3 id="2-序列化和反序列化"><a href="#2-序列化和反序列化" class="headerlink" title="2.序列化和反序列化"></a>2.序列化和反序列化</h3><p>先来做一个简单的测试，新建一个空场景，里面什么都没有，然后我们创建三个Cube在场景内，如下图：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/0c993c2b6e60b355d116f18ede9dfa82.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/0c993c2b6e60b355d116f18ede9dfa82.png"></p>
 <p>接着我们用文本编辑器打开该Scene文件看一看，会发现里面Cube相关的Object信息会有三份，例如三份Transform，三份MeshRenderer，整个文件大概有400行左右。</p>
 <p>接下来我们把这三个Cube删掉，创建一个Cube的Prefab，放三个该Prefab在场景内，如下图：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/24cac18fb43aa7f80d61ef8f712aac4f.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/24cac18fb43aa7f80d61ef8f712aac4f.png"></p>
 <p>再来看看Scene文件，神奇了，该文件变得只有300行左右了，原本很多重复的Object也没有了，变成了三份PrefabInstance信息：</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">---</span> <span class="type">!u!1001</span> <span class="string">&amp;2515783927632439704</span></span><br><span class="line"><span class="attr">PrefabInstance:</span></span><br><span class="line">  <span class="attr">m_ObjectHideFlags:</span> <span class="number">0</span></span><br><span class="line">  <span class="attr">serializedVersion:</span> <span class="number">2</span></span><br><span class="line">  <span class="attr">m_Modification:</span></span><br><span class="line">    <span class="attr">m_TransformParent:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="attr">m_Modifications:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610787</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_Name</span></span><br><span class="line">      <span class="attr">value:</span> <span class="string">Cube</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610791</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_RootOrder</span></span><br><span class="line">      <span class="attr">value:</span> <span class="number">0</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">target:</span> &#123;<span class="attr">fileID:</span> <span class="number">2515783927589610791</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br><span class="line">      <span class="attr">propertyPath:</span> <span class="string">m_LocalPosition.x</span></span><br><span class="line">      <span class="attr">value:</span> <span class="number">0</span></span><br><span class="line">      <span class="attr">objectReference:</span> &#123;<span class="attr">fileID:</span> <span class="number">0</span>&#125;</span><br><span class="line">    <span class="string">......</span></span><br><span class="line">    <span class="attr">m_RemovedComponents:</span> []</span><br><span class="line">  <span class="attr">m_SourcePrefab:</span> &#123;<span class="attr">fileID:</span> <span class="number">100100000</span>, <span class="attr">guid:</span> <span class="string">d8e3e5db1969c994dacbd9ce76c282fa</span>, <span class="attr">type:</span> <span class="number">3</span>&#125;</span><br></pre></td></tr></table></figure>
 
@@ -378,7 +196,7 @@
 <h3 id="3-TypeTree（兼容性之树）"><a href="#3-TypeTree（兼容性之树）" class="headerlink" title="3.TypeTree（兼容性之树）"></a>3.TypeTree（兼容性之树）</h3><p>在前面介绍打AssetBundle选项的时候，提到了不写入TypeTree的种种好处，那么既然写入TypeTree有这么多的缺点，Unity为什么还要默认写入呢？因为它是为了给Unity跨版本之间做兼容性用的。</p>
 <p>不管是在Prefab文件里或者是meta文件里，经常会看到有一个字段叫作serializedVersion，值是一个数字，它代表着当前Object或者是Importer的数据格式版本。因为随着Unity引擎不断的发展，需要更多或更少的数据格式来描述一个数据内容，当我们每次去做数据更改的时候都会去修改serializedVersion，来表示当前我用的是哪一个版本。</p>
 <p>例如导入同一张图片，在不同Unity版本下的.meta文件如下：</p>
-<p><img data-src="https://blog-imgs.oynix.com/2025/10/47a2b3804ec9f79d0a3a230be69bfdc9.png"></p>
+<p><img src="https://blog-imgs.oynix.com/2025/10/47a2b3804ec9f79d0a3a230be69bfdc9.png"></p>
 <p>通过serializedVersion可以知道2020.3.13的版本在TextureImporter的结构上比起2018.4.20版本已经修改过两次了，例如新版本里多了名为vTOnly的属性。</p>
 <p>如果我们不开启写入TypeTree，Unity在打AssetBundle的时候，只会把Object以及Importer里的值写入到AssetBundle当中，例如图中的0、0、1、0、0等等。然后当我们使用这个AssetBundle的时候，会按照当前Unity的版本对应的格式反向解析这些值，例如第一个值0是mipMapMode，第二个值0是enableMipMap，第三个值1是sRGBTexture。</p>
 <p>这样就会存在一个问题，假如我们的AssetBundle是2018版本打的，然后使用是在2020的版本，那么在反向解析的时候，格式按照的是2020的，那么原本是grayScaleToAlpha的值会被赋值到vTOnly上，并且后面的值也全乱了，就会导致AssetBundle在跨版本后就用不了。</p>
@@ -394,643 +212,42 @@
 <p>注：在2020的版本里，应该会解决这个锁的问题，因此如果一起使用，主线程阻塞的情况会变少。</p>
 <p>参考：</p>
 <ul>
-<li><span class="exturl" data-url="aHR0cHM6Ly9kZXZlbG9wZXIudW5pdHkuY24vZXh0ZXJuYWwtbGluaz9saW5rPWh0dHBzOi8vemh1YW5sYW4uemhpaHUuY29tL3AvMTEzMDQ5OTgy">Jeffrey Zhuang：U3D GetPreloadData 崩溃分析<i class="fa fa-external-link-alt"></i></span></li>
-<li><span class="exturl" data-url="aHR0cHM6Ly9hbnN3ZXIudXdhNGQuY29tL3F1ZXN0aW9uLzU5ZWFlMGM0ZTBhNWU2Mzc3MjRhMTU3Mg==">AssetBundle lockpersistentmanager开销 – UWA问答<i class="fa fa-external-link-alt"></i></span></li>
+<li><a target="_blank" rel="noopener" href="https://developer.unity.cn/external-link?link=https://zhuanlan.zhihu.com/p/113049982">Jeffrey Zhuang：U3D GetPreloadData 崩溃分析</a></li>
+<li><a target="_blank" rel="noopener" href="https://answer.uwa4d.com/question/59eae0c4e0a5e637724a1572">AssetBundle lockpersistentmanager开销 – UWA问答</a></li>
 </ul>
 <h2 id="5-Asset的卸载"><a href="#5-Asset的卸载" class="headerlink" title="5.Asset的卸载"></a>5.Asset的卸载</h2><h3 id="1-UnloadUnusedAssets"><a href="#1-UnloadUnusedAssets" class="headerlink" title="1.UnloadUnusedAssets"></a>1.UnloadUnusedAssets</h3><p>它可以卸载掉那些没用的Asset，把它从内存中清除掉。它也是个Operation，它和加载一样，也是归PreloadManager处理的，它必须独成的，不能并行。因为Unity在一次Load Operation开始的阶段就已经确定了哪些Asset要被Load，所以在Load的过程中又发生了Unload这样的操作，那就会导致有些确定了使用且已经被Load的Asset被卸载掉了，就会导致最后的出错。</p>
 <p>所以Unity现在的设计是一个同步的过程，所以这个过程会造成卡顿。Unity在切换Scene的时候会自动调用一次UnloadUnusedAssets，如果是通过Scene来管理的话就没太大的必要关心造成的卡顿了。如果不是，那就需要自己找些合适的时机去调用一下。</p>
 <h3 id="2-AssetBundle-Unload"><a href="#2-AssetBundle-Unload" class="headerlink" title="2.AssetBundle.Unload"></a>2.AssetBundle.Unload</h3><p>它又分true和false，但是无论哪一个都和上面的不一样，它不是一个Operation，也就是不归PreloadManager管。它会遍历当前加载过的东西，然后去把它删掉。</p>
 <p>如果是true那就是把AssetBundle和它加载出来的Asset全都一起干掉。这个在不合适的时机就有可能发生Runtime的错误。如果是false，那么只是把AssetBundle给丢掉，Asset是不会被扔掉的。那么当你第二次去加载同一个AssetBundle的时候，在内存中就会有两份Asset，因为当AssetBundle被卸载的时候，它和对应的Asset的关系就被切割掉了。所以AssetBundle不知道之前的Asset是不是还在内存中，是不是从自己这加载出来的。所以使用AssetBundle.Unload就很考验游戏的规划。</p>
-<p>Unity为什么不做成Reference？因为Unity内部对于这些Asset实际上是没有Reference的，很多时候是通过遍历去查找，实际上不存在大家想象的ReferenceCount，它和C#其实是不太一样的。目前Unity也是正在解决，或者用<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLnVuaXR5LmNuL1BhY2thZ2VzL2NvbS51bml0eS5hZGRyZXNzYWJsZXNAMS4xOS9tYW51YWwvaW5kZXguaHRtbA==">Addressables<i class="fa fa-external-link-alt"></i></span>可以解决一部分的。  </p>
+<p>Unity为什么不做成Reference？因为Unity内部对于这些Asset实际上是没有Reference的，很多时候是通过遍历去查找，实际上不存在大家想象的ReferenceCount，它和C#其实是不太一样的。目前Unity也是正在解决，或者用<a target="_blank" rel="noopener" href="https://docs.unity.cn/Packages/com.unity.addressables@1.19/manual/index.html">Addressables</a>可以解决一部分的。  </p>
 
+  </div>
+
+  
+    <div class="post-tags">
+      
+        
+          <a class="post-tag" href="/tags/Unity/">#Unity</a>
+        
+      
+        
+          <a class="post-tag" href="/tags/Repost/">#Repost</a>
+        
+      
     </div>
-
-    
-    
-    
-    <div>
-       
-       <div>
-    
-        <div style="text-align:center;color: #ccc;font-size:14px;">------------- (完) -------------</div>
-    
-</div>
-       
-      </div>
-        
-
-<div>
-<ul class="post-copyright">
-  <li class="post-copyright-author">
-    <strong>本文作者： </strong>oynix
-  </li>
-  <li class="post-copyright-link">
-    <strong>本文链接：</strong>
-    <a href="https://oynix.com/076f4db2b790/" title="Asset的一生（二）">https://oynix.com/076f4db2b790/</a>
-  </li>
-  <li class="post-copyright-license">
-    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <span class="exturl" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC96aC1DTg=="><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</span> 许可协议。转载请注明出处！
-  </li>
-</ul>
-</div>
-
-
-      <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/Unity/" rel="tag"># Unity</a>
-              <a href="/tags/Repost/" rel="tag"># Repost</a>
-          </div>
-
-        
-
-
-        
-    <div class="post-nav">
-      <div class="post-nav-item">
-    <a href="/3b17f0e9cc5f/" rel="prev" title="Asset的一生（一）">
-      <i class="fa fa-chevron-left"></i> Asset的一生（一）
-    </a></div>
-      <div class="post-nav-item">
-    <a href="/5f5af27a11fb/" rel="next" title="裁剪粒子系统">
-      裁剪粒子系统 <i class="fa fa-chevron-right"></i>
-    </a></div>
-    </div>
-      </footer>
-    
-  </article>
-  
-  
   
 
+  
 
-
-          </div>
-          
-    <div class="comments cfc-hidden" id="cf-comments"></div>
-
+  
+<section class="comments-section cfc-hidden" id="cf-comments"></section>
 <script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
+(function () {
+  var rootEl = document.querySelector('#cf-comments');
+  if (!rootEl) return;
 
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Asset%E4%B8%8EAssetBundle"><span class="nav-text">3.Asset与AssetBundle</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BB%80%E4%B9%88%E6%98%AFAssetBundle%EF%BC%9F"><span class="nav-text">1.什么是AssetBundle？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-AssetBundle%E7%9A%84%E5%8F%82%E6%95%B0"><span class="nav-text">2.AssetBundle的参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-AssetBundle%E7%9A%84%E8%AF%86%E5%88%AB"><span class="nav-text">3.AssetBundle的识别</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-AssetBundle%E7%9A%84%E7%AD%96%E7%95%A5"><span class="nav-text">4.AssetBundle的策略</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-Asset%E7%9A%84%E5%8A%A0%E8%BD%BD%E5%8F%8A%E7%AE%A1%E7%90%86"><span class="nav-text">4.Asset的加载及管理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Editor%E5%92%8CRuntime%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6%E4%B8%8D%E5%90%8C"><span class="nav-text">1.Editor和Runtime加载机制不同</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%BA%8F%E5%88%97%E5%8C%96%E5%92%8C%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-text">2.序列化和反序列化</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-TypeTree%EF%BC%88%E5%85%BC%E5%AE%B9%E6%80%A7%E4%B9%8B%E6%A0%91%EF%BC%89"><span class="nav-text">3.TypeTree（兼容性之树）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%90%8C%E6%AD%A5%E5%92%8C%E5%BC%82%E6%AD%A5"><span class="nav-text">4.同步和异步</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-Preload%E4%B8%8EPresistent"><span class="nav-text">5.Preload与Presistent</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-Asset%E7%9A%84%E5%8D%B8%E8%BD%BD"><span class="nav-text">5.Asset的卸载</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-UnloadUnusedAssets"><span class="nav-text">1.UnloadUnusedAssets</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-AssetBundle-Unload"><span class="nav-text">2.AssetBundle.Unload</span></a></li></ol></li></ol></div>
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="oynix"
-      src="/images/p.png">
-  <p class="site-author-name" itemprop="name">oynix</p>
-  <div class="site-description" itemprop="description"></div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">188</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-            <a href="/categories/">
-          
-        <span class="site-state-item-count">40</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">137</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oynix"><i class="fab fa-github fa-fw"></i>GitHub</span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOm95bml4b0BnbWFpbC5jb20=" title="E-Mail → mailto:oynixo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC96aC1DTg=="><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></span>
-  </div>
-
-
-
-      </div>
-        <div class="back-to-top motion-element">
-          <i class="fa fa-arrow-up"></i>
-          <span>0%</span>
-        </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2017 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fas fa-basketball-ball"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">oynix</span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-area"></i>
-    </span>
-    <span title="站点总字数">654k</span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">9:55</span>
-</div>
-  <div class="powered-by">由 <span class="exturl theme-link" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl theme-link" data-url="aHR0cHM6Ly90aGVtZS1uZXh0Lm9yZw==">NexT.Gemini</span> 强力驱动
-  </div>
-
-
-    <script async src="//dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-        
-<div class="busuanzi-count">
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/medium-zoom@1/dist/medium-zoom.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/lozad@1/dist/lozad.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-  
-
-
-
-
-  
-<script src="/js/local-search.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
-<style>
-  #cf-comments.cfc-hidden {
-    display: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-  #cf-comments {
-    margin-top: 28px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: #333;
-  }
-  .cfc-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 18px;
-    background: #fff;
-  }
-  .cfc-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .cfc-admin-tip {
-    font-size: 12px;
-    color: #1d4ed8;
-    background: #eff6ff;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 500;
-  }
-  .cfc-reply-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f3f4f6;
-    border-radius: 6px;
-    padding: 6px 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: #4b5563;
-  }
-  .cfc-reply-cancel {
-    border: none;
-    background: transparent;
-    color: #dc2626;
-    cursor: pointer;
-    font-size: 12px;
-  }
-  .cfc-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 640px) {
-    .cfc-row { grid-template-columns: 1fr; }
-  }
-  .cfc-input, .cfc-textarea {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: inherit;
-    box-sizing: border-box;
-    background: #fff;
-    color: #111827;
-  }
-  .cfc-input:focus, .cfc-textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
-  }
-  .cfc-textarea {
-    min-height: 96px;
-    resize: vertical;
-  }
-  .cfc-form-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-  .cfc-msg {
-    font-size: 13px;
-    color: #6b7280;
-  }
-  .cfc-msg.error { color: #dc2626; }
-  .cfc-msg.success { color: #059669; }
-  .cfc-btn {
-    padding: 7px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb;
-    color: #fff;
-    font-size: 13px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-  .cfc-btn:hover { background: #1d4ed8; }
-  .cfc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .cfc-btn-secondary {
-    padding: 7px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-    color: #374151;
-    font-size: 13px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-  .cfc-btn-secondary:hover { background: #f3f4f6; }
-  .cfc-btn-secondary.active {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
-  }
-  .cfc-form-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cfc-preview-box {
-    min-height: 96px;
-    padding: 10px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fafafa;
-    box-sizing: border-box;
-  }
-  .cfc-list { margin-top: 22px; }
-  .cfc-item {
-    padding: 14px 0;
-    border-top: 1px solid #f0f0f0;
-  }
-  .cfc-item-main {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .cfc-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: #f3f4f6;
-    object-fit: cover;
-  }
-  .cfc-body { flex: 1; min-width: 0; }
-  .cfc-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-  #cf-comments .cfc-nick,
-  #cf-comments a.cfc-nick,
-  #cf-comments a.cfc-nick:hover {
-    font-weight: 600;
-    color: #111827;
-    text-decoration: none !important;
-    border-bottom: none !important;
-  }
-  #cf-comments a.cfc-nick:hover { color: #2563eb; }
-  .cfc-admin-badge {
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: #2563eb;
-    color: #fff;
-    font-weight: 500;
-  }
-  .cfc-time {
-    font-size: 12px;
-    color: #9ca3af;
-  }
-  .cfc-meta-right {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cfc-floor {
-    font-size: 12px;
-    color: #9ca3af;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    user-select: text;
-  }
-  .cfc-reply-btn {
-    border: none;
-    background: transparent;
-    color: #6b7280;
-    font-size: 12px;
-    cursor: pointer;
-    padding: 2px 6px;
-  }
-  .cfc-reply-btn:hover { color: #2563eb; }
-  .cfc-content {
-    color: #1f2937;
-    word-break: break-word;
-  }
-  .cfc-content p { margin: 5px 0; }
-  .cfc-content h1, .cfc-content h2, .cfc-content h3,
-  .cfc-content h4, .cfc-content h5, .cfc-content h6 {
-    margin: 10px 0 6px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-    color: #111827 !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-  .cfc-content h1 { font-size: 18px !important; }
-  .cfc-content h2 { font-size: 16px !important; }
-  .cfc-content h3 { font-size: 15px !important; }
-  .cfc-content h4, .cfc-content h5, .cfc-content h6 { font-size: 14px !important; }
-  .cfc-content ul, .cfc-content ol {
-    margin: 6px 0 !important;
-    padding-left: 22px !important;
-  }
-  .cfc-content li { margin: 2px 0; }
-  .cfc-content hr {
-    border: none !important;
-    border-top: 1px solid #e5e7eb !important;
-    margin: 10px 0 !important;
-  }
-  .cfc-content a {
-    color: #2563eb;
-    text-decoration: underline;
-    border-bottom: none !important;
-  }
-  .cfc-content img {
-    max-width: 100%;
-    border-radius: 6px;
-    margin: 6px 0;
-  }
-  #cf-comments .cfc-content pre {
-    background: #1e293b !important;
-    color: #e2e8f0 !important;
-    padding: 12px 14px !important;
-    border-radius: 8px !important;
-    overflow-x: auto !important;
-    font-size: 13px !important;
-    line-height: 1.55 !important;
-    margin: 8px 0 !important;
-    text-shadow: none !important;
-  }
-  #cf-comments .cfc-content code {
-    background: #f1f5f9 !important;
-    color: #c7254e !important;
-    padding: 2px 5px !important;
-    border-radius: 4px !important;
-    font-size: 13px !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-    text-shadow: none !important;
-  }
-  #cf-comments .cfc-content pre code {
-    background: transparent !important;
-    color: #e2e8f0 !important;
-    padding: 0 !important;
-    font-size: 13px !important;
-    white-space: pre !important;
-  }
-  #cf-comments .cfc-content blockquote {
-    margin: 8px 0 !important;
-    padding: 4px 12px !important;
-    border-left: 3px solid #cbd5e1 !important;
-    background: #f8fafc !important;
-    color: #475569 !important;
-  }
-  .cfc-deleted {
-    color: #9ca3af;
-    font-style: italic;
-    font-size: 13px;
-  }
-  #cf-comments .cfc-reply-to,
-  #cf-comments a.cfc-reply-to,
-  #cf-comments a.cfc-reply-to:hover {
-    color: #2563eb;
-    font-size: 13px;
-    margin-right: 6px;
-    text-decoration: none !important;
-    border-bottom: none !important;
-    font-weight: 500;
-  }
-  #cf-comments .cfc-reply-floor {
-    color: #9ca3af;
-    font-size: 12px;
-    font-weight: 400;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    margin-left: 3px;
-    text-decoration: none !important;
-    border-bottom: none !important;
-  }
-  /* 方案 A：所有回复统一 1 级缩进 */
-  .cfc-replies {
-    margin-left: 44px;
-    margin-top: 10px;
-    padding-left: 14px;
-    border-left: 2px solid #e5e7eb;
-  }
-  @media (max-width: 640px) {
-    .cfc-replies { margin-left: 18px; padding-left: 10px; }
-  }
-  .cfc-reply-item {
-    padding: 10px 0;
-    border-top: 1px dashed #f0f0f0;
-  }
-  .cfc-reply-item:first-child { border-top: none; padding-top: 4px; }
-  .cfc-reply-item .cfc-avatar { width: 30px; height: 30px; }
-  .cfc-pager {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .cfc-pager button {
-    padding: 5px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .cfc-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .cfc-empty {
-    text-align: center;
-    color: #9ca3af;
-    padding: 20px 0;
-  }
-</style>
-
-<script>
-NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   var cfg = {
-    serverUrl: "https://comment.oynix.com".replace(/\/+$/, ''),
+    serverUrl: "https://comment.oynix.com",
     pageSize: Number(10) || 10,
     placeholder: "撰写评论...",
     avatarCdn: "https://gravatar.loli.net/avatar/",
@@ -1047,8 +264,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   }
 
   var postId = resolvePostId();
-  var rootEl = document.querySelector('#cf-comments');
-  if (!rootEl || !postId) return;
+  if (!postId) return;
 
   var state = {
     page: 1,
@@ -1063,19 +279,16 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
     });
   }
 
-  // 安全的完整 Markdown 渲染器（先全量 HTML 转义，再转为白名单标签，零 XSS 风险）
   function renderMarkdown(raw) {
     var text = escHtml(raw || '').replace(/\r\n?/g, '\n');
     var codeBlocks = [];
 
-    // 1. 提取围栏代码块 ```lang ... ```
     text = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, function (_, lang, code) {
       var idx = codeBlocks.length;
       var cleanCode = code.replace(/\n$/, '');
       codeBlocks.push('<pre><code>' + cleanCode + '</code></pre>');
       return '\n@@CODEBLOCK_' + idx + '@@\n';
     });
-    // 兼容单行 ```code``` 写法
     text = text.replace(/```([^`\n]+)```/g, function (_, code) {
       var idx = codeBlocks.length;
       codeBlocks.push('<pre><code>' + code.trim() + '</code></pre>');
@@ -1090,28 +303,23 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         return '@@INLINE_TOKEN_' + idx + '@@';
       }
 
-      // 1. 行内代码
       var s = line.replace(/`([^`\n]+)`/g, function (_, code) {
         return stash('<code>' + code + '</code>');
       });
 
-      // 2. 图片 ![alt](https://... "optional title")，支持 http/https 和协议相对 //
       s = s.replace(/!\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, alt, url) {
         return stash('<img src="' + url + '" alt="' + alt + '" loading="lazy" />');
       });
 
-      // 3. 链接 [text](https://...)，若 text 为空则回退显示 url 本身
       s = s.replace(/\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, label, url) {
         var display = label.trim() ? label : url;
         return stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + display + '</a>');
       });
 
-      // 4. 自动识别裸链接
       s = s.replace(/(^|[\s(（])(https?:\/\/[^\s<)）]+)/g, function (_, prefix, url) {
         return prefix + stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + url + '</a>');
       });
 
-      // 5. 粗斜体、粗体、斜体、删除线（不会再破坏上面 stashed 的图片和链接 URL 中的 _ / * / ~）
       s = s.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong><em>$1</em></strong>');
       s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
       s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
@@ -1128,7 +336,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
     var lines = text.split('\n');
     var html = [];
     var inQuote = false;
-    var listType = ''; // 'ul' | 'ol' | ''
+    var listType = '';
     var paraBuf = [];
 
     function flushPara() {
@@ -1149,65 +357,43 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       var trimmed = line.trim();
 
       if (trimmed === '') {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         continue;
       }
-
       if (/^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         html.push(trimmed);
         continue;
       }
-
-      // 分割线 --- / *** / ___
       if (/^([-*_])\1{2,}$/.test(trimmed)) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         html.push('<hr />');
         continue;
       }
-
-      // 标题 # ~ ######
       var headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
       if (headingMatch) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         var level = headingMatch[1].length;
         html.push('<h' + level + '>' + renderInline(headingMatch[2]) + '</h' + level + '>');
         continue;
       }
-
-      // 引用块 >
       if (/^&gt;\s?/.test(trimmed)) {
-        flushPara();
-        closeList();
+        flushPara(); closeList();
         if (!inQuote) { html.push('<blockquote>'); inQuote = true; }
         html.push('<p>' + renderInline(trimmed.replace(/^&gt;\s?/, '')) + '</p>');
         continue;
       } else {
         closeQuote();
       }
-
-      // 无序列表 - / * / +（含任务列表）
       var ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
       if (ulMatch) {
         flushPara();
         if (listType && listType !== 'ul') closeList();
         if (!listType) { html.push('<ul>'); listType = 'ul'; }
-        var liText = ulMatch[1]
-          .replace(/^\[x\]\s+/i, '☑ ')
-          .replace(/^\[\s\]\s+/, '☐ ');
+        var liText = ulMatch[1].replace(/^\[x\]\s+/i, '☑ ').replace(/^\[\s\]\s+/, '☐ ');
         html.push('<li>' + renderInline(liText) + '</li>');
         continue;
       }
-
-      // 有序列表 1.
       var olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
       if (olMatch) {
         flushPara();
@@ -1216,15 +402,11 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         html.push('<li>' + renderInline(olMatch[1]) + '</li>');
         continue;
       }
-
       closeList();
       paraBuf.push(line);
     }
 
-    flushPara();
-    closeQuote();
-    closeList();
-
+    flushPara(); closeQuote(); closeList();
     return html.join('').replace(/@@CODEBLOCK_(\d+)@@/g, function (_, i) {
       return codeBlocks[Number(i)];
     });
@@ -1233,7 +415,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   function fmtTime(ts) {
     var d = new Date(Number(ts));
     var pad = function (n) { return String(n).padStart(2, '0'); };
-    return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
   function avatarUrl(md5) {
@@ -1262,25 +444,33 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       '<div class="cfc-card">' +
         '<div class="cfc-header">' +
           '<span id="cfc-count">评论</span>' +
-          '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
         '</div>' +
         '<div id="cfc-reply-banner" class="cfc-reply-banner" style="display:none">' +
           '<span id="cfc-reply-text"></span>' +
           '<button type="button" class="cfc-reply-cancel" id="cfc-reply-cancel">取消回复</button>' +
         '</div>' +
-        '<form id="cfc-form">' +
-          '<div class="cfc-row">' +
-            '<input class="cfc-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
-            '<input class="cfc-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不会公开）" />' +
-            '<input class="cfc-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
-          '</div>' +
+        '<form id="cfc-form" class="cfc-editor is-collapsed" novalidate>' +
           '<textarea class="cfc-textarea" name="content" required maxlength="5000" placeholder="' + escHtml(cfg.placeholder) + '"></textarea>' +
           '<div class="cfc-preview-box cfc-content" id="cfc-preview-box" style="display:none"></div>' +
-          '<div class="cfc-form-foot">' +
-            '<span class="cfc-msg" id="cfc-msg">支持 Markdown 语法</span>' +
-            '<div class="cfc-form-actions">' +
-              '<button class="cfc-btn-secondary" type="button" id="cfc-preview-btn">预览</button>' +
-              '<button class="cfc-btn" type="submit" id="cfc-submit">发表评论</button>' +
+          '<div class="cfc-editor-drawer" id="cfc-drawer">' +
+            '<div class="cfc-identity-fields" id="cfc-identity-fields">' +
+              '<input class="cfc-inline-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
+              '<input class="cfc-inline-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不公开）" />' +
+              '<input class="cfc-inline-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
+            '</div>' +
+            '<div class="cfc-form-foot">' +
+              '<div class="cfc-foot-left">' +
+                '<span class="cfc-identity-summary" id="cfc-identity-summary" style="display:none">' +
+                  '<span id="cfc-identity-label"></span>' +
+                  '<button type="button" class="cfc-link-btn" id="cfc-identity-edit">修改</button>' +
+                '</span>' +
+                '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
+                '<span class="cfc-msg" id="cfc-msg">支持 Markdown</span>' +
+              '</div>' +
+              '<div class="cfc-form-actions">' +
+                '<button class="cfc-btn-secondary" type="button" id="cfc-preview-btn">预览</button>' +
+                '<button class="cfc-btn" type="submit" id="cfc-submit">发表</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</form>' +
@@ -1293,6 +483,13 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       '</div>';
 
     var form = rootEl.querySelector('#cfc-form');
+    var textarea = form.elements.content;
+    var identityFields = rootEl.querySelector('#cfc-identity-fields');
+    var identitySummary = rootEl.querySelector('#cfc-identity-summary');
+    var identityLabel = rootEl.querySelector('#cfc-identity-label');
+    var identityEditBtn = rootEl.querySelector('#cfc-identity-edit');
+    var editingIdentity = false;
+
     try {
       var saved = JSON.parse(localStorage.getItem('cfc_guest_info') || '{}');
       if (saved.nickname) form.elements.nickname.value = saved.nickname;
@@ -1300,11 +497,59 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       if (saved.website) form.elements.website.value = saved.website;
     } catch (e) {}
 
+    function hasSavedIdentity() {
+      return Boolean(form.elements.nickname.value.trim() && form.elements.email.value.trim());
+    }
+
+    function syncIdentityView() {
+      if (hasSavedIdentity() && !editingIdentity) {
+        identityFields.style.display = 'none';
+        identityLabel.textContent = form.elements.nickname.value.trim();
+        identitySummary.style.display = 'inline-flex';
+      } else {
+        identityFields.style.display = 'grid';
+        identitySummary.style.display = 'none';
+      }
+    }
+
+    function expandEditor() {
+      form.classList.remove('is-collapsed');
+      syncIdentityView();
+    }
+
+    function maybeCollapseEditor() {
+      if (isPreview || state.replyTarget || textarea.value.trim()) return;
+      if (form.contains(document.activeElement)) return;
+      form.classList.add('is-collapsed');
+    }
+
+    syncIdentityView();
+    rootEl._expandEditor = expandEditor;
+    rootEl._showIdentityFields = function () {
+      editingIdentity = true;
+      expandEditor();
+    };
+    rootEl._syncIdentity = function () {
+      editingIdentity = false;
+      syncIdentityView();
+    };
+
+    textarea.addEventListener('focus', expandEditor);
+    form.addEventListener('focusout', function () {
+      setTimeout(maybeCollapseEditor, 120);
+    });
+
+    identityEditBtn.addEventListener('click', function () {
+      editingIdentity = true;
+      syncIdentityView();
+      form.elements.nickname.focus();
+    });
+
     rootEl.querySelector('#cfc-reply-cancel').addEventListener('click', function () {
       state.replyTarget = null;
       rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+      maybeCollapseEditor();
     });
-
     rootEl.querySelector('#cfc-prev').addEventListener('click', function () {
       if (state.page > 1) loadComments(state.page - 1);
     });
@@ -1314,19 +559,17 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
 
     var previewBtn = rootEl.querySelector('#cfc-preview-btn');
     var previewBox = rootEl.querySelector('#cfc-preview-box');
-    var textarea = form.elements.content;
     var isPreview = false;
 
     function setPreviewMode(next) {
       isPreview = Boolean(next);
       if (isPreview) {
+        expandEditor();
         var raw = textarea.value.trim();
-        previewBox.innerHTML = raw
-          ? renderMarkdown(raw)
-          : '<div class="cfc-deleted">暂无内容可预览</div>';
+        previewBox.innerHTML = raw ? renderMarkdown(raw) : '<div class="cfc-deleted">暂无内容可预览</div>';
         textarea.style.display = 'none';
         previewBox.style.display = 'block';
-        previewBtn.textContent = '继续编辑';
+        previewBtn.textContent = '编辑';
         previewBtn.classList.add('active');
       } else {
         previewBox.style.display = 'none';
@@ -1336,11 +579,8 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       }
     }
 
-    previewBtn.addEventListener('click', function () {
-      setPreviewMode(!isPreview);
-    });
+    previewBtn.addEventListener('click', function () { setPreviewMode(!isPreview); });
     rootEl._resetPreview = function () { setPreviewMode(false); };
-
     form.addEventListener('submit', onSubmit);
   }
 
@@ -1360,15 +600,12 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       var parentFloor = item.parent_id ? '<span class="cfc-reply-floor">#' + escHtml(item.parent_id) + '</span>' : '';
       replyPrefix = '<a class="cfc-reply-to" href="#cfc-comment-' + escHtml(item.parent_id || '') + '">@' + escHtml(item.reply_to_nickname) + parentFloor + '</a>';
     }
-
     var bodyHtml = isDeleted
       ? '<div class="cfc-deleted">' + escHtml(cfg.deletedText) + '</div>'
       : '<div class="cfc-content">' + replyPrefix + renderMarkdown(item.content) + '</div>';
-
     var replyBtn = !isDeleted
       ? '<button type="button" class="cfc-reply-btn" data-reply-id="' + item.id + '" data-reply-nick="' + escHtml(item.nickname) + '">回复</button>'
       : '';
-
     var floorHtml = '<span class="cfc-floor">#' + escHtml(item.id) + '</span>';
 
     return (
@@ -1387,13 +624,11 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   }
 
   var shellRendered = false;
-
   function ensureShell() {
     if (shellRendered) return;
     renderShell();
     shellRendered = true;
     rootEl.classList.remove('cfc-hidden');
-    rootEl.style.display = '';
     checkMe();
   }
 
@@ -1408,7 +643,6 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         });
       })
       .then(function (result) {
-        // 不在白名单中（404）时直接移除整个评论区容器，避免 NexT .comments 样式残留大白条
         if (result.status === 404) {
           rootEl.remove();
           shellRendered = false;
@@ -1428,7 +662,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
 
         var items = d.comments || [];
         if (items.length === 0) {
-          listEl.innerHTML = '<div class="cfc-empty">暂无评论，来抢个沙发吧~</div>';
+          listEl.innerHTML = '<div class="cfc-empty">暂无评论</div>';
           pagerEl.style.display = 'none';
           return;
         }
@@ -1451,6 +685,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
             };
             rootEl.querySelector('#cfc-reply-text').textContent = '正在回复 @' + state.replyTarget.nickname;
             rootEl.querySelector('#cfc-reply-banner').style.display = 'flex';
+            if (rootEl._expandEditor) rootEl._expandEditor();
             var textarea = rootEl.querySelector('#cfc-form textarea[name="content"]');
             textarea.focus();
             textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1506,6 +741,27 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       client_meta: collectClientMeta()
     };
 
+    if (!payload.content) {
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '请先输入评论内容';
+      form.elements.content.focus();
+      return;
+    }
+    if (!payload.nickname || !payload.email) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = !payload.nickname ? '请填写昵称' : '请填写邮箱';
+      (!payload.nickname ? form.elements.nickname : form.elements.email).focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '邮箱格式不正确';
+      form.elements.email.focus();
+      return;
+    }
+
     try {
       localStorage.setItem('cfc_guest_info', JSON.stringify({
         nickname: payload.nickname,
@@ -1533,6 +789,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         }
         form.elements.content.value = '';
         if (rootEl._resetPreview) rootEl._resetPreview();
+        if (rootEl._syncIdentity) rootEl._syncIdentity();
         state.replyTarget = null;
         rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
         msgEl.className = 'cfc-msg success';
@@ -1548,10 +805,71 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       });
   }
 
-  rootEl.classList.add('cfc-hidden');
   loadComments(1);
-});
+})();
 </script>
 
+
+</article>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2017–2026 oynix</span>
+    
+      <div class="footer-links">
+        
+          <a href="https://github.com/oynix" target="_blank" rel="noopener noreferrer">GitHub</a>
+        
+          <a href="mailto:oynixo@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+        
+          <a href="/atom.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+        
+      </div>
+    
+  </div>
+</footer>
+
+  </div>
+  
+<div class="search-overlay" id="relax-search-overlay" hidden aria-hidden="true">
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-header">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="relax-search-input"
+        class="search-input"
+        placeholder="输入关键词搜索文章..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="search-close" id="relax-search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-body" id="relax-search-results">
+      <div class="search-hint">输入标题或正文关键词进行搜索</div>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    
+    window.RELAX_CONFIG = {
+      searchPath: "/search.json",
+      codeCopy: true,
+      image: {
+        zoom: true,
+        smartSizing: true,
+        wideRatio: 1.6,
+        urlSuffix: true
+      }
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

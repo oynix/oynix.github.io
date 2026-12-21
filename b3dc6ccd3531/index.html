@@ -1,280 +1,109 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-code-theme="catppuccin-latte">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/p.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/p.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/p.png">
-  <link rel="mask-icon" href="/images/p.png" color="#222">
-  <meta http-equiv="Cache-Control" content="no-transform">
-  <meta http-equiv="Cache-Control" content="no-siteapp">
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS Lambda + API Gateway 搭建全流程 · oynix&#39;s writting</title>
+<meta name="description" content="oynix&#39;s writting">
 
-<link rel="stylesheet" href="/css/main.css">
-
-<link rel="stylesheet" href="https://fonts.loli.net/css?family=Roboto Mono:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"oynix.com","root":"/","scheme":"Gemini","version":"7.8.0","exturl":true,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"manual"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"cf_comment","storage":true,"lazyload":false,"nav":null,"activeClass":"cf_comment"},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
-  </script>
-
-  <meta name="description" content="API Gateway接收请求，继而传递给Lambda处理。">
-<meta property="og:type" content="article">
-<meta property="og:title" content="AWS Lambda + API Gateway 搭建全流程">
-<meta property="og:url" content="https://oynix.com/b3dc6ccd3531/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="API Gateway接收请求，继而传递给Lambda处理。">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2022-07-16T03:29:37.000Z">
-<meta property="article:modified_time" content="2026-12-17T07:37:37.292Z">
-<meta property="article:author" content="oynix">
-<meta property="article:tag" content="AWS">
-<meta property="article:tag" content="Lambda">
-<meta property="article:tag" content="API Gateway">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="https://oynix.com/b3dc6ccd3531/">
+<link rel="icon" href="/images/p.png">
+<link rel="apple-touch-icon" href="/images/p.png">
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writting" href="/atom.xml">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+  :root {
+    --img-max-height: 460px;
+    --img-mobile-max-height: 380px;
+    --img-portrait-max-height: 420px;
+    --img-box-max-width: 85%;
+    --img-sm-max-width: 360px;
+  }
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FDBNTK34GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FDBNTK34GB');
 </script>
 
-  <title>AWS Lambda + API Gateway 搭建全流程 | Hexo</title>
-  
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDBNTK34GB"></script>
-    <script>
-      if (CONFIG.hostname === location.hostname) {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-FDBNTK34GB');
-      }
-    </script>
 
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
-<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">Hexo</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">137</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">40</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">188</span></a>
-
-  </li>
-        <li class="menu-item menu-item-articles">
-
-    <a href="/articles/" rel="section"><i class="fa fa-blog fa-fw"></i>技术博客</a>
-
-  </li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-        <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
-</div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
-
-    </div>
-  </div>
-
-</div>
-    </header>
-
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <div class="site-shell">
     
-  <div class="reading-progress-bar"></div>
-
-  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4" title="Follow me on GitHub" aria-label="Follow me on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
-
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content post posts-expand">
-            
-
-    
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://oynix.com/b3dc6ccd3531/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/p.png">
-      <meta itemprop="name" content="oynix">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Hexo">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          AWS Lambda + API Gateway 搭建全流程
-        </h1>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2022-07-16 11:29:37" itemprop="dateCreated datePublished" datetime="2022-07-16T11:29:37+08:00">2022-07-16</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/AWS/" itemprop="url" rel="index"><span itemprop="name">AWS</span></a>
-                </span>
-            </span>
-
-          
-            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-eye"></i>
-              </span>
-              <span class="post-meta-item-text">阅读次数：</span>
-              <span id="busuanzi_value_page_pv"></span>
-            </span>
-            <span class="post-meta-item" title="本文字数">
-              <span class="post-meta-item-icon">
-                <i class="far fa-file-word"></i>
-              </span>
-                <span class="post-meta-item-text">本文字数：</span>
-              <span>14k</span>
-            </span>
-            <span class="post-meta-item" title="阅读时长">
-              <span class="post-meta-item-icon">
-                <i class="far fa-clock"></i>
-              </span>
-                <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>13 分钟</span>
-            </span>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-brand" href="/">oynix&#39;s writting</a>
+    <nav class="tab-nav" aria-label="主导航">
       
-        <p>API Gateway接收请求，继而传递给Lambda处理。</p>
+        
+          
+          <a
+            class="tab-item is-active"
+            href="/"
+            
+            aria-current="page"
+          >博客</a>
+        
+      
+        
+          
+          <a
+            class="tab-item"
+            href="/articles/"
+            
+            
+          >分享</a>
+        
+      
+        
+          
+            <button type="button" class="tab-item tab-search-btn" id="relax-search-trigger" aria-label="搜索">
+              <svg class="tab-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>搜索</span>
+            </button>
+          
+        
+      
+    </nav>
+  </div>
+</header>
+
+    <main class="site-main">
+      
+<article class="post-article">
+  <header class="post-header">
+    <h1 class="post-title">AWS Lambda + API Gateway 搭建全流程</h1>
+    <div class="post-meta">
+      
+        <time datetime="2022-07-16T03:29:37.000Z">2022-07-16</time>
+      
+      
+        <span class="meta-dot">·</span>
+        <a class="post-meta-cat" href="/categories/AWS/">AWS</a>
+      
+    </div>
+  </header>
+
+  
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="post-toc-title">目录</div>
+      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%BC%95%E8%A8%80"><span class="toc-text">1. 引言</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Lambda%E7%BC%96%E5%86%99%E5%92%8C%E9%83%A8%E7%BD%B2"><span class="toc-text">2. Lambda编写和部署</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%99%84%E5%8A%A0%EF%BC%9A%E5%8E%8B%E7%BC%A9%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%96%87%E4%BB%B6"><span class="toc-text">3. 附加：压缩可执行文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%99%84%E5%8A%A0%EF%BC%9A%E8%A7%92%E8%89%B2%E5%92%8C%E7%AD%96%E7%95%A5"><span class="toc-text">4. 附加：角色和策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-API-Gateway"><span class="toc-text">5. API Gateway</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-API-Gateway%E8%BD%AC%E5%8F%91%E8%87%B3Lambda"><span class="toc-text">6. API Gateway转发至Lambda</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-API-Gateway%E8%BD%AC%E5%8F%91%E8%87%B3S3"><span class="toc-text">7. API Gateway转发至S3</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-API-Gateway%E6%8E%88%E6%9D%83%E6%96%B9%E9%85%8D%E7%BD%AE"><span class="toc-text">8. API Gateway授权方配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-SES"><span class="toc-text">9. SES</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-RDS"><span class="toc-text">10. RDS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-VPC%E5%92%8C%E5%AD%90%E7%BD%91"><span class="toc-text">11. VPC和子网</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-%E5%AE%89%E5%85%A8%E7%BB%84%E5%92%8C%E7%BD%91%E7%BB%9CACL"><span class="toc-text">12. 安全组和网络ACL</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-%E6%9C%AC%E5%9C%B0%E8%BF%9E%E6%8E%A5RDS"><span class="toc-text">13. 本地连接RDS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#14-%E9%83%A8%E7%BD%B2%E5%89%8D%E7%AB%AF%E5%88%B0S3"><span class="toc-text">14. 部署前端到S3</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#15-%E5%85%B3%E4%BA%8E%E8%B7%A8%E5%9F%9F"><span class="toc-text">15. 关于跨域</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#16-CloudFront"><span class="toc-text">16. CloudFront</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#17-%E6%80%BB%E7%BB%93"><span class="toc-text">17. 总结</span></a></li></ol>
+    </aside>
+  
+
+  <div class="prose post-content">
+    <p>API Gateway接收请求，继而传递给Lambda处理。</p>
 <span id="more"></span>
 
 <h3 id="1-引言"><a href="#1-引言" class="headerlink" title="1. 引言"></a>1. 引言</h3><p>发展至今，AWS已然成为一头庞然大物，集成并提供着几千个服务，即便只是一个小需求，也很难只用其中的一种服务，而是多种组合来满足。这篇文简单说说通过AWS的Lambda和API Gateway作为主框架，来搭建一个无服务架构。</p>
@@ -284,10 +113,10 @@
 <p>而API Gateway，正如名字所言，是一个网关，用来接收请求，并转发。它的功能就是这样，具体怎么使用要看用户怎么给它定位。Lambda其实是支持直接请求的，每个Lambda都可生成一个唯一的URL，对于客户端来说，这个URL就是服务器的地址，可以向这个地址发送网络请求，Lambda收到请求后，就会把请求的数据交给里面的逻辑代码处理。但是，普遍性而言，都不会暴露Lambda的URL，而是中间通过API Gateway来接收，再转发到Lambda。因为API Gateway是个独立的服务，并不是和Lambda绑定，它收到请求后，可以转发给Lambda，也可以转发给其他服务，还可以转发给不同的Lambda。Gateway的存在，极大的增加了服务器的灵活性。</p>
 <h3 id="2-Lambda编写和部署"><a href="#2-Lambda编写和部署" class="headerlink" title="2. Lambda编写和部署"></a>2. Lambda编写和部署</h3><p>现在Lambda支持了7种语言的支持，如Java、Python、Go、Node.js等，但流程都是类似的，提供一个入口函数，Lambda收到请求时，就会调用这个方法，请求相关的数据会以参数的形式传递给函数，而我们需要做的就是编写处理这些数据的逻辑代码，然后再将处理结果通过函数的返回值传递给Lambda，这样，一次调用流程就走完了。</p>
 <p>计费方式，则是这个过程中所使用的资源，比如CPU时长、占用内存大小、占用本地存储的大小，传递数据的大小，等多个维度，用了多少就付多少的钱。每个月会送个几百万次，所以单独看一次正常的调用，可能花一分钱都不到，约等于免费。但是，是真的免费吗？一个2万的包，假设可以背2年，一天27块钱，平均一分钟一分多钱，是不是也可以约等于不花钱。</p>
-<p>至于部署，则有多种方式，本质上也都是一样的，即，把可执行的代码上传到Lambda，以便于Lambda可以调用。可以在网页上上传zip压缩包，也可以将zip上传到S3，再从S3上传到Lambda，也可以通过AWS CLI命令行，或者其他三方工具，等等。我用的serverless，<span class="exturl" data-url="aHR0cHM6Ly93d3cuc2VydmVybGVzcy5jb20v">官网地址<i class="fa fa-external-link-alt"></i></span>，它本身和AWS的Lambda好像是同等定位的，也是卖FaaS服务的，我没细看，只用了它提供的命令行，先写配置文件，然后通过serverless命令就可以一键部署了。这里要注意一下版本，最新版3xx竟然和Tencent跳到一条船上了，用起来很多限制，束手束脚的，如果介意，安装旧版本即可</p>
+<p>至于部署，则有多种方式，本质上也都是一样的，即，把可执行的代码上传到Lambda，以便于Lambda可以调用。可以在网页上上传zip压缩包，也可以将zip上传到S3，再从S3上传到Lambda，也可以通过AWS CLI命令行，或者其他三方工具，等等。我用的serverless，<a target="_blank" rel="noopener" href="https://www.serverless.com/">官网地址</a>，它本身和AWS的Lambda好像是同等定位的，也是卖FaaS服务的，我没细看，只用了它提供的命令行，先写配置文件，然后通过serverless命令就可以一键部署了。这里要注意一下版本，最新版3xx竟然和Tencent跳到一条船上了，用起来很多限制，束手束脚的，如果介意，安装旧版本即可</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g serverless@2.72.2</span><br></pre></td></tr></table></figure>
 
-<p>我选用的Go，配置文件名为<code>serverless.yml</code>，其中，有这么几个选项是必须的，具体写了简短解释，除此之外，还有很多可以配置的选项，比如使用的资源，触发的条件，执行的角色，数量多到吓人，如有需要，可以去文档里直接搜索，然后按照格式配置即可，<span class="exturl" data-url="aHR0cHM6Ly93d3cuc2VydmVybGVzcy5jb20vZnJhbWV3b3JrL2RvY3MvcHJvdmlkZXJzL2F3cy9ndWlkZS9zZXJ2ZXJsZXNzLnltbA==">这里是文档地址<i class="fa fa-external-link-alt"></i></span></p>
+<p>我选用的Go，配置文件名为<code>serverless.yml</code>，其中，有这么几个选项是必须的，具体写了简短解释，除此之外，还有很多可以配置的选项，比如使用的资源，触发的条件，执行的角色，数量多到吓人，如有需要，可以去文档里直接搜索，然后按照格式配置即可，<a target="_blank" rel="noopener" href="https://www.serverless.com/framework/docs/providers/aws/guide/serverless.yml">这里是文档地址</a></p>
 <figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">service:</span> <span class="string">sample-lambda</span></span><br><span class="line"><span class="attr">frameworkVersion:</span> <span class="string">&#x27;2&#x27;</span> <span class="comment"># version of serverless</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># provider</span></span><br><span class="line"><span class="attr">provider:</span></span><br><span class="line">  <span class="attr">name:</span> <span class="string">aws</span> <span class="comment"># </span></span><br><span class="line">  <span class="attr">runtime:</span> <span class="string">go1.x</span> <span class="comment"># lambda将在runtime配置的环境中执行我们上传的代码，</span></span><br><span class="line">  <span class="attr">lambdaHashingVersion:</span> <span class="number">20201221</span></span><br><span class="line">  <span class="attr">stage:</span> <span class="string">$&#123;opt:stage,</span> <span class="string">&#x27;dev&#x27;</span><span class="string">&#125;</span> <span class="comment"># 表示从serverless命令中读取名字为stage的参数，如果没指定则使用缺省值dev</span></span><br><span class="line">  <span class="attr">region:</span> <span class="string">ap-south-1</span> <span class="comment"># 部署的区域</span></span><br><span class="line">  <span class="attr">profile:</span> <span class="string">$&#123;self:custom.profile.$&#123;self:provider.stage&#125;&#125;</span> <span class="comment"># 操作aws账户就需要权限，profile指定的就是认证信息，可通过aws configure命令配置</span></span><br><span class="line">  <span class="attr">architecture:</span> <span class="string">x86_64</span> <span class="comment"># unsupported arm64 for go1.x # 指令集</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定需要将哪些内容打成zip压缩包</span></span><br><span class="line"><span class="attr">package:</span></span><br><span class="line">  <span class="attr">patterns:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&#x27;!./**&#x27;</span> <span class="comment"># 当前目录下所有文件夹都不需要</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">./bin/**</span> <span class="comment"># 只需要bin目录下，我把编译生成的可执行文件放在了这里</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 自定义的一些参数</span></span><br><span class="line"><span class="attr">custom:</span></span><br><span class="line">  <span class="attr">version:</span></span><br><span class="line">    <span class="attr">dev:</span> <span class="number">2</span></span><br><span class="line">    <span class="attr">prod:</span> <span class="number">1</span></span><br><span class="line">  <span class="attr">profile:</span></span><br><span class="line">    <span class="attr">dev:</span> <span class="string">profiledev</span></span><br><span class="line">    <span class="attr">prod:</span> <span class="string">profileprod</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># function是Lambda中的调用单位，Lambda每次调用一个fuction，也就是函数，来处理收到的请求。可以部署多个function。</span></span><br><span class="line"><span class="attr">functions:</span></span><br><span class="line">  <span class="attr">app:</span> <span class="comment"># 这里只部署了一个叫做app的function，它最终的名字是：&#123;server_name&#125;-&#123;stage&#125;-&#123;function_name&#125;</span></span><br><span class="line">    <span class="attr">handler:</span> <span class="string">bin/app</span>  <span class="comment"># executable file contains main function</span></span><br><span class="line">    <span class="attr">memorySize:</span> <span class="number">128</span>  <span class="comment"># MB 执行是分配的内存</span></span><br><span class="line">    <span class="attr">timeout:</span> <span class="number">60</span>  <span class="comment"># sec 超时时间，如果60秒后还不给lambda返回结果，那么lambda就会给请求者一个超时回应</span></span><br><span class="line">    <span class="attr">environment:</span> <span class="comment"># 环境变量，可在代码中使用</span></span><br><span class="line">      <span class="attr">Version:</span> <span class="string">$&#123;self:custom.version.$&#123;self:provider.stage&#125;&#125;</span></span><br></pre></td></tr></table></figure>
 
 <p>部署时，只用这么一条命令即可，注意要在配置文件<code>serverless.yml</code>目录下执行</p>
@@ -349,7 +178,7 @@
 <p>这些都是默认的情况，除此之外，我们还可以手动建立更多的VPC和子网，来满足各种需求。</p>
 <h3 id="12-安全组和网络ACL"><a href="#12-安全组和网络ACL" class="headerlink" title="12. 安全组和网络ACL"></a>12. 安全组和网络ACL</h3><p>上面说到，默认情况下VPC是隔离的，也就是说这个房间是没有门的，外面的人进不来，里面的人也出不去，安全是安全了，但世界那么大，终归是有人想出去看看的，这个时候就需要给房间装个门，这个门就是互联网网关，还有其他种类的门，但这里只说说这种。</p>
 <p>既然装了门，那么就有了进出的可能，为了安全，所以还要控制谁能进来，谁能出去，这件事，归安全组和网络ACL负责，进来的叫做入站流量，出去的叫做出站流量。它们两个很像，都是通过配置入站规则和出站规则来控制流量。</p>
-<p>但还是有些区别的，不然也就不会二者都存在。网络ACL是在子网级别运行，而安全组则是在实例级别运行，就像是防火墙一般，这是最大的区别。其他的就不多说了，<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmF3cy5hbWF6b24uY29tL3poX2NuL3ZwYy9sYXRlc3QvdXNlcmd1aWRlL1ZQQ19TZWN1cml0eS5odG1sI1ZQQ19TZWN1cml0eV9Db21wYXJpc29u">这里是官网的详细说明<i class="fa fa-external-link-alt"></i></span></p>
+<p>但还是有些区别的，不然也就不会二者都存在。网络ACL是在子网级别运行，而安全组则是在实例级别运行，就像是防火墙一般，这是最大的区别。其他的就不多说了，<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/userguide/VPC_Security.html#VPC_Security_Comparison">这里是官网的详细说明</a></p>
 <p>额外多一句安全组的源/目标，源就是进站流量的IP地址，目标就是出站流量的IP地址，支持v4和v6。可以限定精确的IP地址，也可以限制范围的IP地址，用CIDR表示，如203.0.113.0/24，还可以使用前缀，这个我没用过。最后还有一种，就是指定安全组，什么意思呢，就是可以把IP限定为使用同一个安全组的实例，比如把源设定为sg-002，那么来自这个安全组的所有流量，都在这个设定范围内，这也是缺省的设置。这个有点儿不同与防火墙的概念了，原本安全组的使用定位就很接近于防火墙，但是又可以使用安全组来过滤IP。</p>
 <h3 id="13-本地连接RDS"><a href="#13-本地连接RDS" class="headerlink" title="13. 本地连接RDS"></a>13. 本地连接RDS</h3><p>上面说完了安全组和网络ACL，接下来再说说如何从本地连接到数据库。这是个很常见的需求，但仅仅限于连开发的数据库，正规一点的，从外面是无论如何也连不上生产数据库的，如果能按这标准来执行，或许能少不少删跑路的英雄事迹。但生产数据库也是有连接的需求的，一般都是用个跳板机，然后再限制连接跳板的权限，这样安全性就提高了不少。</p>
 <p>回到正题，接着说从本地直接连数据库。数据库本质上就是一个或者多个EC2实例，所以在创建阶段就需要选择一个VPC，且不可更改，创建时AWS会选一个可用区，在这个区启动机器，所以，创建成功之后，VPC和子网都是确定了且不能修改的。上面说到，控制访问可以通过网络ACL和安全组，网络ACL是作用在子网级别的，修改后会影响到子网内的所有机器，这个轻易不要操作，现下就要通过修改数据库所使用的安全组了。</p>
@@ -369,635 +198,37 @@
 <p>还要再提一句收费的问题，S3是按照存储和传输收费的，而CloudFront是按照传输收费的，定价里写是这么写的，但是月底看账单时，总能发现一些小惊喜，给这平淡无奇的生活增添一点小惊喜。如果数据量小，访问S3和访问CloudFront的成本区别应是不大。</p>
 <h3 id="17-总结"><a href="#17-总结" class="headerlink" title="17. 总结"></a>17. 总结</h3><p>虽然表明上看只需要Lambda和API Gateway，但实际上里里外外用了很多服务，比如CloudWatch、RDS、SES、CloudFormation、VPC、S3、IAM、CloufFront等。但多数内容都是一次性的，也就是在初始化时配置一次，然后就不需要再管了，后面只需要关系自己的业务逻辑即可，相对来说还是比较省心。</p>
 
+  </div>
+
+  
+    <div class="post-tags">
+      
+        
+          <a class="post-tag" href="/tags/AWS/">#AWS</a>
+        
+      
+        
+          <a class="post-tag" href="/tags/Lambda/">#Lambda</a>
+        
+      
+        
+          <a class="post-tag" href="/tags/API-Gateway/">#API Gateway</a>
+        
+      
     </div>
-
-    
-    
-    
-    <div>
-       
-       <div>
-    
-        <div style="text-align:center;color: #ccc;font-size:14px;">------------- (完) -------------</div>
-    
-</div>
-       
-      </div>
-        
-
-<div>
-<ul class="post-copyright">
-  <li class="post-copyright-author">
-    <strong>本文作者： </strong>oynix
-  </li>
-  <li class="post-copyright-link">
-    <strong>本文链接：</strong>
-    <a href="https://oynix.com/b3dc6ccd3531/" title="AWS Lambda + API Gateway 搭建全流程">https://oynix.com/b3dc6ccd3531/</a>
-  </li>
-  <li class="post-copyright-license">
-    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <span class="exturl" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC96aC1DTg=="><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</span> 许可协议。转载请注明出处！
-  </li>
-</ul>
-</div>
-
-
-      <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/AWS/" rel="tag"># AWS</a>
-              <a href="/tags/Lambda/" rel="tag"># Lambda</a>
-              <a href="/tags/API-Gateway/" rel="tag"># API Gateway</a>
-          </div>
-
-        
-
-
-        
-    <div class="post-nav">
-      <div class="post-nav-item">
-    <a href="/59bdca15c1ab/" rel="prev" title="网络是怎样连接的">
-      <i class="fa fa-chevron-left"></i> 网络是怎样连接的
-    </a></div>
-      <div class="post-nav-item">
-    <a href="/06840e78224e/" rel="next" title="Linux配置Android打包环境">
-      Linux配置Android打包环境 <i class="fa fa-chevron-right"></i>
-    </a></div>
-    </div>
-      </footer>
-    
-  </article>
-  
-  
   
 
+  
 
-
-          </div>
-          
-    <div class="comments cfc-hidden" id="cf-comments"></div>
-
+  
+<section class="comments-section cfc-hidden" id="cf-comments"></section>
 <script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
+(function () {
+  var rootEl = document.querySelector('#cf-comments');
+  if (!rootEl) return;
 
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%BC%95%E8%A8%80"><span class="nav-text">1. 引言</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Lambda%E7%BC%96%E5%86%99%E5%92%8C%E9%83%A8%E7%BD%B2"><span class="nav-text">2. Lambda编写和部署</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%99%84%E5%8A%A0%EF%BC%9A%E5%8E%8B%E7%BC%A9%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%96%87%E4%BB%B6"><span class="nav-text">3. 附加：压缩可执行文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%99%84%E5%8A%A0%EF%BC%9A%E8%A7%92%E8%89%B2%E5%92%8C%E7%AD%96%E7%95%A5"><span class="nav-text">4. 附加：角色和策略</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-API-Gateway"><span class="nav-text">5. API Gateway</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-API-Gateway%E8%BD%AC%E5%8F%91%E8%87%B3Lambda"><span class="nav-text">6. API Gateway转发至Lambda</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-API-Gateway%E8%BD%AC%E5%8F%91%E8%87%B3S3"><span class="nav-text">7. API Gateway转发至S3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-API-Gateway%E6%8E%88%E6%9D%83%E6%96%B9%E9%85%8D%E7%BD%AE"><span class="nav-text">8. API Gateway授权方配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-SES"><span class="nav-text">9. SES</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-RDS"><span class="nav-text">10. RDS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#11-VPC%E5%92%8C%E5%AD%90%E7%BD%91"><span class="nav-text">11. VPC和子网</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#12-%E5%AE%89%E5%85%A8%E7%BB%84%E5%92%8C%E7%BD%91%E7%BB%9CACL"><span class="nav-text">12. 安全组和网络ACL</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#13-%E6%9C%AC%E5%9C%B0%E8%BF%9E%E6%8E%A5RDS"><span class="nav-text">13. 本地连接RDS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#14-%E9%83%A8%E7%BD%B2%E5%89%8D%E7%AB%AF%E5%88%B0S3"><span class="nav-text">14. 部署前端到S3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#15-%E5%85%B3%E4%BA%8E%E8%B7%A8%E5%9F%9F"><span class="nav-text">15. 关于跨域</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#16-CloudFront"><span class="nav-text">16. CloudFront</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#17-%E6%80%BB%E7%BB%93"><span class="nav-text">17. 总结</span></a></li></ol></div>
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="oynix"
-      src="/images/p.png">
-  <p class="site-author-name" itemprop="name">oynix</p>
-  <div class="site-description" itemprop="description"></div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">188</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-            <a href="/categories/">
-          
-        <span class="site-state-item-count">40</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">137</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL295bml4" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oynix"><i class="fab fa-github fa-fw"></i>GitHub</span>
-      </span>
-      <span class="links-of-author-item">
-        <span class="exturl" data-url="bWFpbHRvOm95bml4b0BnbWFpbC5jb20=" title="E-Mail → mailto:oynixo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC96aC1DTg=="><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></span>
-  </div>
-
-
-
-      </div>
-        <div class="back-to-top motion-element">
-          <i class="fa fa-arrow-up"></i>
-          <span>0%</span>
-        </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2017 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fas fa-basketball-ball"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">oynix</span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-area"></i>
-    </span>
-    <span title="站点总字数">654k</span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">9:55</span>
-</div>
-  <div class="powered-by">由 <span class="exturl theme-link" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl theme-link" data-url="aHR0cHM6Ly90aGVtZS1uZXh0Lm9yZw==">NexT.Gemini</span> 强力驱动
-  </div>
-
-
-    <script async src="//dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-        
-<div class="busuanzi-count">
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/medium-zoom@1/dist/medium-zoom.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/lozad@1/dist/lozad.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-  
-
-
-
-
-  
-<script src="/js/local-search.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
-<style>
-  #cf-comments.cfc-hidden {
-    display: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-  #cf-comments {
-    margin-top: 28px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: #333;
-  }
-  .cfc-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 18px;
-    background: #fff;
-  }
-  .cfc-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .cfc-admin-tip {
-    font-size: 12px;
-    color: #1d4ed8;
-    background: #eff6ff;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 500;
-  }
-  .cfc-reply-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f3f4f6;
-    border-radius: 6px;
-    padding: 6px 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: #4b5563;
-  }
-  .cfc-reply-cancel {
-    border: none;
-    background: transparent;
-    color: #dc2626;
-    cursor: pointer;
-    font-size: 12px;
-  }
-  .cfc-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 640px) {
-    .cfc-row { grid-template-columns: 1fr; }
-  }
-  .cfc-input, .cfc-textarea {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: inherit;
-    box-sizing: border-box;
-    background: #fff;
-    color: #111827;
-  }
-  .cfc-input:focus, .cfc-textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
-  }
-  .cfc-textarea {
-    min-height: 96px;
-    resize: vertical;
-  }
-  .cfc-form-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-  .cfc-msg {
-    font-size: 13px;
-    color: #6b7280;
-  }
-  .cfc-msg.error { color: #dc2626; }
-  .cfc-msg.success { color: #059669; }
-  .cfc-btn {
-    padding: 7px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb;
-    color: #fff;
-    font-size: 13px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-  .cfc-btn:hover { background: #1d4ed8; }
-  .cfc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .cfc-btn-secondary {
-    padding: 7px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-    color: #374151;
-    font-size: 13px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-  .cfc-btn-secondary:hover { background: #f3f4f6; }
-  .cfc-btn-secondary.active {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
-  }
-  .cfc-form-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cfc-preview-box {
-    min-height: 96px;
-    padding: 10px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fafafa;
-    box-sizing: border-box;
-  }
-  .cfc-list { margin-top: 22px; }
-  .cfc-item {
-    padding: 14px 0;
-    border-top: 1px solid #f0f0f0;
-  }
-  .cfc-item-main {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .cfc-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: #f3f4f6;
-    object-fit: cover;
-  }
-  .cfc-body { flex: 1; min-width: 0; }
-  .cfc-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-  #cf-comments .cfc-nick,
-  #cf-comments a.cfc-nick,
-  #cf-comments a.cfc-nick:hover {
-    font-weight: 600;
-    color: #111827;
-    text-decoration: none !important;
-    border-bottom: none !important;
-  }
-  #cf-comments a.cfc-nick:hover { color: #2563eb; }
-  .cfc-admin-badge {
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: #2563eb;
-    color: #fff;
-    font-weight: 500;
-  }
-  .cfc-time {
-    font-size: 12px;
-    color: #9ca3af;
-  }
-  .cfc-meta-right {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cfc-floor {
-    font-size: 12px;
-    color: #9ca3af;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    user-select: text;
-  }
-  .cfc-reply-btn {
-    border: none;
-    background: transparent;
-    color: #6b7280;
-    font-size: 12px;
-    cursor: pointer;
-    padding: 2px 6px;
-  }
-  .cfc-reply-btn:hover { color: #2563eb; }
-  .cfc-content {
-    color: #1f2937;
-    word-break: break-word;
-  }
-  .cfc-content p { margin: 5px 0; }
-  .cfc-content h1, .cfc-content h2, .cfc-content h3,
-  .cfc-content h4, .cfc-content h5, .cfc-content h6 {
-    margin: 10px 0 6px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-    color: #111827 !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-  .cfc-content h1 { font-size: 18px !important; }
-  .cfc-content h2 { font-size: 16px !important; }
-  .cfc-content h3 { font-size: 15px !important; }
-  .cfc-content h4, .cfc-content h5, .cfc-content h6 { font-size: 14px !important; }
-  .cfc-content ul, .cfc-content ol {
-    margin: 6px 0 !important;
-    padding-left: 22px !important;
-  }
-  .cfc-content li { margin: 2px 0; }
-  .cfc-content hr {
-    border: none !important;
-    border-top: 1px solid #e5e7eb !important;
-    margin: 10px 0 !important;
-  }
-  .cfc-content a {
-    color: #2563eb;
-    text-decoration: underline;
-    border-bottom: none !important;
-  }
-  .cfc-content img {
-    max-width: 100%;
-    border-radius: 6px;
-    margin: 6px 0;
-  }
-  #cf-comments .cfc-content pre {
-    background: #1e293b !important;
-    color: #e2e8f0 !important;
-    padding: 12px 14px !important;
-    border-radius: 8px !important;
-    overflow-x: auto !important;
-    font-size: 13px !important;
-    line-height: 1.55 !important;
-    margin: 8px 0 !important;
-    text-shadow: none !important;
-  }
-  #cf-comments .cfc-content code {
-    background: #f1f5f9 !important;
-    color: #c7254e !important;
-    padding: 2px 5px !important;
-    border-radius: 4px !important;
-    font-size: 13px !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-    text-shadow: none !important;
-  }
-  #cf-comments .cfc-content pre code {
-    background: transparent !important;
-    color: #e2e8f0 !important;
-    padding: 0 !important;
-    font-size: 13px !important;
-    white-space: pre !important;
-  }
-  #cf-comments .cfc-content blockquote {
-    margin: 8px 0 !important;
-    padding: 4px 12px !important;
-    border-left: 3px solid #cbd5e1 !important;
-    background: #f8fafc !important;
-    color: #475569 !important;
-  }
-  .cfc-deleted {
-    color: #9ca3af;
-    font-style: italic;
-    font-size: 13px;
-  }
-  #cf-comments .cfc-reply-to,
-  #cf-comments a.cfc-reply-to,
-  #cf-comments a.cfc-reply-to:hover {
-    color: #2563eb;
-    font-size: 13px;
-    margin-right: 6px;
-    text-decoration: none !important;
-    border-bottom: none !important;
-    font-weight: 500;
-  }
-  #cf-comments .cfc-reply-floor {
-    color: #9ca3af;
-    font-size: 12px;
-    font-weight: 400;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    margin-left: 3px;
-    text-decoration: none !important;
-    border-bottom: none !important;
-  }
-  /* 方案 A：所有回复统一 1 级缩进 */
-  .cfc-replies {
-    margin-left: 44px;
-    margin-top: 10px;
-    padding-left: 14px;
-    border-left: 2px solid #e5e7eb;
-  }
-  @media (max-width: 640px) {
-    .cfc-replies { margin-left: 18px; padding-left: 10px; }
-  }
-  .cfc-reply-item {
-    padding: 10px 0;
-    border-top: 1px dashed #f0f0f0;
-  }
-  .cfc-reply-item:first-child { border-top: none; padding-top: 4px; }
-  .cfc-reply-item .cfc-avatar { width: 30px; height: 30px; }
-  .cfc-pager {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .cfc-pager button {
-    padding: 5px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .cfc-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .cfc-empty {
-    text-align: center;
-    color: #9ca3af;
-    padding: 20px 0;
-  }
-</style>
-
-<script>
-NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   var cfg = {
-    serverUrl: "https://comment.oynix.com".replace(/\/+$/, ''),
+    serverUrl: "https://comment.oynix.com",
     pageSize: Number(10) || 10,
     placeholder: "撰写评论...",
     avatarCdn: "https://gravatar.loli.net/avatar/",
@@ -1014,8 +245,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   }
 
   var postId = resolvePostId();
-  var rootEl = document.querySelector('#cf-comments');
-  if (!rootEl || !postId) return;
+  if (!postId) return;
 
   var state = {
     page: 1,
@@ -1030,19 +260,16 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
     });
   }
 
-  // 安全的完整 Markdown 渲染器（先全量 HTML 转义，再转为白名单标签，零 XSS 风险）
   function renderMarkdown(raw) {
     var text = escHtml(raw || '').replace(/\r\n?/g, '\n');
     var codeBlocks = [];
 
-    // 1. 提取围栏代码块 ```lang ... ```
     text = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, function (_, lang, code) {
       var idx = codeBlocks.length;
       var cleanCode = code.replace(/\n$/, '');
       codeBlocks.push('<pre><code>' + cleanCode + '</code></pre>');
       return '\n@@CODEBLOCK_' + idx + '@@\n';
     });
-    // 兼容单行 ```code``` 写法
     text = text.replace(/```([^`\n]+)```/g, function (_, code) {
       var idx = codeBlocks.length;
       codeBlocks.push('<pre><code>' + code.trim() + '</code></pre>');
@@ -1057,28 +284,23 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         return '@@INLINE_TOKEN_' + idx + '@@';
       }
 
-      // 1. 行内代码
       var s = line.replace(/`([^`\n]+)`/g, function (_, code) {
         return stash('<code>' + code + '</code>');
       });
 
-      // 2. 图片 ![alt](https://... "optional title")，支持 http/https 和协议相对 //
       s = s.replace(/!\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, alt, url) {
         return stash('<img src="' + url + '" alt="' + alt + '" loading="lazy" />');
       });
 
-      // 3. 链接 [text](https://...)，若 text 为空则回退显示 url 本身
       s = s.replace(/\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, label, url) {
         var display = label.trim() ? label : url;
         return stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + display + '</a>');
       });
 
-      // 4. 自动识别裸链接
       s = s.replace(/(^|[\s(（])(https?:\/\/[^\s<)）]+)/g, function (_, prefix, url) {
         return prefix + stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + url + '</a>');
       });
 
-      // 5. 粗斜体、粗体、斜体、删除线（不会再破坏上面 stashed 的图片和链接 URL 中的 _ / * / ~）
       s = s.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong><em>$1</em></strong>');
       s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
       s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
@@ -1095,7 +317,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
     var lines = text.split('\n');
     var html = [];
     var inQuote = false;
-    var listType = ''; // 'ul' | 'ol' | ''
+    var listType = '';
     var paraBuf = [];
 
     function flushPara() {
@@ -1116,65 +338,43 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       var trimmed = line.trim();
 
       if (trimmed === '') {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         continue;
       }
-
       if (/^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         html.push(trimmed);
         continue;
       }
-
-      // 分割线 --- / *** / ___
       if (/^([-*_])\1{2,}$/.test(trimmed)) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         html.push('<hr />');
         continue;
       }
-
-      // 标题 # ~ ######
       var headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
       if (headingMatch) {
-        flushPara();
-        closeQuote();
-        closeList();
+        flushPara(); closeQuote(); closeList();
         var level = headingMatch[1].length;
         html.push('<h' + level + '>' + renderInline(headingMatch[2]) + '</h' + level + '>');
         continue;
       }
-
-      // 引用块 >
       if (/^&gt;\s?/.test(trimmed)) {
-        flushPara();
-        closeList();
+        flushPara(); closeList();
         if (!inQuote) { html.push('<blockquote>'); inQuote = true; }
         html.push('<p>' + renderInline(trimmed.replace(/^&gt;\s?/, '')) + '</p>');
         continue;
       } else {
         closeQuote();
       }
-
-      // 无序列表 - / * / +（含任务列表）
       var ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
       if (ulMatch) {
         flushPara();
         if (listType && listType !== 'ul') closeList();
         if (!listType) { html.push('<ul>'); listType = 'ul'; }
-        var liText = ulMatch[1]
-          .replace(/^\[x\]\s+/i, '☑ ')
-          .replace(/^\[\s\]\s+/, '☐ ');
+        var liText = ulMatch[1].replace(/^\[x\]\s+/i, '☑ ').replace(/^\[\s\]\s+/, '☐ ');
         html.push('<li>' + renderInline(liText) + '</li>');
         continue;
       }
-
-      // 有序列表 1.
       var olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
       if (olMatch) {
         flushPara();
@@ -1183,15 +383,11 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         html.push('<li>' + renderInline(olMatch[1]) + '</li>');
         continue;
       }
-
       closeList();
       paraBuf.push(line);
     }
 
-    flushPara();
-    closeQuote();
-    closeList();
-
+    flushPara(); closeQuote(); closeList();
     return html.join('').replace(/@@CODEBLOCK_(\d+)@@/g, function (_, i) {
       return codeBlocks[Number(i)];
     });
@@ -1200,7 +396,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   function fmtTime(ts) {
     var d = new Date(Number(ts));
     var pad = function (n) { return String(n).padStart(2, '0'); };
-    return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
   function avatarUrl(md5) {
@@ -1229,25 +425,33 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       '<div class="cfc-card">' +
         '<div class="cfc-header">' +
           '<span id="cfc-count">评论</span>' +
-          '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
         '</div>' +
         '<div id="cfc-reply-banner" class="cfc-reply-banner" style="display:none">' +
           '<span id="cfc-reply-text"></span>' +
           '<button type="button" class="cfc-reply-cancel" id="cfc-reply-cancel">取消回复</button>' +
         '</div>' +
-        '<form id="cfc-form">' +
-          '<div class="cfc-row">' +
-            '<input class="cfc-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
-            '<input class="cfc-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不会公开）" />' +
-            '<input class="cfc-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
-          '</div>' +
+        '<form id="cfc-form" class="cfc-editor is-collapsed" novalidate>' +
           '<textarea class="cfc-textarea" name="content" required maxlength="5000" placeholder="' + escHtml(cfg.placeholder) + '"></textarea>' +
           '<div class="cfc-preview-box cfc-content" id="cfc-preview-box" style="display:none"></div>' +
-          '<div class="cfc-form-foot">' +
-            '<span class="cfc-msg" id="cfc-msg">支持 Markdown 语法</span>' +
-            '<div class="cfc-form-actions">' +
-              '<button class="cfc-btn-secondary" type="button" id="cfc-preview-btn">预览</button>' +
-              '<button class="cfc-btn" type="submit" id="cfc-submit">发表评论</button>' +
+          '<div class="cfc-editor-drawer" id="cfc-drawer">' +
+            '<div class="cfc-identity-fields" id="cfc-identity-fields">' +
+              '<input class="cfc-inline-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
+              '<input class="cfc-inline-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不公开）" />' +
+              '<input class="cfc-inline-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
+            '</div>' +
+            '<div class="cfc-form-foot">' +
+              '<div class="cfc-foot-left">' +
+                '<span class="cfc-identity-summary" id="cfc-identity-summary" style="display:none">' +
+                  '<span id="cfc-identity-label"></span>' +
+                  '<button type="button" class="cfc-link-btn" id="cfc-identity-edit">修改</button>' +
+                '</span>' +
+                '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
+                '<span class="cfc-msg" id="cfc-msg">支持 Markdown</span>' +
+              '</div>' +
+              '<div class="cfc-form-actions">' +
+                '<button class="cfc-btn-secondary" type="button" id="cfc-preview-btn">预览</button>' +
+                '<button class="cfc-btn" type="submit" id="cfc-submit">发表</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</form>' +
@@ -1260,6 +464,13 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       '</div>';
 
     var form = rootEl.querySelector('#cfc-form');
+    var textarea = form.elements.content;
+    var identityFields = rootEl.querySelector('#cfc-identity-fields');
+    var identitySummary = rootEl.querySelector('#cfc-identity-summary');
+    var identityLabel = rootEl.querySelector('#cfc-identity-label');
+    var identityEditBtn = rootEl.querySelector('#cfc-identity-edit');
+    var editingIdentity = false;
+
     try {
       var saved = JSON.parse(localStorage.getItem('cfc_guest_info') || '{}');
       if (saved.nickname) form.elements.nickname.value = saved.nickname;
@@ -1267,11 +478,59 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       if (saved.website) form.elements.website.value = saved.website;
     } catch (e) {}
 
+    function hasSavedIdentity() {
+      return Boolean(form.elements.nickname.value.trim() && form.elements.email.value.trim());
+    }
+
+    function syncIdentityView() {
+      if (hasSavedIdentity() && !editingIdentity) {
+        identityFields.style.display = 'none';
+        identityLabel.textContent = form.elements.nickname.value.trim();
+        identitySummary.style.display = 'inline-flex';
+      } else {
+        identityFields.style.display = 'grid';
+        identitySummary.style.display = 'none';
+      }
+    }
+
+    function expandEditor() {
+      form.classList.remove('is-collapsed');
+      syncIdentityView();
+    }
+
+    function maybeCollapseEditor() {
+      if (isPreview || state.replyTarget || textarea.value.trim()) return;
+      if (form.contains(document.activeElement)) return;
+      form.classList.add('is-collapsed');
+    }
+
+    syncIdentityView();
+    rootEl._expandEditor = expandEditor;
+    rootEl._showIdentityFields = function () {
+      editingIdentity = true;
+      expandEditor();
+    };
+    rootEl._syncIdentity = function () {
+      editingIdentity = false;
+      syncIdentityView();
+    };
+
+    textarea.addEventListener('focus', expandEditor);
+    form.addEventListener('focusout', function () {
+      setTimeout(maybeCollapseEditor, 120);
+    });
+
+    identityEditBtn.addEventListener('click', function () {
+      editingIdentity = true;
+      syncIdentityView();
+      form.elements.nickname.focus();
+    });
+
     rootEl.querySelector('#cfc-reply-cancel').addEventListener('click', function () {
       state.replyTarget = null;
       rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+      maybeCollapseEditor();
     });
-
     rootEl.querySelector('#cfc-prev').addEventListener('click', function () {
       if (state.page > 1) loadComments(state.page - 1);
     });
@@ -1281,19 +540,17 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
 
     var previewBtn = rootEl.querySelector('#cfc-preview-btn');
     var previewBox = rootEl.querySelector('#cfc-preview-box');
-    var textarea = form.elements.content;
     var isPreview = false;
 
     function setPreviewMode(next) {
       isPreview = Boolean(next);
       if (isPreview) {
+        expandEditor();
         var raw = textarea.value.trim();
-        previewBox.innerHTML = raw
-          ? renderMarkdown(raw)
-          : '<div class="cfc-deleted">暂无内容可预览</div>';
+        previewBox.innerHTML = raw ? renderMarkdown(raw) : '<div class="cfc-deleted">暂无内容可预览</div>';
         textarea.style.display = 'none';
         previewBox.style.display = 'block';
-        previewBtn.textContent = '继续编辑';
+        previewBtn.textContent = '编辑';
         previewBtn.classList.add('active');
       } else {
         previewBox.style.display = 'none';
@@ -1303,11 +560,8 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       }
     }
 
-    previewBtn.addEventListener('click', function () {
-      setPreviewMode(!isPreview);
-    });
+    previewBtn.addEventListener('click', function () { setPreviewMode(!isPreview); });
     rootEl._resetPreview = function () { setPreviewMode(false); };
-
     form.addEventListener('submit', onSubmit);
   }
 
@@ -1327,15 +581,12 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       var parentFloor = item.parent_id ? '<span class="cfc-reply-floor">#' + escHtml(item.parent_id) + '</span>' : '';
       replyPrefix = '<a class="cfc-reply-to" href="#cfc-comment-' + escHtml(item.parent_id || '') + '">@' + escHtml(item.reply_to_nickname) + parentFloor + '</a>';
     }
-
     var bodyHtml = isDeleted
       ? '<div class="cfc-deleted">' + escHtml(cfg.deletedText) + '</div>'
       : '<div class="cfc-content">' + replyPrefix + renderMarkdown(item.content) + '</div>';
-
     var replyBtn = !isDeleted
       ? '<button type="button" class="cfc-reply-btn" data-reply-id="' + item.id + '" data-reply-nick="' + escHtml(item.nickname) + '">回复</button>'
       : '';
-
     var floorHtml = '<span class="cfc-floor">#' + escHtml(item.id) + '</span>';
 
     return (
@@ -1354,13 +605,11 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
   }
 
   var shellRendered = false;
-
   function ensureShell() {
     if (shellRendered) return;
     renderShell();
     shellRendered = true;
     rootEl.classList.remove('cfc-hidden');
-    rootEl.style.display = '';
     checkMe();
   }
 
@@ -1375,7 +624,6 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         });
       })
       .then(function (result) {
-        // 不在白名单中（404）时直接移除整个评论区容器，避免 NexT .comments 样式残留大白条
         if (result.status === 404) {
           rootEl.remove();
           shellRendered = false;
@@ -1395,7 +643,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
 
         var items = d.comments || [];
         if (items.length === 0) {
-          listEl.innerHTML = '<div class="cfc-empty">暂无评论，来抢个沙发吧~</div>';
+          listEl.innerHTML = '<div class="cfc-empty">暂无评论</div>';
           pagerEl.style.display = 'none';
           return;
         }
@@ -1418,6 +666,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
             };
             rootEl.querySelector('#cfc-reply-text').textContent = '正在回复 @' + state.replyTarget.nickname;
             rootEl.querySelector('#cfc-reply-banner').style.display = 'flex';
+            if (rootEl._expandEditor) rootEl._expandEditor();
             var textarea = rootEl.querySelector('#cfc-form textarea[name="content"]');
             textarea.focus();
             textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1473,6 +722,27 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       client_meta: collectClientMeta()
     };
 
+    if (!payload.content) {
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '请先输入评论内容';
+      form.elements.content.focus();
+      return;
+    }
+    if (!payload.nickname || !payload.email) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = !payload.nickname ? '请填写昵称' : '请填写邮箱';
+      (!payload.nickname ? form.elements.nickname : form.elements.email).focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '邮箱格式不正确';
+      form.elements.email.focus();
+      return;
+    }
+
     try {
       localStorage.setItem('cfc_guest_info', JSON.stringify({
         nickname: payload.nickname,
@@ -1500,6 +770,7 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
         }
         form.elements.content.value = '';
         if (rootEl._resetPreview) rootEl._resetPreview();
+        if (rootEl._syncIdentity) rootEl._syncIdentity();
         state.replyTarget = null;
         rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
         msgEl.className = 'cfc-msg success';
@@ -1515,10 +786,71 @@ NexT.utils.loadComments(document.querySelector('#cf-comments'), function () {
       });
   }
 
-  rootEl.classList.add('cfc-hidden');
   loadComments(1);
-});
+})();
 </script>
 
+
+</article>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2017–2026 oynix</span>
+    
+      <div class="footer-links">
+        
+          <a href="https://github.com/oynix" target="_blank" rel="noopener noreferrer">GitHub</a>
+        
+          <a href="mailto:oynixo@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+        
+          <a href="/atom.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+        
+      </div>
+    
+  </div>
+</footer>
+
+  </div>
+  
+<div class="search-overlay" id="relax-search-overlay" hidden aria-hidden="true">
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-header">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="relax-search-input"
+        class="search-input"
+        placeholder="输入关键词搜索文章..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="search-close" id="relax-search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-body" id="relax-search-results">
+      <div class="search-hint">输入标题或正文关键词进行搜索</div>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    
+    window.RELAX_CONFIG = {
+      searchPath: "/search.json",
+      codeCopy: true,
+      image: {
+        zoom: true,
+        smartSizing: true,
+        wideRatio: 1.6,
+        urlSuffix: true
+      }
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>
