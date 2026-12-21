@@ -1006,12 +1006,20 @@ img {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--text-muted);
   transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+.footer-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 /* ---------- 站内搜索浮层 ---------- */
