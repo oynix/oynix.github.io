@@ -2,6 +2,37 @@
   var cfg = window.RELAX_CONFIG || {};
 
   // ============================================================
+  // 0. 深色 / 浅色模式切换（默认跟随系统，手动切换后记忆）
+  // ============================================================
+  var themeToggle = document.getElementById('relax-theme-toggle');
+  if (themeToggle) {
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+    function applyTheme(mode, persist) {
+      document.documentElement.setAttribute('data-theme', mode);
+      if (persist) {
+        try { localStorage.setItem('relax_theme', mode); } catch (e) {}
+      }
+    }
+    themeToggle.addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSystemChange = function (ev) {
+        try {
+          if (!localStorage.getItem('relax_theme')) {
+            applyTheme(ev.matches ? 'dark' : 'light', false);
+          }
+        } catch (e) {}
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+      else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+  }
+
+  // ============================================================
   // 1. 站内搜索（兼容 hexo-generator-search 生成的 search.json）
   // ============================================================
   var searchTrigger = document.getElementById('relax-search-trigger');

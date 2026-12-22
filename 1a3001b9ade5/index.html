@@ -4,14 +4,40 @@
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NanoPi R5S 软路由：从零安装到常用服务部署 · oynix&#39;s writting</title>
-<meta name="description" content="oynix&#39;s writting">
+<title>NanoPi R5S 软路由：从零安装到常用服务部署 · oynix&#39;s writing</title>
+<meta name="description" content="去年买了一个R2S，放在家里当软路由用着挺合适的，但是最近用samba传文件用的频繁，奈何R2S只有USB-2.0的接口，被最大50MB每秒的速度卡的死死的，要传个几十GB的电影要等很久。最近换代升级，新买了一个R5S，主要为了上面的USB-3.0，原本以为基于去年的经验，可以快速配置好，然后无感切…">
+<link rel="canonical" href="https://oynix.com/1a3001b9ade5/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="oynix&#39;s writing">
+<meta property="og:title" content="NanoPi R5S 软路由：从零安装到常用服务部署">
+<meta property="og:description" content="去年买了一个R2S，放在家里当软路由用着挺合适的，但是最近用samba传文件用的频繁，奈何R2S只有USB-2.0的接口，被最大50MB每秒的速度卡的死死的，要传个几十GB的电影要等很久。最近换代升级，新买了一个R5S，主要为了上面的USB-3.0，原本以为基于去年的经验，可以快速配置好，然后无感切…">
+<meta property="og:url" content="https://oynix.com/1a3001b9ade5/">
+
+<meta property="og:image" content="https://blog-imgs.oynix.com/2025/12/3ddc0dd86a8b283ede989f0e1ba42023.png">
+
+
+<meta property="article:published_time" content="2025-11-15T14:17:32.000Z">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NanoPi R5S 软路由：从零安装到常用服务部署">
+<meta name="twitter:description" content="去年买了一个R2S，放在家里当软路由用着挺合适的，但是最近用samba传文件用的频繁，奈何R2S只有USB-2.0的接口，被最大50MB每秒的速度卡的死死的，要传个几十GB的电影要等很久。最近换代升级，新买了一个R5S，主要为了上面的USB-3.0，原本以为基于去年的经验，可以快速配置好，然后无感切…">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('relax_theme');
+      var dark = saved ? (saved === 'dark') : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+
 
 <link rel="icon" href="/images/p.png">
 <link rel="apple-touch-icon" href="/images/p.png">
 
 
-<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writting" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writing" href="/atom.xml">
 
 <link rel="stylesheet" href="/css/style.css">
 
@@ -47,7 +73,7 @@
     
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-brand" href="/">oynix&#39;s writting</a>
+    <a class="site-brand" href="/">oynix&#39;s writing</a>
     <nav class="tab-nav" aria-label="主导航">
       
         
@@ -81,6 +107,24 @@
             </button>
           
         
+      
+      
+        <button type="button" class="tab-item tab-theme-btn" id="relax-theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
       
     </nav>
   </div>

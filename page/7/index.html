@@ -4,14 +4,38 @@
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>oynix&#39;s writting</title>
-<meta name="description" content="oynix&#39;s writting">
+<title>oynix&#39;s writing</title>
+<meta name="description" content="oynix&#39;s writing">
+<link rel="canonical" href="https://oynix.com/page/7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="oynix&#39;s writing">
+<meta property="og:title" content="oynix&#39;s writing">
+<meta property="og:description" content="oynix&#39;s writing">
+<meta property="og:url" content="https://oynix.com/page/7/">
+
+<meta property="og:image" content="https://oynix.com/images/p.png">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="oynix&#39;s writing">
+<meta name="twitter:description" content="oynix&#39;s writing">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('relax_theme');
+      var dark = saved ? (saved === 'dark') : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+
 
 <link rel="icon" href="/images/p.png">
 <link rel="apple-touch-icon" href="/images/p.png">
 
 
-<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writting" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writing" href="/atom.xml">
 
 <link rel="stylesheet" href="/css/style.css">
 
@@ -47,7 +71,7 @@
     
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-brand" href="/">oynix&#39;s writting</a>
+    <a class="site-brand" href="/">oynix&#39;s writing</a>
     <nav class="tab-nav" aria-label="主导航">
       
         
@@ -81,6 +105,24 @@
             </button>
           
         
+      
+      
+        <button type="button" class="tab-item tab-theme-btn" id="relax-theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
       
     </nav>
   </div>
