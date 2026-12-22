@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-color-scheme="sticky-glass" data-sticky-header="false" data-code-theme="catppuccin-latte">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hexo极简主题：Relax · oynix&#39;s writing</title>
+<meta name="description" content="自打博客创建，至今一直在用最经典的主题：Next。虽然经典，但也有些不太满意之处，主题中的各种元素很丰富，但是我比较倾向的风格是简约不简单，该有的都有即可，在AI的加持下，便从0开始写了一个主题，名为：Relax，已经发布到GitHub。">
+<link rel="canonical" href="https://oynix.com/e5ef1c21432b/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="oynix&#39;s writing">
+<meta property="og:title" content="Hexo极简主题：Relax">
+<meta property="og:description" content="自打博客创建，至今一直在用最经典的主题：Next。虽然经典，但也有些不太满意之处，主题中的各种元素很丰富，但是我比较倾向的风格是简约不简单，该有的都有即可，在AI的加持下，便从0开始写了一个主题，名为：Relax，已经发布到GitHub。">
+<meta property="og:url" content="https://oynix.com/e5ef1c21432b/">
+
+<meta property="og:image" content="https://oynix.com/images/p.png">
+
+
+<meta property="article:published_time" content="2026-11-22T14:17:32.000Z">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hexo极简主题：Relax">
+<meta name="twitter:description" content="自打博客创建，至今一直在用最经典的主题：Next。虽然经典，但也有些不太满意之处，主题中的各种元素很丰富，但是我比较倾向的风格是简约不简单，该有的都有即可，在AI的加持下，便从0开始写了一个主题，名为：Relax，已经发布到GitHub。">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('relax_theme');
+      var dark = saved ? (saved === 'dark') : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+
+
+<link rel="icon" href="/images/p.png">
+<link rel="apple-touch-icon" href="/images/p.png">
+
+
+<link rel="alternate" type="application/atom+xml" title="oynix&#39;s writing" href="/atom.xml">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+  :root {
+    --site-title-size: 22px;
+    --header-height: 56px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
+    --img-max-height: 460px;
+    --img-mobile-max-height: 380px;
+    --img-portrait-max-height: 420px;
+    --img-box-max-width: 85%;
+    --img-sm-max-width: 360px;
+    --img-comment-max-height: 260px;
+  }
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FDBNTK34GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FDBNTK34GB');
+</script>
+
+
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-brand" href="/">
+      
+        <img class="site-brand-icon" src="/images/p.png" alt="">
+      
+      <span>oynix&#39;s writing</span>
+    </a>
+    <nav class="tab-nav" aria-label="主导航">
+      
+        
+          
+          <a
+            class="tab-item is-active"
+            href="/"
+            
+            aria-current="page"
+          >博客</a>
+        
+      
+        
+          
+          <a
+            class="tab-item"
+            href="/articles/"
+            
+            
+          >分享</a>
+        
+      
+        
+          
+            <button type="button" class="tab-item tab-search-btn" id="relax-search-trigger" aria-label="搜索">
+              <svg class="tab-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>搜索</span>
+            </button>
+          
+        
+      
+      
+        <button type="button" class="tab-item tab-theme-btn" id="relax-theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+      
+    </nav>
+  </div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main">
+      
+<article class="post-article">
+  <header class="post-header">
+    <h1 class="post-title">Hexo极简主题：Relax</h1>
+    <div class="post-meta">
+      
+        <time datetime="2026-11-22T14:17:32.000Z">2026-11-22</time>
+      
+      
+        <span class="meta-dot">·</span>
+        <span class="post-meta-cats">
+          <svg class="post-meta-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <a class="post-meta-cat" href="/categories/%E8%87%AA%E5%BB%BA%E5%8D%9A%E5%AE%A2/">自建博客</a>
+        </span>
+      
+    </div>
+  </header>
+
+  
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="post-toc-title">目录</div>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8"><span class="toc-text">1. 安装使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E4%B8%AA%E6%80%A7%E5%8C%96%E9%85%8D%E7%BD%AE"><span class="toc-text">2. 个性化配置</span></a></li></ol>
+    </aside>
+  
+
+  <div class="prose post-content">
+    <p>自打博客创建，至今一直在用最经典的主题：Next。虽然经典，但也有些不太满意之处，主题中的各种元素很丰富，但是我比较倾向的风格是简约不简单，该有的都有即可，在AI的加持下，便从0开始写了一个主题，名为：Relax，已经发布到GitHub。</p>
+<span id="more"></span>
+
+<p>首页是有Tab栏 + 文章列表组成，Tab中可以切换不同的Tab页面，Tab页面支持2种，一种是列表形式，也就是一个Tab下包含多篇文章，另一种是单文章形式，即点开Tab，就是文章内容。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/oynix/hexo-theme-relax">地址: https://github.com/oynix/hexo-theme-relax</a></p>
+<h2 id="1-安装使用"><a href="#1-安装使用" class="headerlink" title="1. 安装使用"></a>1. 安装使用</h2><p>Hexo添加主题方式极为简单，将整个主题项目加到themes目录下即可，可以下载安装包后再解压，也可以直接通过git clone命令:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/oynix/hexo-theme-relax.git themes/relax</span><br></pre></td></tr></table></figure>
+
+<p>然后将Hexo的配置文件<code>_config.yml</code>中的theme，改为relax即可。这里注意区分2个配置文件，一个是Hexo项目的，另一个是主题自身的，这两个文件的名字都是<code>_config.yml</code>。</p>
+<h2 id="2-个性化配置"><a href="#2-个性化配置" class="headerlink" title="2. 个性化配置"></a>2. 个性化配置</h2><p>为了方便调整风格和满足个性化需求，将不少内容都做成了可配置项，加到了配置文件中。同时，为了方便拉取Relax后续可能的更新，建议在Hexo的配置文件<code>_config.yaml</code>所在目录，创建Relax的配置文件<code>_config.relax.yml</code>，复制themes中relax下的配置文件内容，并按需修改，而不是直接修改relax下的配置文件，Hexo5开始已经支持主题文件覆盖。</p>
+<ul>
+<li>支持自定义Tab栏按钮</li>
+<li>支持悬浮Tab栏</li>
+<li>支持Light、Dark模式切换</li>
+<li>内置多种页面配色方案</li>
+<li>内置多种代码配色方案</li>
+<li>等等</li>
+</ul>
+<p>默认配置如下，每一项后面都做了简单说明：</p>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"><span class="comment"># Hexo Theme Relax - Default Configuration</span></span><br><span class="line"><span class="comment"># 建议在 Hexo 根目录创建 _config.relax.yml 进行个性化覆盖，便于后续升级主题</span></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 站点显示名称（留空则自动读取根目录 _config.yml 的 title 或 author）</span></span><br><span class="line"><span class="attr">site_title:</span></span><br><span class="line"><span class="attr">show_site_icon:</span> <span class="literal">false</span> <span class="comment"># 顶部左侧是否显示网站图标（默认复用下方 favicon）</span></span><br><span class="line"><span class="attr">favicon:</span>              <span class="comment"># 站点 Favicon 路径，例如 /images/favicon.png</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 深色模式（true 时右上角显示切换按钮，首次访问默认跟随系统，手动切换后记住偏好）</span></span><br><span class="line"><span class="attr">dark_mode:</span> <span class="literal">true</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 整站配色方案（同时适配浅色与深色模式）</span></span><br><span class="line"><span class="comment"># 可选：default（纯白极简）| warm-paper（纸感暖白）| dark-header（深色顶栏反差）| slate（冷灰石板）| sticky-glass（轻透白底微边框）</span></span><br><span class="line"><span class="attr">color_scheme:</span> <span class="string">sticky-glass</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 顶部 Tab 栏是否吸顶悬浮（true：滚动时固定在顶部；false：随页面正常滚动）</span></span><br><span class="line"><span class="attr">sticky_header:</span> <span class="literal">false</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 博客列表配置（首页每页条数同时由根目录 _config.yml 的 index_generator.per_page 控制）</span></span><br><span class="line"><span class="attr">blog:</span></span><br><span class="line">  <span class="attr">per_page:</span> <span class="number">20</span>        <span class="comment"># 独立频道与分页每页文章数</span></span><br><span class="line">  <span class="attr">group_by_year:</span> <span class="literal">true</span> <span class="comment"># 文章列表是否按年份分组</span></span><br><span class="line">  <span class="attr">show_number:</span> <span class="literal">true</span>   <span class="comment"># 文章列表是否显示序号（最早为 #1，依次递增）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ------------------------------------------------------------</span></span><br><span class="line"><span class="comment"># 排版间距配置</span></span><br><span class="line"><span class="comment"># 填写说明与示例：</span></span><br><span class="line"><span class="comment">#   font_size / height: 填带单位值或纯数字（默认 px），如 15.5px / 16px / 56px</span></span><br><span class="line"><span class="comment">#   line_height:        行间距（无单位倍数），建议 1.6 ~ 2.1，如 1.8 / 1.9</span></span><br><span class="line"><span class="comment">#   letter_spacing:     字间距，填 em 或 px，如 0 / 0.02em / 0.05em</span></span><br><span class="line"><span class="comment">#   item_padding:       列表每行上下间距，如 8px / 10px / 12px</span></span><br><span class="line"><span class="comment"># ------------------------------------------------------------</span></span><br><span class="line"><span class="attr">typography:</span></span><br><span class="line">  <span class="attr">site_title_size:</span> <span class="string">22px</span>        <span class="comment"># 顶部站点标题字号</span></span><br><span class="line">  <span class="attr">header_height:</span> <span class="string">56px</span>          <span class="comment"># 顶部 Tab 栏高度</span></span><br><span class="line">  <span class="attr">prose_font_size:</span> <span class="string">16px</span>        <span class="comment"># 文章正文字号</span></span><br><span class="line">  <span class="attr">prose_line_height:</span> <span class="number">1.9</span>       <span class="comment"># 文章正文行间距</span></span><br><span class="line">  <span class="attr">prose_letter_spacing:</span> <span class="number">0.</span><span class="string">02em</span> <span class="comment"># 文章正文字间距（代码块不受影响）</span></span><br><span class="line">  <span class="attr">list_line_height:</span> <span class="number">1.6</span>        <span class="comment"># 首页/列表标题行间距</span></span><br><span class="line">  <span class="attr">list_letter_spacing:</span> <span class="number">0.</span><span class="string">02em</span>  <span class="comment"># 首页/列表标题字间距</span></span><br><span class="line">  <span class="attr">list_item_padding:</span> <span class="string">10px</span>      <span class="comment"># 首页/列表每行上下间距</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ------------------------------------------------------------</span></span><br><span class="line"><span class="comment"># 顶部 Tab 导航（支持自由增删、修改名称与顺序）</span></span><br><span class="line"><span class="comment"># 字段说明：</span></span><br><span class="line"><span class="comment">#   name:       按钮显示文字</span></span><br><span class="line"><span class="comment">#   path:       目标路径或完整链接（type 为 search 时可省略）</span></span><br><span class="line"><span class="comment">#   collection: 可选，填 true 表示将 source/&lt;path&gt;/ 目录下的所有 .md 自动生成文章列表页</span></span><br><span class="line"><span class="comment">#               （这些文章不会出现在首页「博客」列表里；不填则按单页渲染）</span></span><br><span class="line"><span class="comment">#   type:       可选，填 search 表示站内搜索按钮</span></span><br><span class="line"><span class="comment">#   external:   可选，填 true 时在新标签页打开</span></span><br><span class="line"><span class="comment"># ------------------------------------------------------------</span></span><br><span class="line"><span class="attr">tabs:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">博客</span></span><br><span class="line">    <span class="attr">path:</span> <span class="string">/</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">归档</span></span><br><span class="line">    <span class="attr">path:</span> <span class="string">/archives/</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">搜索</span></span><br><span class="line">    <span class="attr">type:</span> <span class="string">search</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 站内搜索配置（需配合 hexo-generator-search 插件生成 search.json）</span></span><br><span class="line"><span class="attr">search:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">path:</span> <span class="string">/search.json</span></span><br><span class="line">  <span class="attr">placeholder:</span> <span class="string">输入关键词搜索文章...</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 文章详情页功能</span></span><br><span class="line"><span class="attr">post:</span></span><br><span class="line">  <span class="attr">toc:</span> <span class="literal">true</span>                    <span class="comment"># 宽屏右侧极简浮动目录</span></span><br><span class="line">  <span class="attr">toc_max_depth:</span> <span class="number">4</span>             <span class="comment"># 目录最大标题深度（1~6）</span></span><br><span class="line">  <span class="attr">code_copy:</span> <span class="literal">true</span>              <span class="comment"># 代码块一键复制按钮</span></span><br><span class="line">  <span class="attr">code_theme:</span> <span class="string">catppuccin-latte</span> <span class="comment"># 代码配色：one-light | github-light | one-dark | catppuccin-latte</span></span><br><span class="line">  <span class="attr">show_tags:</span> <span class="literal">true</span>              <span class="comment"># 文末以极简方式展示标签</span></span><br><span class="line">  <span class="attr">prev_next:</span> <span class="literal">false</span>             <span class="comment"># 文末是否显示上一篇/下一篇导航</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 文章与评论区图片排版配置</span></span><br><span class="line"><span class="attr">image:</span></span><br><span class="line">  <span class="attr">zoom:</span> <span class="literal">true</span>               <span class="comment"># 点击灯箱放大查看原图</span></span><br><span class="line">  <span class="attr">max_height:</span> <span class="number">460</span>          <span class="comment"># 桌面端全局默认最大高度（px）</span></span><br><span class="line">  <span class="attr">mobile_max_height:</span> <span class="number">380</span>   <span class="comment"># 移动端默认最大高度（px）</span></span><br><span class="line">  <span class="attr">smart_sizing:</span> <span class="literal">true</span>       <span class="comment"># 按图片宽高比智能约束（竖图/方图/宽横图区分）</span></span><br><span class="line">  <span class="attr">portrait_max_height:</span> <span class="number">420</span> <span class="comment"># 竖图（高 &gt; 宽）最大高度（px）</span></span><br><span class="line">  <span class="attr">box_max_width:</span> <span class="number">85</span><span class="string">%</span>       <span class="comment"># 方图 / 普通弹窗图最大宽度</span></span><br><span class="line">  <span class="attr">wide_ratio:</span> <span class="number">1.6</span>          <span class="comment"># 宽高比 &gt;= 此值视为宽横图，允许 100% 宽度</span></span><br><span class="line">  <span class="attr">url_suffix:</span> <span class="literal">true</span>         <span class="comment"># 支持 Markdown 图片链接后缀控制（#sm 小图 / #full 全宽）</span></span><br><span class="line">  <span class="attr">sm_max_width:</span> <span class="number">360</span>        <span class="comment"># #sm 小图最大宽度（px）</span></span><br><span class="line">  <span class="attr">comment_max_height:</span> <span class="number">260</span>  <span class="comment"># 评论区图片最大高度（px）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 页脚配置</span></span><br><span class="line"><span class="attr">footer:</span></span><br><span class="line">  <span class="attr">since:</span>                   <span class="comment"># 建站年份，例如 2020（留空则仅显示当年）</span></span><br><span class="line">  <span class="attr">copyright:</span>               <span class="comment"># 版权名（留空则自动读取根目录 _config.yml 的 author）</span></span><br><span class="line">  <span class="attr">icons_only:</span> <span class="literal">false</span>        <span class="comment"># 设为 true 则页脚链接仅显示图标、隐藏文字</span></span><br><span class="line">  <span class="attr">links:</span></span><br><span class="line">    <span class="comment"># - name: GitHub</span></span><br><span class="line">    <span class="comment">#   url: https://github.com/yourname</span></span><br><span class="line">    <span class="comment">#   icon: github</span></span><br><span class="line">    <span class="comment"># - name: Email</span></span><br><span class="line">    <span class="comment">#   url: mailto:you@example.com</span></span><br><span class="line">    <span class="comment">#   icon: email</span></span><br><span class="line">    <span class="comment"># - name: RSS</span></span><br><span class="line">    <span class="comment">#   url: /atom.xml</span></span><br><span class="line">    <span class="comment">#   icon: rss</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Cloudflare Worker 评论系统（可选，默认关闭）</span></span><br><span class="line"><span class="attr">cf_comment:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">false</span></span><br><span class="line">  <span class="attr">server_url:</span></span><br><span class="line">  <span class="attr">page_size:</span> <span class="number">10</span></span><br><span class="line">  <span class="attr">placeholder:</span> <span class="string">&quot;撰写评论...&quot;</span></span><br><span class="line">  <span class="attr">avatar_cdn:</span> <span class="string">&quot;https://gravatar.loli.net/avatar/&quot;</span></span><br><span class="line">  <span class="attr">avatar_default:</span> <span class="string">monsterid</span></span><br><span class="line">  <span class="attr">admin_badge:</span> <span class="string">&quot;博主&quot;</span></span><br><span class="line">  <span class="attr">deleted_text:</span> <span class="string">&quot;该评论已被删除&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Google Analytics（可选，留空不加载）</span></span><br><span class="line"><span class="attr">google_analytics:</span></span><br><span class="line">  <span class="attr">tracking_id:</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+  </div>
+
+  
+    <div class="post-tags">
+      
+        
+          <a class="post-tag" href="/tags/Hexo/">#Hexo</a>
+        
+      
+        
+          <a class="post-tag" href="/tags/Relax/">#Relax</a>
+        
+      
+    </div>
+  
+
+  
+
+  
+<section class="comments-section cfc-hidden" id="cf-comments"></section>
+<script>
+(function () {
+  var rootEl = document.querySelector('#cf-comments');
+  if (!rootEl) return;
+
+  var cfg = {
+    serverUrl: "https://comment.oynix.com",
+    pageSize: Number(10) || 10,
+    placeholder: "撰写评论...",
+    avatarCdn: "https://gravatar.loli.net/avatar/",
+    avatarDefault: "monsterid",
+    adminBadge: "博主",
+    deletedText: "该评论已被删除",
+    postHash: "e5ef1c21432b"
+  };
+
+  function resolvePostId() {
+    if (cfg.postHash) return String(cfg.postHash).trim();
+    var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    return parts[parts.length - 1] || '';
+  }
+
+  var postId = resolvePostId();
+  if (!postId) return;
+
+  var state = {
+    page: 1,
+    totalPages: 1,
+    replyTarget: null,
+    isAdmin: false
+  };
+
+  function escHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function renderMarkdown(raw) {
+    var text = escHtml(raw || '').replace(/\r\n?/g, '\n');
+    var codeBlocks = [];
+
+    text = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, function (_, lang, code) {
+      var idx = codeBlocks.length;
+      var cleanCode = code.replace(/\n$/, '');
+      codeBlocks.push('<pre><code>' + cleanCode + '</code></pre>');
+      return '\n@@CODEBLOCK_' + idx + '@@\n';
+    });
+    text = text.replace(/```([^`\n]+)```/g, function (_, code) {
+      var idx = codeBlocks.length;
+      codeBlocks.push('<pre><code>' + code.trim() + '</code></pre>');
+      return '\n@@CODEBLOCK_' + idx + '@@\n';
+    });
+
+    function renderInline(line) {
+      var tokens = [];
+      function stash(htmlStr) {
+        var idx = tokens.length;
+        tokens.push(htmlStr);
+        return '@@INLINE_TOKEN_' + idx + '@@';
+      }
+
+      var s = line.replace(/`([^`\n]+)`/g, function (_, code) {
+        return stash('<code>' + code + '</code>');
+      });
+
+      s = s.replace(/!\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, alt, url) {
+        return stash('<img src="' + url + '" alt="' + alt + '" loading="lazy" />');
+      });
+
+      s = s.replace(/\[([^\]]*)\]\(((?:https?:)?\/\/[^\s)"']+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (_, label, url) {
+        var display = label.trim() ? label : url;
+        return stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + display + '</a>');
+      });
+
+      s = s.replace(/(^|[\s(（])(https?:\/\/[^\s<)）]+)/g, function (_, prefix, url) {
+        return prefix + stash('<a href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + url + '</a>');
+      });
+
+      s = s.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
+      s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+      s = s.replace(/(^|[^_\w])_([^_\n]+)_(?![\w])/g, '$1<em>$2</em>');
+
+      s = s.replace(/@@INLINE_TOKEN_(\d+)@@/g, function (_, i) {
+        return tokens[Number(i)];
+      });
+      return s;
+    }
+
+    var lines = text.split('\n');
+    var html = [];
+    var inQuote = false;
+    var listType = '';
+    var paraBuf = [];
+
+    function flushPara() {
+      if (paraBuf.length > 0) {
+        html.push('<p>' + paraBuf.map(renderInline).join('<br>') + '</p>');
+        paraBuf = [];
+      }
+    }
+    function closeQuote() {
+      if (inQuote) { html.push('</blockquote>'); inQuote = false; }
+    }
+    function closeList() {
+      if (listType) { html.push('</' + listType + '>'); listType = ''; }
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var trimmed = line.trim();
+
+      if (trimmed === '') {
+        flushPara(); closeQuote(); closeList();
+        continue;
+      }
+      if (/^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
+        flushPara(); closeQuote(); closeList();
+        html.push(trimmed);
+        continue;
+      }
+      if (/^([-*_])\1{2,}$/.test(trimmed)) {
+        flushPara(); closeQuote(); closeList();
+        html.push('<hr />');
+        continue;
+      }
+      var headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
+      if (headingMatch) {
+        flushPara(); closeQuote(); closeList();
+        var level = headingMatch[1].length;
+        html.push('<h' + level + '>' + renderInline(headingMatch[2]) + '</h' + level + '>');
+        continue;
+      }
+      if (/^&gt;\s?/.test(trimmed)) {
+        flushPara(); closeList();
+        if (!inQuote) { html.push('<blockquote>'); inQuote = true; }
+        html.push('<p>' + renderInline(trimmed.replace(/^&gt;\s?/, '')) + '</p>');
+        continue;
+      } else {
+        closeQuote();
+      }
+      var ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
+      if (ulMatch) {
+        flushPara();
+        if (listType && listType !== 'ul') closeList();
+        if (!listType) { html.push('<ul>'); listType = 'ul'; }
+        var liText = ulMatch[1].replace(/^\[x\]\s+/i, '☑ ').replace(/^\[\s\]\s+/, '☐ ');
+        html.push('<li>' + renderInline(liText) + '</li>');
+        continue;
+      }
+      var olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
+      if (olMatch) {
+        flushPara();
+        if (listType && listType !== 'ol') closeList();
+        if (!listType) { html.push('<ol>'); listType = 'ol'; }
+        html.push('<li>' + renderInline(olMatch[1]) + '</li>');
+        continue;
+      }
+      closeList();
+      paraBuf.push(line);
+    }
+
+    flushPara(); closeQuote(); closeList();
+    return html.join('').replace(/@@CODEBLOCK_(\d+)@@/g, function (_, i) {
+      return codeBlocks[Number(i)];
+    });
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(Number(ts));
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function avatarUrl(md5) {
+    return cfg.avatarCdn + encodeURIComponent(md5 || '') + '?d=' + encodeURIComponent(cfg.avatarDefault) + '&s=80';
+  }
+
+  function collectClientMeta() {
+    return {
+      screen: window.screen ? (screen.width + 'x' + screen.height) : '',
+      viewport: window.innerWidth + 'x' + window.innerHeight,
+      pixelRatio: window.devicePixelRatio || 1,
+      timezone: (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
+      language: navigator.language || '',
+      languages: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 5) : [],
+      platform: navigator.platform || '',
+      pageUrl: location.href,
+      referrer: document.referrer || '',
+      touchPoints: navigator.maxTouchPoints || 0,
+      hardwareConcurrency: navigator.hardwareConcurrency || 0,
+      colorScheme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+    };
+  }
+
+  function renderShell() {
+    rootEl.innerHTML =
+      '<div class="cfc-card">' +
+        '<div class="cfc-header">' +
+          '<span id="cfc-count">评论</span>' +
+        '</div>' +
+        '<div id="cfc-reply-banner" class="cfc-reply-banner" style="display:none">' +
+          '<span id="cfc-reply-text"></span>' +
+          '<button type="button" class="cfc-reply-cancel" id="cfc-reply-cancel">取消回复</button>' +
+        '</div>' +
+        '<form id="cfc-form" class="cfc-editor is-collapsed" novalidate>' +
+          '<textarea class="cfc-textarea" name="content" required maxlength="5000" placeholder="' + escHtml(cfg.placeholder) + '"></textarea>' +
+          '<div class="cfc-preview-box cfc-content" id="cfc-preview-box" style="display:none"></div>' +
+          '<div class="cfc-editor-drawer" id="cfc-drawer">' +
+            '<div class="cfc-identity-fields" id="cfc-identity-fields">' +
+              '<input class="cfc-inline-input" name="nickname" required maxlength="50" placeholder="昵称 *" />' +
+              '<input class="cfc-inline-input" name="email" type="email" required maxlength="120" placeholder="邮箱 *（不公开）" />' +
+              '<input class="cfc-inline-input" name="website" maxlength="250" placeholder="网站（选填）" />' +
+            '</div>' +
+            '<div class="cfc-form-foot">' +
+              '<div class="cfc-foot-left">' +
+                '<span class="cfc-identity-summary" id="cfc-identity-summary" style="display:none">' +
+                  '<span id="cfc-identity-label"></span>' +
+                  '<button type="button" class="cfc-link-btn" id="cfc-identity-edit">修改</button>' +
+                '</span>' +
+                '<span id="cfc-admin-tip" class="cfc-admin-tip" style="display:none">已识别为博主</span>' +
+                '<span class="cfc-msg" id="cfc-msg">支持 Markdown</span>' +
+              '</div>' +
+              '<div class="cfc-form-actions">' +
+                '<button class="cfc-btn-secondary" type="button" id="cfc-preview-btn">预览</button>' +
+                '<button class="cfc-btn" type="submit" id="cfc-submit">发表</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</form>' +
+        '<div class="cfc-list" id="cfc-list"><div class="cfc-empty">评论加载中...</div></div>' +
+        '<div class="cfc-pager" id="cfc-pager" style="display:none">' +
+          '<button type="button" id="cfc-prev">上一页</button>' +
+          '<span id="cfc-page-info"></span>' +
+          '<button type="button" id="cfc-next">下一页</button>' +
+        '</div>' +
+      '</div>';
+
+    var form = rootEl.querySelector('#cfc-form');
+    var textarea = form.elements.content;
+    var identityFields = rootEl.querySelector('#cfc-identity-fields');
+    var identitySummary = rootEl.querySelector('#cfc-identity-summary');
+    var identityLabel = rootEl.querySelector('#cfc-identity-label');
+    var identityEditBtn = rootEl.querySelector('#cfc-identity-edit');
+    var editingIdentity = false;
+
+    try {
+      var saved = JSON.parse(localStorage.getItem('cfc_guest_info') || '{}');
+      if (saved.nickname) form.elements.nickname.value = saved.nickname;
+      if (saved.email) form.elements.email.value = saved.email;
+      if (saved.website) form.elements.website.value = saved.website;
+    } catch (e) {}
+
+    function hasSavedIdentity() {
+      return Boolean(form.elements.nickname.value.trim() && form.elements.email.value.trim());
+    }
+
+    function syncIdentityView() {
+      if (hasSavedIdentity() && !editingIdentity) {
+        identityFields.style.display = 'none';
+        identityLabel.textContent = form.elements.nickname.value.trim();
+        identitySummary.style.display = 'inline-flex';
+      } else {
+        identityFields.style.display = 'grid';
+        identitySummary.style.display = 'none';
+      }
+    }
+
+    function expandEditor() {
+      form.classList.remove('is-collapsed');
+      syncIdentityView();
+    }
+
+    function maybeCollapseEditor() {
+      if (isPreview || state.replyTarget || textarea.value.trim()) return;
+      if (form.contains(document.activeElement)) return;
+      form.classList.add('is-collapsed');
+    }
+
+    syncIdentityView();
+    rootEl._expandEditor = expandEditor;
+    rootEl._showIdentityFields = function () {
+      editingIdentity = true;
+      expandEditor();
+    };
+    rootEl._syncIdentity = function () {
+      editingIdentity = false;
+      syncIdentityView();
+    };
+
+    textarea.addEventListener('focus', expandEditor);
+    form.addEventListener('focusout', function () {
+      setTimeout(maybeCollapseEditor, 120);
+    });
+
+    identityEditBtn.addEventListener('click', function () {
+      editingIdentity = true;
+      syncIdentityView();
+      form.elements.nickname.focus();
+    });
+
+    rootEl.querySelector('#cfc-reply-cancel').addEventListener('click', function () {
+      state.replyTarget = null;
+      rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+      maybeCollapseEditor();
+    });
+    rootEl.querySelector('#cfc-prev').addEventListener('click', function () {
+      if (state.page > 1) loadComments(state.page - 1);
+    });
+    rootEl.querySelector('#cfc-next').addEventListener('click', function () {
+      if (state.page < state.totalPages) loadComments(state.page + 1);
+    });
+
+    var previewBtn = rootEl.querySelector('#cfc-preview-btn');
+    var previewBox = rootEl.querySelector('#cfc-preview-box');
+    var isPreview = false;
+
+    function setPreviewMode(next) {
+      isPreview = Boolean(next);
+      if (isPreview) {
+        expandEditor();
+        var raw = textarea.value.trim();
+        previewBox.innerHTML = raw ? renderMarkdown(raw) : '<div class="cfc-deleted">暂无内容可预览</div>';
+        textarea.style.display = 'none';
+        previewBox.style.display = 'block';
+        previewBtn.textContent = '编辑';
+        previewBtn.classList.add('active');
+      } else {
+        previewBox.style.display = 'none';
+        textarea.style.display = '';
+        previewBtn.textContent = '预览';
+        previewBtn.classList.remove('active');
+      }
+    }
+
+    previewBtn.addEventListener('click', function () { setPreviewMode(!isPreview); });
+    rootEl._resetPreview = function () { setPreviewMode(false); };
+    form.addEventListener('submit', onSubmit);
+  }
+
+  function renderAuthorHtml(item) {
+    var nickText = escHtml(item.nickname);
+    var nickHtml = item.website
+      ? '<a class="cfc-nick" href="' + escHtml(item.website) + '" target="_blank" rel="noopener noreferrer nofollow">' + nickText + '</a>'
+      : '<span class="cfc-nick">' + nickText + '</span>';
+    var badgeHtml = item.is_admin ? '<span class="cfc-admin-badge">' + escHtml(cfg.adminBadge) + '</span>' : '';
+    return nickHtml + badgeHtml;
+  }
+
+  function renderCommentItem(item, isReply) {
+    var isDeleted = item.status === 'deleted';
+    var replyPrefix = '';
+    if (isReply && item.reply_to_nickname) {
+      var parentFloor = item.parent_id ? '<span class="cfc-reply-floor">#' + escHtml(item.parent_id) + '</span>' : '';
+      replyPrefix = '<a class="cfc-reply-to" href="#cfc-comment-' + escHtml(item.parent_id || '') + '">@' + escHtml(item.reply_to_nickname) + parentFloor + '</a>';
+    }
+    var bodyHtml = isDeleted
+      ? '<div class="cfc-deleted">' + escHtml(cfg.deletedText) + '</div>'
+      : '<div class="cfc-content">' + replyPrefix + renderMarkdown(item.content) + '</div>';
+    var replyBtn = !isDeleted
+      ? '<button type="button" class="cfc-reply-btn" data-reply-id="' + item.id + '" data-reply-nick="' + escHtml(item.nickname) + '">回复</button>'
+      : '';
+    var floorHtml = '<span class="cfc-floor">#' + escHtml(item.id) + '</span>';
+
+    return (
+      '<div class="cfc-item-main" id="cfc-comment-' + escHtml(item.id) + '">' +
+        '<img class="cfc-avatar" src="' + avatarUrl(item.email_md5) + '" alt="" loading="lazy" />' +
+        '<div class="cfc-body">' +
+          '<div class="cfc-meta">' +
+            renderAuthorHtml(item) +
+            '<span class="cfc-time">' + escHtml(fmtTime(item.created_at)) + '</span>' +
+            '<span class="cfc-meta-right">' + floorHtml + replyBtn + '</span>' +
+          '</div>' +
+          bodyHtml +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  var shellRendered = false;
+  function ensureShell() {
+    if (shellRendered) return;
+    renderShell();
+    shellRendered = true;
+    rootEl.classList.remove('cfc-hidden');
+    checkMe();
+  }
+
+  function loadComments(page) {
+    state.page = page || 1;
+    var url = cfg.serverUrl + '/api/comments?post_id=' + encodeURIComponent(postId) + '&page=' + state.page + '&size=' + cfg.pageSize;
+
+    fetch(url, { credentials: 'include' })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: res.ok, status: res.status, data: d };
+        });
+      })
+      .then(function (result) {
+        if (result.status === 404) {
+          rootEl.remove();
+          shellRendered = false;
+          return;
+        }
+        ensureShell();
+        var listEl = rootEl.querySelector('#cfc-list');
+        var pagerEl = rootEl.querySelector('#cfc-pager');
+        if (!result.ok) {
+          listEl.innerHTML = '<div class="cfc-empty">' + escHtml(result.data.error || '评论加载失败') + '</div>';
+          pagerEl.style.display = 'none';
+          return;
+        }
+        var d = result.data;
+        rootEl.querySelector('#cfc-count').textContent = '评论 (' + (d.total_comments || 0) + ')';
+        state.totalPages = Math.max(1, d.total_pages || 1);
+
+        var items = d.comments || [];
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="cfc-empty">暂无评论</div>';
+          pagerEl.style.display = 'none';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (c) {
+          var replies = c.replies || [];
+          var repliesHtml = replies.length > 0
+            ? '<div class="cfc-replies">' + replies.map(function (r) {
+                return '<div class="cfc-reply-item">' + renderCommentItem(r, true) + '</div>';
+              }).join('') + '</div>'
+            : '';
+          return '<div class="cfc-item">' + renderCommentItem(c, false) + repliesHtml + '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('.cfc-reply-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.replyTarget = {
+              id: Number(btn.getAttribute('data-reply-id')),
+              nickname: btn.getAttribute('data-reply-nick')
+            };
+            rootEl.querySelector('#cfc-reply-text').textContent = '正在回复 @' + state.replyTarget.nickname;
+            rootEl.querySelector('#cfc-reply-banner').style.display = 'flex';
+            if (rootEl._expandEditor) rootEl._expandEditor();
+            var textarea = rootEl.querySelector('#cfc-form textarea[name="content"]');
+            textarea.focus();
+            textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+
+        if (state.totalPages > 1) {
+          pagerEl.style.display = 'flex';
+          rootEl.querySelector('#cfc-page-info').textContent = state.page + ' / ' + state.totalPages;
+          rootEl.querySelector('#cfc-prev').disabled = state.page <= 1;
+          rootEl.querySelector('#cfc-next').disabled = state.page >= state.totalPages;
+        } else {
+          pagerEl.style.display = 'none';
+        }
+      })
+      .catch(function () {
+        if (shellRendered) {
+          var listEl = rootEl.querySelector('#cfc-list');
+          if (listEl) listEl.innerHTML = '<div class="cfc-empty">评论服务连接失败，请稍后重试</div>';
+        }
+      });
+  }
+
+  function checkMe() {
+    fetch(cfg.serverUrl + '/api/me', { credentials: 'include' })
+      .then(function (r) { return r.json(); })
+      .then(function (me) {
+        if (me && me.is_admin) {
+          state.isAdmin = true;
+          rootEl.querySelector('#cfc-admin-tip').style.display = 'inline-block';
+          var form = rootEl.querySelector('#cfc-form');
+          if (me.admin_email && !form.elements.email.value) {
+            form.elements.email.value = me.admin_email;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    var form = e.target;
+    var btn = rootEl.querySelector('#cfc-submit');
+    var msgEl = rootEl.querySelector('#cfc-msg');
+
+    var payload = {
+      post_id: postId,
+      nickname: form.elements.nickname.value.trim(),
+      email: form.elements.email.value.trim(),
+      website: form.elements.website.value.trim(),
+      content: form.elements.content.value.trim(),
+      parent_id: state.replyTarget ? state.replyTarget.id : null,
+      client_meta: collectClientMeta()
+    };
+
+    if (!payload.content) {
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '请先输入评论内容';
+      form.elements.content.focus();
+      return;
+    }
+    if (!payload.nickname || !payload.email) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = !payload.nickname ? '请填写昵称' : '请填写邮箱';
+      (!payload.nickname ? form.elements.nickname : form.elements.email).focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      if (rootEl._showIdentityFields) rootEl._showIdentityFields();
+      msgEl.className = 'cfc-msg error';
+      msgEl.textContent = '邮箱格式不正确';
+      form.elements.email.focus();
+      return;
+    }
+
+    try {
+      localStorage.setItem('cfc_guest_info', JSON.stringify({
+        nickname: payload.nickname,
+        email: payload.email,
+        website: payload.website
+      }));
+    } catch (err) {}
+
+    btn.disabled = true;
+    msgEl.className = 'cfc-msg';
+    msgEl.textContent = '提交中...';
+
+    fetch(cfg.serverUrl + '/api/comments', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+      .then(function (result) {
+        if (!result.ok) {
+          msgEl.className = 'cfc-msg error';
+          msgEl.textContent = result.data.error || '提交失败';
+          return;
+        }
+        form.elements.content.value = '';
+        if (rootEl._resetPreview) rootEl._resetPreview();
+        if (rootEl._syncIdentity) rootEl._syncIdentity();
+        state.replyTarget = null;
+        rootEl.querySelector('#cfc-reply-banner').style.display = 'none';
+        msgEl.className = 'cfc-msg success';
+        msgEl.textContent = result.data.message || '发表成功';
+        loadComments(1);
+      })
+      .catch(function () {
+        msgEl.className = 'cfc-msg error';
+        msgEl.textContent = '网络错误，请稍后重试';
+      })
+      .finally(function () {
+        btn.disabled = false;
+      });
+  }
+
+  loadComments(1);
+})();
+</script>
+
+
+</article>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2017–2026 oynix</span>
+    
+      <div class="footer-links">
+        
+          
+          <a
+            href="https://github.com/oynix"
+            title="GitHub"
+            aria-label="GitHub"
+            target="_blank" rel="noopener noreferrer"
+          ><svg class="footer-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
+        
+          
+          <a
+            href="mailto:oynixo@gmail.com"
+            title="Email"
+            aria-label="Email"
+            
+          ><svg class="footer-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Email</span></a>
+        
+          
+          <a
+            href="/atom.xml"
+            title="RSS"
+            aria-label="RSS"
+            target="_blank" rel="noopener noreferrer"
+          ><svg class="footer-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg><span>RSS</span></a>
+        
+      </div>
+    
+  </div>
+</footer>
+
+  </div>
+  
+<div class="search-overlay" id="relax-search-overlay" hidden aria-hidden="true">
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-header">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="relax-search-input"
+        class="search-input"
+        placeholder="输入关键词搜索文章..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="search-close" id="relax-search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-body" id="relax-search-results">
+      <div class="search-hint">输入标题或正文关键词进行搜索</div>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    
+    window.RELAX_CONFIG = {
+      searchPath: "/search.json",
+      codeCopy: true,
+      image: {
+        zoom: true,
+        smartSizing: true,
+        wideRatio: 1.6,
+        urlSuffix: true
+      }
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
