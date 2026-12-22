@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-code-theme="catppuccin-latte">
+<html lang="zh-CN" data-color-scheme="sticky-glass" data-sticky-header="false" data-code-theme="catppuccin-latte">
 <head>
   
 <meta charset="utf-8">
@@ -44,6 +44,7 @@
 <style>
   :root {
     --site-title-size: 22px;
+    --header-height: 56px;
     --prose-font-size: 15.5px;
     --prose-line-height: 1.9;
     --prose-letter-spacing: 0.05em;
@@ -70,11 +71,15 @@
 
 <meta name="generator" content="Hexo 5.4.0"></head>
 <body>
-  <div class="site-shell">
-    
+  
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-brand" href="/">oynix&#39;s writing</a>
+    <a class="site-brand" href="/">
+      
+        <img class="site-brand-icon" src="/images/p.png" alt="">
+      
+      <span>oynix&#39;s writing</span>
+    </a>
     <nav class="tab-nav" aria-label="主导航">
       
         
@@ -131,6 +136,7 @@
   </div>
 </header>
 
+  <div class="site-shell">
     <main class="site-main">
       
 <article class="post-article">
@@ -142,7 +148,12 @@
       
       
         <span class="meta-dot">·</span>
-        <a class="post-meta-cat" href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a>
+        <span class="post-meta-cats">
+          <svg class="post-meta-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <a class="post-meta-cat" href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记</a>
+        </span>
       
     </div>
   </header>
