@@ -170,6 +170,29 @@ img {
   background-color: var(--surface);
 }
 
+.post-list-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.post-list-num {
+  flex-shrink: 0;
+  min-width: 34px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #c4c7ce;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.post-list-item:hover .post-list-num {
+  color: var(--text-muted);
+}
+
 .post-list-title {
   flex: 1;
   min-width: 0;
