@@ -53,6 +53,7 @@
     --img-portrait-max-height: 420px;
     --img-box-max-width: 85%;
     --img-sm-max-width: 360px;
+    --img-comment-max-height: 260px;
   }
 </style>
 
@@ -238,6 +239,42 @@
     <div class="search-header">
       <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="relax-search-input"
+        class="search-input"
+        placeholder="输入关键词搜索文章..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="search-close" id="relax-search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-body" id="relax-search-results">
+      <div class="search-hint">输入标题或正文关键词进行搜索</div>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    
+    window.RELAX_CONFIG = {
+      searchPath: "/search.json",
+      codeCopy: true,
+      image: {
+        zoom: true,
+        smartSizing: true,
+        wideRatio: 1.6,
+        urlSuffix: true
+      }
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
+
         <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
       </svg>
       <input

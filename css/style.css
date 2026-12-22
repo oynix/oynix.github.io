@@ -1605,6 +1605,23 @@ a.cfc-nick:hover {
 
 .cfc-content p { margin: 4px 0; }
 .cfc-content a { text-decoration: underline; text-underline-offset: 2px; color: var(--text); }
+.cfc-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--img-comment-max-height, 260px);
+  margin: 8px 0;
+  border-radius: 5px;
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04),
+              0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+.cfc-content img:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06),
+              0 5px 14px rgba(0, 0, 0, 0.12);
+}
 .cfc-content pre {
   background: var(--code-bg);
   border: 1px solid var(--code-border);

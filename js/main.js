@@ -258,6 +258,26 @@
     }
   }
 
+  function openLightbox(img) {
+    var overlay = document.createElement('div');
+    overlay.className = 'lightbox-overlay';
+    var clone = document.createElement('img');
+    clone.src = img.currentSrc || img.src;
+    clone.alt = img.alt || '';
+    overlay.appendChild(clone);
+
+    function closeLightbox() {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(ev) {
+      if (ev.key === 'Escape') closeLightbox();
+    }
+    overlay.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+  }
+
   imgs.forEach(function (img) {
     var hasManualSuffix = false;
     if (imgCfg.urlSuffix !== false) {
@@ -289,26 +309,21 @@
     if (imgCfg.zoom !== false && !img.closest('a')) {
       img.classList.add('relax-zoomable');
       img.addEventListener('click', function () {
-        var overlay = document.createElement('div');
-        overlay.className = 'lightbox-overlay';
-        var clone = document.createElement('img');
-        clone.src = img.currentSrc || img.src;
-        clone.alt = img.alt || '';
-        overlay.appendChild(clone);
-
-        function closeLightbox() {
-          overlay.remove();
-          document.removeEventListener('keydown', onKey);
-        }
-        function onKey(ev) {
-          if (ev.key === 'Escape') closeLightbox();
-        }
-        overlay.addEventListener('click', closeLightbox);
-        document.addEventListener('keydown', onKey);
-        document.body.appendChild(overlay);
+        openLightbox(img);
       });
     }
   });
+
+  // 评论区动态图片点击放大（事件委托，兼容异步加载的评论与预览）
+  if (imgCfg.zoom !== false) {
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || target.tagName !== 'IMG') return;
+      if (!target.closest('.cfc-content')) return;
+      if (target.closest('a')) return;
+      openLightbox(target);
+    });
+  }
 
   // ============================================================
   // 3. 代码块一键复制
