@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Screen-Space-Camera"><span class="toc-text">1. Screen Space - Camera</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Screen-Space-Overlay"><span class="toc-text">2. Screen Space - Overlay</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-World-Space"><span class="toc-text">3. World Space</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Screen-Space-Camera"><span class="toc-text">1. Screen Space - Camera</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Screen-Space-Overlay"><span class="toc-text">2. Screen Space - Overlay</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-World-Space"><span class="toc-text">3. World Space</span></a></li></ol>
     </aside>
   
 
@@ -108,7 +115,7 @@
 
 <p>Canvas的渲染模式主要影响的就是显示的层级。每个模式下如何才能设置Canvas的层级更高一些，使得其优先于其他Canvas显示，视觉上的效果就是层级高的Canvas盖住了层级低的Canvas，这就是使用不同模式时需要考虑的问题。</p>
 <p>换句话说就是，如果全局只存在一个Canvas，那么基本不需要面对这个问题，直接根据节点的顺序即可知道显示的层级。但实际的需求中，会有各种层级交错问题，甚至还需要动态调整层级以满足独特的显示需求。</p>
-<h3 id="1-Screen-Space-Camera"><a href="#1-Screen-Space-Camera" class="headerlink" title="1. Screen Space - Camera"></a>1. Screen Space - Camera</h3><p>先说这个选项最多的模式。这个模式需要指定一个摄像机，一般使用场景Scene里默认的相机即可，除此之外，还有几个关键参数：</p>
+<h2 id="1-Screen-Space-Camera"><a href="#1-Screen-Space-Camera" class="headerlink" title="1. Screen Space - Camera"></a>1. Screen Space - Camera</h2><p>先说这个选项最多的模式。这个模式需要指定一个摄像机，一般使用场景Scene里默认的相机即可，除此之外，还有几个关键参数：</p>
 <ul>
 <li>Plane Distance</li>
 <li>Sorting Layer</li>
@@ -121,10 +128,10 @@
 <p>而Sorting Layer则是把所有的Canvas分成几个固定的层，默认情况只有一个叫做Default的层，可以手动按需添加，下面的层的层级更高，也就是说下面层的Canvas的元素会显示在上面的层的Canvas上面。</p>
 <p>在同一个层内，就要通过Order in Layer来控制渲染顺序，值大的会盖住值小的Canvas。</p>
 <p>所以，要想让一个Canvas1优先于Canvas2渲染显示，那么就需要让1的Sorting Layer大于2；如果二者的相等，那么就要让1的Order in Layer的值大于2；如果二者还是相等，还可以调整Plane Distance。</p>
-<h3 id="2-Screen-Space-Overlay"><a href="#2-Screen-Space-Overlay" class="headerlink" title="2. Screen Space - Overlay"></a>2. Screen Space - Overlay</h3><p>如果明白了上面的Camera模式，这个就很好理解了。Overlay可以理解成一个删减版的Camera，这个Overlay的意思是覆盖，盖住的是世界场景中的其他3D物体，也就是说，即便Canvas和摄像机之间有没有3D物体，也不会遮挡Canvas。</p>
+<h2 id="2-Screen-Space-Overlay"><a href="#2-Screen-Space-Overlay" class="headerlink" title="2. Screen Space - Overlay"></a>2. Screen Space - Overlay</h2><p>如果明白了上面的Camera模式，这个就很好理解了。Overlay可以理解成一个删减版的Camera，这个Overlay的意思是覆盖，盖住的是世界场景中的其他3D物体，也就是说，即便Canvas和摄像机之间有没有3D物体，也不会遮挡Canvas。</p>
 <p>这个模式的Canvas始终贴着屏幕显示，其他的都会被覆盖，这也正是凸显了Overlay这个词。</p>
 <p>这个模式也去掉了Sorting Layer，只剩下一个Sort Order，也就是意味着不需要分层，所有的Overlay都在同一层，然后按照Sort Order排序、渲染。</p>
-<h3 id="3-World-Space"><a href="#3-World-Space" class="headerlink" title="3. World Space"></a>3. World Space</h3><p>这个模式下，Canvas与其他3D物体没有区别。</p>
+<h2 id="3-World-Space"><a href="#3-World-Space" class="headerlink" title="3. World Space"></a>3. World Space</h2><p>这个模式下，Canvas与其他3D物体没有区别。</p>
 
   </div>
 

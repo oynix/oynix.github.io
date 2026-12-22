@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -95,7 +102,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BD%BF%E7%94%A8"><span class="toc-text">1. 使用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%B7%A5%E4%BD%9C%E6%AD%A5%E9%AA%A4"><span class="toc-text">2. 工作步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%A3%80%E6%B5%8B%E5%AD%98%E6%B4%BB%E5%AF%B9%E8%B1%A1"><span class="toc-text">2.1 检测存活对象</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E8%BE%93%E5%87%BA%E5%A0%86%E4%BF%A1%E6%81%AF"><span class="toc-text">2.2 输出堆信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E5%88%86%E6%9E%90%E5%A0%86%E4%BF%A1%E6%81%AF"><span class="toc-text">2.3 分析堆信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E6%B3%84%E6%BC%8F%E5%88%86%E7%B1%BB"><span class="toc-text">2.4 泄漏分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%80%BB%E7%BB%93"><span class="toc-text">3. 总结</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%BD%BF%E7%94%A8"><span class="toc-text">1. 使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%B7%A5%E4%BD%9C%E6%AD%A5%E9%AA%A4"><span class="toc-text">2. 工作步骤</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E6%A3%80%E6%B5%8B%E5%AD%98%E6%B4%BB%E5%AF%B9%E8%B1%A1"><span class="toc-text">2.1 检测存活对象</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E8%BE%93%E5%87%BA%E5%A0%86%E4%BF%A1%E6%81%AF"><span class="toc-text">2.2 输出堆信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-%E5%88%86%E6%9E%90%E5%A0%86%E4%BF%A1%E6%81%AF"><span class="toc-text">2.3 分析堆信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-%E6%B3%84%E6%BC%8F%E5%88%86%E7%B1%BB"><span class="toc-text">2.4 泄漏分类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%80%BB%E7%BB%93"><span class="toc-text">3. 总结</span></a></li></ol>
     </aside>
   
 
@@ -104,30 +111,30 @@
 <span id="more"></span>
 
 <p>LeakCanary是Square公司出品，这是家做移动支付的公司，但对于开发者来说，这就是家开源库公司，因为不少当下较为流行的三方库，都是出自Square，比如OkHttp，Retrofit，Picasso，这几个较为常用。</p>
-<h3 id="1-使用"><a href="#1-使用" class="headerlink" title="1. 使用"></a>1. 使用</h3><ul>
+<h2 id="1-使用"><a href="#1-使用" class="headerlink" title="1. 使用"></a>1. 使用</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/square/leakcanary">Github库地址</a></li>
 <li><a target="_blank" rel="noopener" href="https://square.github.io/leakcanary/">文档地址</a><br>接入十分简单，在build.gradle中，加入下面的依赖，即可<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">dependencies &#123;</span><br><span class="line">  <span class="comment">// debugImplementation because LeakCanary should only run in debug builds.</span></span><br><span class="line">  debugImplementation <span class="string">&#x27;com.squareup.leakcanary:leakcanary-android:2.9.1&#x27;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h3 id="2-工作步骤"><a href="#2-工作步骤" class="headerlink" title="2. 工作步骤"></a>2. 工作步骤</h3><p>当LeakCanary被安装后，它会自动检测，并报告应用中的内存泄漏，分为4个步骤：</p>
+<h2 id="2-工作步骤"><a href="#2-工作步骤" class="headerlink" title="2. 工作步骤"></a>2. 工作步骤</h2><p>当LeakCanary被安装后，它会自动检测，并报告应用中的内存泄漏，分为4个步骤：</p>
 <ol>
 <li>检测存活的对象</li>
 <li>输出堆信息</li>
 <li>分析堆信息</li>
 <li>将泄漏分类</li>
 </ol>
-<h3 id="2-1-检测存活对象"><a href="#2-1-检测存活对象" class="headerlink" title="2.1 检测存活对象"></a>2.1 检测存活对象</h3><p>LeakCanary注册了Android生命周期的检测，会自动检测执行过onDestroy方法的Activity和Fragment，这些都应该被GC回收。ObjectWatcher会持有这些对象的弱引用，LeakCanary会检测下面这些对象</p>
+<h2 id="2-1-检测存活对象"><a href="#2-1-检测存活对象" class="headerlink" title="2.1 检测存活对象"></a>2.1 检测存活对象</h2><p>LeakCanary注册了Android生命周期的检测，会自动检测执行过onDestroy方法的Activity和Fragment，这些都应该被GC回收。ObjectWatcher会持有这些对象的弱引用，LeakCanary会检测下面这些对象</p>
 <ul>
 <li>被销毁的Activity实例</li>
 <li>被销毁的Fragment实例</li>
 <li>被销毁的Fragment View实例</li>
 <li>被清理的ViewModel实例<br>如果被ObjectWatcher持有的对象，在5秒后依然没有被清理，那么就会执行GC，之后，若被持有object依然存在没有被回收，那么就有可能泄漏了。</li>
 </ul>
-<h3 id="2-2-输出堆信息"><a href="#2-2-输出堆信息" class="headerlink" title="2.2 输出堆信息"></a>2.2 输出堆信息</h3><p>当存活的对象到达阈值的时候，LeakCanary就会将Java堆信息输出到一个.hprof文件中，这个操作可能会卡住应用一小段时间，会有Toast给出提示。</p>
-<h3 id="2-3-分析堆信息"><a href="#2-3-分析堆信息" class="headerlink" title="2.3 分析堆信息"></a>2.3 分析堆信息</h3><blockquote>
+<h2 id="2-2-输出堆信息"><a href="#2-2-输出堆信息" class="headerlink" title="2.2 输出堆信息"></a>2.2 输出堆信息</h2><p>当存活的对象到达阈值的时候，LeakCanary就会将Java堆信息输出到一个.hprof文件中，这个操作可能会卡住应用一小段时间，会有Toast给出提示。</p>
+<h2 id="2-3-分析堆信息"><a href="#2-3-分析堆信息" class="headerlink" title="2.3 分析堆信息"></a>2.3 分析堆信息</h2><blockquote>
 <p>Shark: Smart Heap Analytisis Reports for Kotlin，是一个分析堆信息的工具<br>LeakCanary使用Shark来分析hprof文件，并定位存活对象在堆信息中的位置。对于每一个存活的对象，LeakCanary都会找到阻止这个对象被系统GC回收的引用路径。当分析完成时，会有一个包含汇总信息的通知提示，点开便可查看详细信息。</p>
 </blockquote>
-<h3 id="2-4-泄漏分类"><a href="#2-4-泄漏分类" class="headerlink" title="2.4 泄漏分类"></a>2.4 泄漏分类</h3><p>LeakCanary将她从应用中发现的泄漏分为两类，一类是应用自身的泄漏，一类是依赖库的泄漏。依赖库泄漏是三方库中已知的bug导致，我们无法控制。这个泄漏对我们应用产生了影响，但不幸的是，我们无法修复。</p>
-<h3 id="3-总结"><a href="#3-总结" class="headerlink" title="3. 总结"></a>3. 总结</h3><p>LeakCanary关键部分，就是如何检测泄漏对象：通过注册回调监听Activity和Fragment的生命周期，在其destroy之后，创建WeakReference，然后就是等待5秒，理想状态下这个时间内会被GC回收，如果5秒还存活，那么就手动调用GC，依然存活的就考虑是泄漏了，最后就是分析堆、查引用路径。下面这个文章对里面的代码做了分析，但是版本不是最新，和最新的可能会有一些出入，但大体逻辑是一样的。</p>
+<h2 id="2-4-泄漏分类"><a href="#2-4-泄漏分类" class="headerlink" title="2.4 泄漏分类"></a>2.4 泄漏分类</h2><p>LeakCanary将她从应用中发现的泄漏分为两类，一类是应用自身的泄漏，一类是依赖库的泄漏。依赖库泄漏是三方库中已知的bug导致，我们无法控制。这个泄漏对我们应用产生了影响，但不幸的是，我们无法修复。</p>
+<h2 id="3-总结"><a href="#3-总结" class="headerlink" title="3. 总结"></a>3. 总结</h2><p>LeakCanary关键部分，就是如何检测泄漏对象：通过注册回调监听Activity和Fragment的生命周期，在其destroy之后，创建WeakReference，然后就是等待5秒，理想状态下这个时间内会被GC回收，如果5秒还存活，那么就手动调用GC，依然存活的就考虑是泄漏了，最后就是分析堆、查引用路径。下面这个文章对里面的代码做了分析，但是版本不是最新，和最新的可能会有一些出入，但大体逻辑是一样的。</p>
 <p><a target="_blank" rel="noopener" href="https://cloud.tencent.com/developer/article/1699620">全解系列：内存泄漏定位工具LeakCanary</a></p>
 
   </div>

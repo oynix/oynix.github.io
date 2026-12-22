@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8"><span class="toc-text">使用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%AF%E6%8C%81%E7%9A%84%E6%A0%87%E7%AD%BE"><span class="toc-text">支持的标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E6%95%88%E6%9E%9C"><span class="toc-text">常用效果</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%A0%87%E7%AD%BE"><span class="toc-text">自定义标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8"><span class="toc-text">使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%AF%E6%8C%81%E7%9A%84%E6%A0%87%E7%AD%BE"><span class="toc-text">支持的标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E6%95%88%E6%9E%9C"><span class="toc-text">常用效果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%A0%87%E7%AD%BE"><span class="toc-text">自定义标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
     </aside>
   
 
@@ -107,7 +114,7 @@
 <p>众所周知的是，要想做出各种炫酷多变样式的字体，使用Html+CSS最方便。一来是标签语法简单，二来是它支持设定很多属性。<code>HtmlCompat</code>这个类，就是帮助我们在Android中使用Html+CSS语法的工具。</p>
 <span id="more"></span>
 
-<h3 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h3><p><code>HtmlCompat</code>是<code>Html</code>的包装类，其中只有两个方法：一个是<code>fromHtml</code>，另个是<code>toHtml</code>。</p>
+<h2 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h2><p><code>HtmlCompat</code>是<code>Html</code>的包装类，其中只有两个方法：一个是<code>fromHtml</code>，另个是<code>toHtml</code>。</p>
 <p>其实，所有带有Compat的类基本都是包装类。在Android SDK升级的过程中，到了某个版本某些类可能有了大改动，比如多了重载方法，这个版本以前的SDK，调用老方法；这个版本之后的调用新方法。而包装类的出现是为了方便调用者，我们只管调用包装类中的方法，而包装类里面会根据版本做出判断，去调用对应的方法。</p>
 <ul>
 <li><p>fromHtml<br>故名思义，这个方法就是把Html语法转换成要最终的样式，这个常用，这次主要说一说它</p>
@@ -115,18 +122,18 @@
 <li><p>toHtml<br>与<code>fromHtml</code>相反，很少用，还没有遇到过这样的需求，就不说了</p>
 </li>
 </ul>
-<h3 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> Spanned <span class="title">fromHtml</span><span class="params">(<span class="meta">@NonNull</span> String source, <span class="meta">@FromHtmlFlags</span> <span class="keyword">int</span> flags)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= <span class="number">24</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> Html.fromHtml(source, flags);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> Html.fromHtml(source);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> Spanned <span class="title">fromHtml</span><span class="params">(<span class="meta">@NonNull</span> String source, <span class="meta">@FromHtmlFlags</span> <span class="keyword">int</span> flags)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= <span class="number">24</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> Html.fromHtml(source, flags);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> Html.fromHtml(source);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li><p>param: source<br>即Html文本，如”&lt;b&gt;Hello&lt;/b&gt; World!”，标签b会将Hello加粗显示</p>
 </li>
 <li><p>param: flags<br>一看便知，这个是SDK 24新加的参数，它的作用是添加一些额外的操作，它现在有9个可选的常量值，每个值都有介绍，比如：<code>&lt;p&gt;</code>标签会从新的一行开始、<code>&lt;h&gt;</code>标签会从新的一行开始，等等。一般不需要，传0即可</p>
 </li>
 </ul>
-<h3 id="支持的标签"><a href="#支持的标签" class="headerlink" title="支持的标签"></a>支持的标签</h3><p>官方文档写的很简单，这是地址：<a target="_blank" rel="noopener" href="https://developer.android.com/reference/kotlin/androidx/core/text/HtmlCompat?hl=en">文档</a>。我是从源码中看的，<code>Html.java</code>文件中，有个<code>handleStartTag</code>方法，它支持以下的标签解析：</p>
+<h2 id="支持的标签"><a href="#支持的标签" class="headerlink" title="支持的标签"></a>支持的标签</h2><p>官方文档写的很简单，这是地址：<a target="_blank" rel="noopener" href="https://developer.android.com/reference/kotlin/androidx/core/text/HtmlCompat?hl=en">文档</a>。我是从源码中看的，<code>Html.java</code>文件中，有个<code>handleStartTag</code>方法，它支持以下的标签解析：</p>
 <blockquote>
 <p>br, p, ul, li, div, span, strong, b, em, cite, dfn, i, big, small, font, blockquote, tt, a, u, del, s, strike, sup, sub, h, img</p>
 </blockquote>
-<h3 id="常用效果"><a href="#常用效果" class="headerlink" title="常用效果"></a>常用效果</h3><ul>
+<h2 id="常用效果"><a href="#常用效果" class="headerlink" title="常用效果"></a>常用效果</h2><ul>
 <li>加粗<br>b和strong都是加粗，效果是一样的，在解析的时候同等方式处理<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genBold</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;加粗效果：&lt;b&gt;加粗&lt;/b&gt; or &lt;strong&gt;加粗2&lt;/strong&gt;&quot;</span>, <span class="number">0</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
 <li>倾斜<br>有多个标签都是倾斜：em、cite、dfn、i，它们的效果是一样的<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genItalic</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;倾斜效果: &lt;i&gt;倾斜&lt;/i&gt; &lt;em&gt;倾斜&lt;/em&gt; &lt;cite&gt;倾斜&lt;/cite&gt;&quot;</span>, <span class="number">0</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
 <li>下划线<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genUnderline</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;下划线：&lt;u&gt;下划线&lt;/u&gt;&quot;</span>, <span class="number">0</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
@@ -135,7 +142,7 @@
 <li>下角标<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genSub</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;下角标：a&lt;sup&gt;4&lt;/sup&gt;&quot;</span>, <span class="number">0</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
 <li>字体样式<br>这里的font只支持两个属性，看过源码才知道，之前还一直研究为什么别的属性不生效。<br>一个是color，一个是face。color用来改变字体颜色，face用来改变字体的样式，face用的少，color用的多。<br>face有四个可选值：normal默认，sans无衬线字体，serif有衬线字体，monospace等宽字体。<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genFont</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;字体样式：&lt;font color=&#x27;#873748&#x27; face=&#x27;monospace&#x27;&gt;字体颜色&lt;/font&gt;,&quot;</span> +</span><br><span class="line">            <span class="string">&quot;&lt;font face=&#x27;sans&#x27;&gt;字体Face sans&lt;/font&gt;&quot;</span>, <span class="number">0</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h3 id="自定义标签"><a href="#自定义标签" class="headerlink" title="自定义标签"></a>自定义标签</h3><p>系统提供的标签就是这么多，如果需要一些其他的效果，如改变字体大小，可以自定义标签。<code>HtmlCompat.fromHtml</code>有个重载方法，是用来支持自定义标签的：</p>
+<h2 id="自定义标签"><a href="#自定义标签" class="headerlink" title="自定义标签"></a>自定义标签</h2><p>系统提供的标签就是这么多，如果需要一些其他的效果，如改变字体大小，可以自定义标签。<code>HtmlCompat.fromHtml</code>有个重载方法，是用来支持自定义标签的：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> Spanned <span class="title">fromHtml</span><span class="params">(<span class="meta">@NonNull</span> String source, <span class="meta">@FromHtmlFlags</span> <span class="keyword">int</span> flags,</span></span></span><br><span class="line"><span class="params"><span class="function">            <span class="meta">@Nullable</span> ImageGetter imageGetter, <span class="meta">@Nullable</span> TagHandler tagHandler)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= <span class="number">24</span>) &#123;</span><br><span class="line">            <span class="keyword">return</span> Html.fromHtml(source, flags, imageGetter, tagHandler);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> Html.fromHtml(source, imageGetter, tagHandler);</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 <p>source和flags同上，如果使用了img标签，就要提供ImageGetter参数来获取图片，没用则传入null；如果使用了自定义标签，则需提供tagHandler来解析自定义的标签。</p>
 <p>说一说自定义字体。</p>
@@ -145,7 +152,7 @@
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="function"><span class="keyword">fun</span> <span class="title">genSizeLabel</span><span class="params">()</span></span> = HtmlCompat.fromHtml(</span><br><span class="line">    <span class="string">&quot;自定义标签size：&lt;size&gt;加大字号&lt;/size&gt;&quot;</span>, <span class="number">0</span>, <span class="literal">null</span>, SizeLabel(<span class="number">50</span>)</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
 
 
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>总的来说，方式简单，用起来也很简单，可以满足一些基本的奇特UI需求。除了使用Html的方式，还有一些其他的方式，如在<code>strings.xml</code>文件中定义，也可以实现一些特殊的效果。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>总的来说，方式简单，用起来也很简单，可以满足一些基本的奇特UI需求。除了使用Html的方式，还有一些其他的方式，如在<code>strings.xml</code>文件中定义，也可以实现一些特殊的效果。</p>
 <p>还可以使用<code>Span</code>来实现，这个的功能相当的多，在<code>android.text.style</code>这个包下都是它的实现类，每个类都可以实现一种UI效果，下次用到的时候再来仔细说一说。</p>
 <p>附上示例的Github地址：<a target="_blank" rel="noopener" href="https://github.com/oynix/htmlcompat-sample">https://github.com/oynix/htmlcompat-sample</a></p>
 

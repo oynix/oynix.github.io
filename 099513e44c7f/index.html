@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -95,7 +102,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80-EventBus"><span class="toc-text">一. EventBus</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-EventBus"><span class="toc-text">一. EventBus</span></a></li></ol>
     </aside>
   
 
@@ -103,7 +110,7 @@
     <p>现在虽然也不再常用，但当年的风采依旧</p>
 <span id="more"></span>
 
-<h3 id="一-EventBus"><a href="#一-EventBus" class="headerlink" title="一. EventBus"></a>一. EventBus</h3><p>算是很常见了，事件总线库，采用发布/订阅模式和单例模式，用于解耦组件通信。这里主要介绍3点：注册、事件和线程。</p>
+<h2 id="一-EventBus"><a href="#一-EventBus" class="headerlink" title="一. EventBus"></a>一. EventBus</h2><p>算是很常见了，事件总线库，采用发布/订阅模式和单例模式，用于解耦组件通信。这里主要介绍3点：注册、事件和线程。</p>
 <ol>
 <li><p>注册<br>EventBus是一个单例，采用注解的方式，接收事件的方法需要用@Subscribe注解标记，然后通过单例里的方法register将自己以及需要订阅的事件注册到其中，有事件到来时EventBus便会通过反射调用订阅者。<br>在调用register时，有两种方式：JIT和AOT。如果使用了APT(Annotation Processor Tool)，在编译阶段所有被@Subscribe修饰的方法都会被单独处理生成对应的代码，在调用register时直接将订阅者的方法添加到集合中；如果没有使用APT，那么在调用register时，便会通过反射遍历订阅者及其父类的所有方法，找到被@Subscribe修饰的方法，然后将这些方法添加到集合中。<br>各自的优缺点，看到JIT和AOT其实就很明显了，时间换空间。使用APT的会更快一些，因为省去了耗时的反射操作，但是可能会把用不到的订阅者也添加到集合中；若不使用APT则是按需添加，但是速度上就慢了一些。</p>
 </li>

@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%BE%E4%BE%8B"><span class="toc-text">1. 举例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%82%E6%95%B0"><span class="toc-text">2. 参数</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%B8%BE%E4%BE%8B"><span class="toc-text">1. 举例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%8F%82%E6%95%B0"><span class="toc-text">2. 参数</span></a></li></ol>
     </aside>
   
 
@@ -106,12 +113,12 @@
     <p>tee，这个单词没有什么实际性的含义，就是T型管道的意思，在<code>--</code>的基础上，变成<code>T</code>型，这样就多了一个输出。所以，这个命令的作用就是，在不改变输出原有行为的基础上，将其额外的导向文件中。</p>
 <span id="more"></span>
 
-<h3 id="1-举例"><a href="#1-举例" class="headerlink" title="1. 举例"></a>1. 举例</h3><p>比如想要ping一个地址，下面这样操作只是在标准输出显示了出来，</p>
+<h2 id="1-举例"><a href="#1-举例" class="headerlink" title="1. 举例"></a>1. 举例</h2><p>比如想要ping一个地址，下面这样操作只是在标准输出显示了出来，</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> ping baidu.com</span></span><br><span class="line">PING baidu.com (220.181.38.148): 56 data bytes</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=0 ttl=53 time=37.463 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=1 ttl=53 time=36.565 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=2 ttl=53 time=35.840 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=3 ttl=53 time=36.733 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=4 ttl=53 time=36.475 ms</span><br></pre></td></tr></table></figure>
 <p>这个时候，加上tee命令，原有的输出没有发生改变，但同时将输出也写到了文件output.txt中，这就是tee命令的用法</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> ping baidu.com | tee output.txt</span></span><br><span class="line">PING baidu.com (220.181.38.148): 56 data bytes</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=0 ttl=53 time=42.524 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=1 ttl=53 time=39.871 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=2 ttl=53 time=41.977 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=3 ttl=53 time=38.483 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=4 ttl=53 time=43.906 ms</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">$</span><span class="bash"> cat output.txt</span></span><br><span class="line">PING baidu.com (220.181.38.148): 56 data bytes</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=0 ttl=53 time=42.524 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=1 ttl=53 time=39.871 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=2 ttl=53 time=41.977 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=3 ttl=53 time=38.483 ms</span><br><span class="line">64 bytes from 220.181.38.148: icmp_seq=4 ttl=53 time=43.906 ms</span><br></pre></td></tr></table></figure>
 
-<h3 id="2-参数"><a href="#2-参数" class="headerlink" title="2. 参数"></a>2. 参数</h3><p>tee命令默认是覆盖的形式写入到文件，当执行两次时，第二次的输出就会覆盖第一次的输出，是用a，append参数，可以以追加的形式写入到文件。此外，还有i，ignore参数，用来忽略中断命令，同时，tee支持多个文件</p>
+<h2 id="2-参数"><a href="#2-参数" class="headerlink" title="2. 参数"></a>2. 参数</h2><p>tee命令默认是覆盖的形式写入到文件，当执行两次时，第二次的输出就会覆盖第一次的输出，是用a，append参数，可以以追加的形式写入到文件。此外，还有i，ignore参数，用来忽略中断命令，同时，tee支持多个文件</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> ping baidu.com | tee -a output1.txt output2.txt output3.txt</span></span><br></pre></td></tr></table></figure>
   </div>
 

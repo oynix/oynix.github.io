@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#adb%E5%AF%BC%E5%87%BAapk"><span class="toc-text">adb导出apk</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#adb%E5%AE%89%E8%A3%85%E5%A4%9Aapk"><span class="toc-text">adb安装多apk</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A2%98%E5%A4%96%E8%AF%9D"><span class="toc-text">题外话</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#adb%E5%AF%BC%E5%87%BAapk"><span class="toc-text">adb导出apk</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#adb%E5%AE%89%E8%A3%85%E5%A4%9Aapk"><span class="toc-text">adb安装多apk</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E5%A4%96%E8%AF%9D"><span class="toc-text">题外话</span></a></li></ol>
     </aside>
   
 
@@ -106,17 +113,17 @@
     <p>在aab盛行的年代，一个应用已经不单单对应一个apk文件了，经常是两个，或是多个。</p>
 <span id="more"></span>
 <p>在设备上安装一个应用后，安装时的apk文件都是会存储在手机里的。不知道做没做过这样的需求，就是反编译别人apk，看看里面都有些什么，图片资源也好，库文件也罢。</p>
-<h3 id="adb导出apk"><a href="#adb导出apk" class="headerlink" title="adb导出apk"></a>adb导出apk</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> 如果不知道完整的包名，就先这样过滤出目标包名</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb shell pm list package | grep key-word</span></span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> 获取apk文件路径</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb shell pm path target.pakcage.name</span></span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> 经过上一步，会得到一个或多个apk文件的路径，导出到本地</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb pull xxxx.apk ~/xxx.apk</span></span><br></pre></td></tr></table></figure>
+<h2 id="adb导出apk"><a href="#adb导出apk" class="headerlink" title="adb导出apk"></a>adb导出apk</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> 如果不知道完整的包名，就先这样过滤出目标包名</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb shell pm list package | grep key-word</span></span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> 获取apk文件路径</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb shell pm path target.pakcage.name</span></span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> 经过上一步，会得到一个或多个apk文件的路径，导出到本地</span></span><br><span class="line"><span class="meta">$</span><span class="bash"> adb pull xxxx.apk ~/xxx.apk</span></span><br></pre></td></tr></table></figure>
 <p>拿到apk文件了，就可以做想做的事了，比如用jadx反编译。</p>
 <p>另外，这个文件的位置，通过package manager也可以得到，代码如下：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PackageManager pm = getPackageManager();</span><br><span class="line">ApplicationInfo info = pm.getApplicationInfo(<span class="string">&quot;package_name&quot;</span>, <span class="number">0</span>);</span><br><span class="line">String path = info.sourceDir; <span class="comment">// 这个path就是上面pm path的结果</span></span><br></pre></td></tr></table></figure>
 
-<h3 id="adb安装多apk"><a href="#adb安装多apk" class="headerlink" title="adb安装多apk"></a>adb安装多apk</h3><p>安装单个apk</p>
+<h2 id="adb安装多apk"><a href="#adb安装多apk" class="headerlink" title="adb安装多apk"></a>adb安装多apk</h2><p>安装单个apk</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> adb install xxx.apk</span></span><br></pre></td></tr></table></figure>
 <p>安装多个apk</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> adb install-multiple 1.apk 2.apk 3.apk</span></span><br></pre></td></tr></table></figure>
 
-<h3 id="题外话"><a href="#题外话" class="headerlink" title="题外话"></a>题外话</h3><p>终端窗口直接执行adb命令，会显示出命令介绍，不难发现它有三个安装命令，</p>
+<h2 id="题外话"><a href="#题外话" class="headerlink" title="题外话"></a>题外话</h2><p>终端窗口直接执行adb命令，会显示出命令介绍，不难发现它有三个安装命令，</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">$</span><span class="bash"> adb</span></span><br><span class="line">app installation (see also `adb shell cmd package help`):</span><br><span class="line"> install [-lrtsdg] [--instant] PACKAGE</span><br><span class="line">     push a single package to the device and install it</span><br><span class="line"> install-multiple [-lrtsdpg] [--instant] PACKAGE...</span><br><span class="line">     push multiple APKs to the device for a single package and install them</span><br><span class="line"> install-multi-package [-lrtsdpg] [--instant] PACKAGE...</span><br></pre></td></tr></table></figure>
 <p>除了install和install-multiple，还有个install-multi-package命令。</p>
 <p>install和install-multiple都是安装单应用的，一个对应单apk，一个是多apk。而install-multi-package命令是安装多应用，意思就是一次同时安装多个应用。你可能会想，怎么会需要一次安装多个应用呢，平常不都是单个开发的吗？</p>

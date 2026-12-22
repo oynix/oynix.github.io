@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#step1"><span class="toc-text"> 1. 注册Bintray账号并创建仓库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step2"><span class="toc-text"> 2. 准备开源库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step3"><span class="toc-text"> 3. 修改gradle文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step4"><span class="toc-text"> 4. 编译并上传至Bintray</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step5"><span class="toc-text"> 5. Linked to jCenter</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%EF%BC%8C%E8%AF%B7%E5%8F%82%E8%80%83%E8%BF%99%E4%B8%A4%E7%AF%87%E6%96%87%E7%AB%A0"><span class="toc-text">如果遇到问题，请参考这两篇文章</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E4%BD%93%E6%AD%A5%E9%AA%A4%E6%A6%82%E8%A7%88"><span class="toc-text">总体步骤概览</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step1"><span class="toc-text"> 1. 注册Bintray账号并创建仓库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step2"><span class="toc-text"> 2. 准备开源库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step3"><span class="toc-text"> 3. 修改gradle文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step4"><span class="toc-text"> 4. 编译并上传至Bintray</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#step5"><span class="toc-text"> 5. Linked to jCenter</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%EF%BC%8C%E8%AF%B7%E5%8F%82%E8%80%83%E8%BF%99%E4%B8%A4%E7%AF%87%E6%96%87%E7%AB%A0"><span class="toc-text">如果遇到问题，请参考这两篇文章</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A6%82%E6%9C%89%E9%97%AE%E9%A2%98%EF%BC%8C%E6%AC%A2%E8%BF%8E%E6%8C%87%E6%AD%A3"><span class="toc-text">如有问题，欢迎指正~</span></a></li></ol>
     </aside>
   
 
@@ -107,7 +114,7 @@
 <p>在AndroidStudio中导入开源库一般就是一句话的事：<code>compile &#39;xxx.xx.xx:xx&#39;</code>。 实际上我们也可以通过这种方式来导入自己的开源库，方便自己的使用。AndroidStudio执行<code>compile &#39;xxx.xxx.xx:xx&#39;</code> 会先到jCenter上查找该开源库，所以需要我们把自己的开源库库发布到jCenter上。无法直接在jCenter上发布开源库，要通过它的托管商–Bintray（Bintray托管着很多仓库，jCenter只是其中一个）来完成。</p>
 <p>把自己平时经常用到的一些代码写到一起上传到jCenter，以后不管做什么项目一句话就能导入，算来还是一个比较实用的功能。</p>
 <span id="more"></span>
-<h4 id="总体步骤概览"><a href="#总体步骤概览" class="headerlink" title="总体步骤概览"></a>总体步骤概览</h4><blockquote>
+<h3 id="总体步骤概览"><a href="#总体步骤概览" class="headerlink" title="总体步骤概览"></a>总体步骤概览</h3><blockquote>
 <p> <a href="#step1">1. 注册Bintray账号并创建仓库</a><br>    <a href="#step2">2. 准备开源库</a><br>    <a href="#step3">3. 修改gradle文件</a><br>    <a href="#step4">4. 编译并上传至Bintray</a><br>    <a href="#step5">5. linked to jCenter</a></p>
 </blockquote>
 <hr>
@@ -207,11 +214,11 @@
 <p><img src="https://i.loli.net/2021/07/02/bdaZXRcOkflTy96.png"></p>
 <p><strong>至此第5步Linked to jCenter完成。</strong></p>
 <hr>
-<h3 id="如果遇到问题，请参考这两篇文章"><a href="#如果遇到问题，请参考这两篇文章" class="headerlink" title="如果遇到问题，请参考这两篇文章"></a>如果遇到问题，请参考这两篇文章</h3><ol>
+<h2 id="如果遇到问题，请参考这两篇文章"><a href="#如果遇到问题，请参考这两篇文章" class="headerlink" title="如果遇到问题，请参考这两篇文章"></a>如果遇到问题，请参考这两篇文章</h2><ol>
 <li><a target="_blank" rel="noopener" href="http://www.jianshu.com/p/c721f9297b2f?utm_campaign=hugo&utm_medium=reader_share&utm_content=note">Android 项目打包到 JCenter 的坑</a></li>
 <li><a target="_blank" rel="noopener" href="http://www.jianshu.com/p/c518a10fdaed">Android 发布项目到 JCenter 遇到的各种坑</a></li>
 </ol>
-<h4 id="如有问题，欢迎指正"><a href="#如有问题，欢迎指正" class="headerlink" title="如有问题，欢迎指正~"></a><strong>如有问题，欢迎指正~</strong></h4>
+<h3 id="如有问题，欢迎指正"><a href="#如有问题，欢迎指正" class="headerlink" title="如有问题，欢迎指正~"></a><strong>如有问题，欢迎指正~</strong></h3>
   </div>
 
   

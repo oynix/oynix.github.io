@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8DNode%E5%92%8Cnpm"><span class="toc-text">介绍Node和npm</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85Node%E5%92%8Cnpm"><span class="toc-text">安装Node和npm</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85hexo-cli"><span class="toc-text">安装hexo-cli</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%AA%E4%BA%BA%E7%AB%99"><span class="toc-text">初始化个人站</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99"><span class="toc-text">生成静态网站</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8BGithub-Token"><span class="toc-text">部署之Github Token</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8B%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93"><span class="toc-text">部署之远程仓库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8Bhexo-deployer-git%E6%8F%92%E4%BB%B6"><span class="toc-text">部署之hexo-deployer-git插件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8B%E9%85%8D%E7%BD%AE"><span class="toc-text">部署之配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2"><span class="toc-text">部署</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%AF%E7%94%A8Github-Pages"><span class="toc-text">启用Github Pages</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8DNode%E5%92%8Cnpm"><span class="toc-text">介绍Node和npm</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85Node%E5%92%8Cnpm"><span class="toc-text">安装Node和npm</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85hexo-cli"><span class="toc-text">安装hexo-cli</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%AA%E4%BA%BA%E7%AB%99"><span class="toc-text">初始化个人站</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99"><span class="toc-text">生成静态网站</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8BGithub-Token"><span class="toc-text">部署之Github Token</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8B%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93"><span class="toc-text">部署之远程仓库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8Bhexo-deployer-git%E6%8F%92%E4%BB%B6"><span class="toc-text">部署之hexo-deployer-git插件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E4%B9%8B%E9%85%8D%E7%BD%AE"><span class="toc-text">部署之配置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2"><span class="toc-text">部署</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%AF%E7%94%A8Github-Pages"><span class="toc-text">启用Github Pages</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
     </aside>
   
 
@@ -107,23 +114,23 @@
 <p>这篇文介绍的是用Hexo生成静态网站，然后部署到Github。</p>
 <span id="more"></span>
 
-<h3 id="介绍Node和npm"><a href="#介绍Node和npm" class="headerlink" title="介绍Node和npm"></a>介绍Node和npm</h3><p>Hexo是用Node写的，所以要安装它所依赖的环境后才能用，先贴一下廖雪峰关于Node和npm关系的介绍</p>
+<h2 id="介绍Node和npm"><a href="#介绍Node和npm" class="headerlink" title="介绍Node和npm"></a>介绍Node和npm</h2><p>Hexo是用Node写的，所以要安装它所依赖的环境后才能用，先贴一下廖雪峰关于Node和npm关系的介绍</p>
 <blockquote>
 <p>npm是什么东东？npm其实是Node.js的包管理工具（package manager）。</p>
 <p>为啥我们需要一个包管理工具呢？因为我们在Node.js上开发时，会用到很多别人写的JavaScript代码。如果我们要使用别人写的某个包，每次都根据名称搜索一下官方网站，下载代码，解压，再使用，非常繁琐。于是一个集中管理的工具应运而生：大家都把自己开发的模块打包后放到npm官网上，如果要使用，直接通过npm安装就可以直接用，不用管代码存在哪，应该从哪下载。</p>
 <p>更重要的是，如果我们要使用模块A，而模块A又依赖于模块B，模块B又依赖于模块X和模块Y，npm可以根据依赖关系，把所有依赖的包都下载下来并管理起来。否则，靠我们自己手动管理，肯定既麻烦又容易出错。</p>
 </blockquote>
-<h3 id="安装Node和npm"><a href="#安装Node和npm" class="headerlink" title="安装Node和npm"></a>安装Node和npm</h3><p>开始我用<code>brew</code>装了半天，中间总有个包不成功。最后发现直接从Node官网下载安装包最省事，一步到位。<a target="_blank" rel="noopener" href="https://nodejs.org/en/">https://nodejs.org/en/</a>。</p>
+<h2 id="安装Node和npm"><a href="#安装Node和npm" class="headerlink" title="安装Node和npm"></a>安装Node和npm</h2><p>开始我用<code>brew</code>装了半天，中间总有个包不成功。最后发现直接从Node官网下载安装包最省事，一步到位。<a target="_blank" rel="noopener" href="https://nodejs.org/en/">https://nodejs.org/en/</a>。</p>
 <p>安装完之后检查一下，如果能显示出版本号，就可以了：</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ node -v</span><br><span class="line">v14.17.6</span><br><span class="line"></span><br><span class="line">$ npm -v</span><br><span class="line">6.14.15</span><br></pre></td></tr></table></figure>
 
-<h3 id="安装hexo-cli"><a href="#安装hexo-cli" class="headerlink" title="安装hexo-cli"></a>安装hexo-cli</h3><p>这个工具是帮助我们初始化个人站的，一行命令就可以生成一个空站点</p>
+<h2 id="安装hexo-cli"><a href="#安装hexo-cli" class="headerlink" title="安装hexo-cli"></a>安装hexo-cli</h2><p>这个工具是帮助我们初始化个人站的，一行命令就可以生成一个空站点</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># For Mac</span></span><br><span class="line">$ sudo npm install hexo-cli -g</span><br><span class="line"></span><br><span class="line"><span class="comment"># For Windows</span></span><br><span class="line">$ npm install hexo-cli -g</span><br></pre></td></tr></table></figure>
 
 <p>装完之后，验证一下是否成功，显示如下内容则表示成功了</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">$ hexo</span><br><span class="line">Usage: hexo &lt;<span class="built_in">command</span>&gt;</span><br><span class="line"></span><br><span class="line">Commands:</span><br><span class="line">  <span class="built_in">help</span>     Get <span class="built_in">help</span> on a <span class="built_in">command</span>.</span><br><span class="line">  init     Create a new Hexo folder.</span><br><span class="line">  version  Display version information.</span><br></pre></td></tr></table></figure>
 
-<h3 id="初始化个人站"><a href="#初始化个人站" class="headerlink" title="初始化个人站"></a>初始化个人站</h3><p>一行命令即可：</p>
+<h2 id="初始化个人站"><a href="#初始化个人站" class="headerlink" title="初始化个人站"></a>初始化个人站</h2><p>一行命令即可：</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># blog就是网站目录的名字，可随意起，合法即可</span></span><br><span class="line">$ hexo init blog</span><br><span class="line">INFO  Cloning hexo-starter https://github.com/hexojs/hexo-starter.git</span><br><span class="line">INFO  Install dependencies</span><br><span class="line">added 242 packages from 207 contributors and audited 243 packages <span class="keyword">in</span> 13.774s</span><br><span class="line"></span><br><span class="line">15 packages are looking <span class="keyword">for</span> funding</span><br><span class="line">  run `npm fund` <span class="keyword">for</span> details</span><br><span class="line"></span><br><span class="line">found 0 vulnerabilities</span><br><span class="line"></span><br><span class="line">INFO  Start blogging with Hexo!</span><br></pre></td></tr></table></figure>
 
 <p>然后，进到blog目录，可以看到，这就是个Node项目。<code>package.json</code>里面是项目所需要的依赖，接下来安装依赖</p>
@@ -131,7 +138,7 @@
 <p>执行一下hexo命令，如下显示则说明成功:</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">$ hexo</span><br><span class="line">INFO  Validating config</span><br><span class="line">Usage: hexo &lt;<span class="built_in">command</span>&gt;</span><br><span class="line"></span><br><span class="line">Commands:</span><br><span class="line">  clean     Remove generated files and cache.</span><br><span class="line">  config    Get or <span class="built_in">set</span> configurations.</span><br><span class="line">  deploy    Deploy your website.</span><br><span class="line">  generate  Generate static files.</span><br><span class="line">  <span class="built_in">help</span>      Get <span class="built_in">help</span> on a <span class="built_in">command</span>.</span><br><span class="line">  init      Create a new Hexo folder.</span><br><span class="line">  list      List the information of the site</span><br><span class="line">  migrate   Migrate your site from other system to Hexo.</span><br><span class="line">  new       Create a new post.</span><br><span class="line">  publish   Moves a draft post from _drafts to _posts folder.</span><br><span class="line">  render    Render files with renderer plugins.</span><br><span class="line">  server    Start the server.</span><br><span class="line">  version   Display version information.</span><br></pre></td></tr></table></figure>
 
-<h3 id="生成静态网站"><a href="#生成静态网站" class="headerlink" title="生成静态网站"></a>生成静态网站</h3><p>看上面的命令介绍，其中这几个最常用：</p>
+<h2 id="生成静态网站"><a href="#生成静态网站" class="headerlink" title="生成静态网站"></a>生成静态网站</h2><p>看上面的命令介绍，其中这几个最常用：</p>
 <ul>
 <li><code>generate</code>：就是用来生成静态网站的，一般简写成<code>g</code></li>
 <li><code>server</code>：是在本地运行，也就是把静态网站依托在本机上，一般简写成<code>s</code></li>
@@ -142,10 +149,10 @@
 </ul>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成</span></span><br><span class="line">$ hexo g</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行</span></span><br><span class="line">$ hexo s</span><br><span class="line">INFO  Validating config</span><br><span class="line">INFO  Start processing</span><br><span class="line">INFO  Hexo is running at http://localhost:4000 . Press Ctrl+C to stop.</span><br></pre></td></tr></table></figure>
 <p>看提示可以知道，hexo正在运行，在浏览器中访问本地的4000端口，就可以看到了</p>
-<h3 id="部署之Github-Token"><a href="#部署之Github-Token" class="headerlink" title="部署之Github Token"></a>部署之Github Token</h3><p>所谓部署，就是把生成的静态网站的所有文件，推送到远程的Github仓库。所以，Hexo就需要推送的权限。我用的是https协议，还没试过git协议。https的方式就是把带有推送权限的token放到仓库链接里即可。</p>
+<h2 id="部署之Github-Token"><a href="#部署之Github-Token" class="headerlink" title="部署之Github Token"></a>部署之Github Token</h2><p>所谓部署，就是把生成的静态网站的所有文件，推送到远程的Github仓库。所以，Hexo就需要推送的权限。我用的是https协议，还没试过git协议。https的方式就是把带有推送权限的token放到仓库链接里即可。</p>
 <p>Github Token：Github首页 -&gt; 右上角个人头像 -&gt; Settings -&gt; Developer settings -&gt; Personal access token -&gt; Generate new token -&gt; 把repo的大权限勾上</p>
 <p>默认的过期时间Expiration是30天，可以选长一点，不然过期之后还要更新token。最后就得到了一个以<code>ghp_</code>开头、总长度为40的字符串的token。</p>
-<h3 id="部署之远程仓库"><a href="#部署之远程仓库" class="headerlink" title="部署之远程仓库"></a>部署之远程仓库</h3><p>在Github上新建个仓库，用来放静态网站的文件。仓库的名字有要求，一般是这样的：<code>*.github.io</code>，<br>星号可以替换成你自己想要的单词。然后，这整个就是仓库的名字，比如我的仓库地址就是：</p>
+<h2 id="部署之远程仓库"><a href="#部署之远程仓库" class="headerlink" title="部署之远程仓库"></a>部署之远程仓库</h2><p>在Github上新建个仓库，用来放静态网站的文件。仓库的名字有要求，一般是这样的：<code>*.github.io</code>，<br>星号可以替换成你自己想要的单词。然后，这整个就是仓库的名字，比如我的仓库地址就是：</p>
 <blockquote>
 <p><code>https://github.com/oynix/oynix.github.io.git</code></p>
 </blockquote>
@@ -165,10 +172,10 @@
 </blockquote>
 <p>当然，如果买了自己的域名，那么这些都不重要。</p>
 <p>我本也想买个域名的，一年几十块钱。但国内的环境吧，各种验证、实名、审核等等，将我冷冰冰的劝退了，以至于我觉得github这个就挺好的。</p>
-<h3 id="部署之hexo-deployer-git插件"><a href="#部署之hexo-deployer-git插件" class="headerlink" title="部署之hexo-deployer-git插件"></a>部署之hexo-deployer-git插件</h3><p>因为要把代码部署到Github，所有需要先安装这个插件。hexo也支持部署到其他地方，各自都有对应的插件。</p>
+<h2 id="部署之hexo-deployer-git插件"><a href="#部署之hexo-deployer-git插件" class="headerlink" title="部署之hexo-deployer-git插件"></a>部署之hexo-deployer-git插件</h2><p>因为要把代码部署到Github，所有需要先安装这个插件。hexo也支持部署到其他地方，各自都有对应的插件。</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 根目录下执行</span></span><br><span class="line">$ npm install hexo-deployer-git --save</span><br><span class="line">+ hexo-deployer-git@3.0.0</span><br><span class="line">added 1 package from 1 contributor and audited 244 packages <span class="keyword">in</span> 2.394s</span><br><span class="line"></span><br><span class="line">15 packages are looking <span class="keyword">for</span> funding</span><br><span class="line">  run `npm fund` <span class="keyword">for</span> details</span><br><span class="line"></span><br><span class="line">found 0 vulnerabilities</span><br></pre></td></tr></table></figure>
 
-<h3 id="部署之配置"><a href="#部署之配置" class="headerlink" title="部署之配置"></a>部署之配置</h3><p>根目录下有个文件，<code>_config.yml</code>，这个是用来配置网站的一些属性的，使用的yml格式，里面的注释里写了很详细的介绍，大部分应该都可以看得懂。</p>
+<h2 id="部署之配置"><a href="#部署之配置" class="headerlink" title="部署之配置"></a>部署之配置</h2><p>根目录下有个文件，<code>_config.yml</code>，这个是用来配置网站的一些属性的，使用的yml格式，里面的注释里写了很详细的介绍，大部分应该都可以看得懂。</p>
 <p>其中，<code>deploy</code>是用来配置选项的：</p>
 <figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Deployment</span></span><br><span class="line"><span class="comment">## Docs: https://hexo.io/docs/one-command-deployment</span></span><br><span class="line"><span class="attr">deploy:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">&#x27;&#x27;</span></span><br></pre></td></tr></table></figure>
 <p>把前两步生成的token和仓库地址，写进去就可以，github的规则是把token加在前面然后用@连接</p>
@@ -176,13 +183,13 @@
 <p>2022年4月16日更新<br>最近更新的比较频繁，发现往仓库推代码很快，但是部署网站却很慢且常常失败，细想了一下意识到，二者使用的协议不一样，前者是git，后者是https，于是便把部署协议换成git了，速度有所一生，格式如下</p>
 <figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">deploy:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">git</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">git@github.com:oynix/oynix.github.io.git</span></span><br><span class="line">  <span class="attr">branch:</span> <span class="string">master</span></span><br></pre></td></tr></table></figure>
 <p>前提是，需要把本级的ssh pub key添加到github账号里，如果不是第一次推代码，那定是早就添加了，github首页右上角的Settings，里面有个SSH and GPC keys，进到这个里面，key在~/.ssh/目录下，有个id_rsa.pub的文件，把里面的内容复制过去即可。</p>
-<h3 id="部署"><a href="#部署" class="headerlink" title="部署"></a>部署</h3><p><code>generate</code>之后，会在根目录生成一个名字是<code>.deploy_git</code>的目录，这个目录默认是隐藏的，里面就是生成的静态网站，将会被推送到远程。</p>
+<h2 id="部署"><a href="#部署" class="headerlink" title="部署"></a>部署</h2><p><code>generate</code>之后，会在根目录生成一个名字是<code>.deploy_git</code>的目录，这个目录默认是隐藏的，里面就是生成的静态网站，将会被推送到远程。</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 根目录下执行</span></span><br><span class="line">$ hexo g</span><br><span class="line">$ hexo d</span><br><span class="line">INFO  Validating config</span><br><span class="line">INFO  Deploying: git</span><br><span class="line">INFO  Setting up Git deployment...</span><br><span class="line">.... 省略 ....</span><br></pre></td></tr></table></figure>
 <p>然后，就可以在远程仓库看到所有的网站文件了</p>
-<h3 id="启用Github-Pages"><a href="#启用Github-Pages" class="headerlink" title="启用Github Pages"></a>启用Github Pages</h3><p>打开Github，进入刚刚创建的仓库，进入Settings，点进Pages，Branch选master，save一下。</p>
+<h2 id="启用Github-Pages"><a href="#启用Github-Pages" class="headerlink" title="启用Github Pages"></a>启用Github Pages</h2><p>打开Github，进入刚刚创建的仓库，进入Settings，点进Pages，Branch选master，save一下。</p>
 <p>然后，上面就会出现网站地址了：<code>Your site is published at https://oynix.github.io/</code></p>
 <p>首次部署，需要等1分钟左右才能访问，不然看到的就是404。</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>总的来说，分为3大步：搭建环境、生成静态网站以及推送到远程。按流程来，还是很顺利的。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>总的来说，分为3大步：搭建环境、生成静态网站以及推送到远程。按流程来，还是很顺利的。</p>
 <p>其中，有个主题还没说，hexo支持很多主题，每个主题都可以配置很多选项，如字体的颜色大小、字间距、行间距、多字体，等等。搭配上这些，就可以让页面在视觉上更加美观、舒服，等有时间再单独写一写这些。</p>
 
   </div>

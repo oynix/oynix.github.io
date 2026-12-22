@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -95,7 +102,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-define"><span class="toc-text">1. define</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-typedef"><span class="toc-text">2. typedef</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88"><span class="toc-text">3. 函数指针</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C"><span class="toc-text">4. 文件操作</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-define"><span class="toc-text">1. define</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-typedef"><span class="toc-text">2. typedef</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88"><span class="toc-text">3. 函数指针</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C"><span class="toc-text">4. 文件操作</span></a></li></ol>
     </aside>
   
 
@@ -104,10 +111,10 @@
 <span id="more"></span>
 
 <p>这几天抽空看了这本书，看名字就知道，讲的是C语言基础，有70多万字，可谓相当之多。不过好在多数内容都还算基础，所以很粗糙的阅读了一遍，常识性的内容就略过去了，比如什么是语句，什么是表达式，什么是注释，调了几个常用的基础点写一写。</p>
-<h3 id="1-define"><a href="#1-define" class="headerlink" title="1. define"></a>1. define</h3><p>define关键字用来定义宏，基本的格式是</p>
+<h2 id="1-define"><a href="#1-define" class="headerlink" title="1. define"></a>1. define</h2><p>define关键字用来定义宏，基本的格式是</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="meta-keyword">define</span> NAME VALUE</span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="meta-keyword">define</span> PI 3.1415</span></span><br></pre></td></tr></table></figure>
 <p>NAME是给宏的定义，比如常见的PI，VALUE就是这个定义的值，这个关键字是在预编译阶段处理的，具体的操作就是复制VALUE，然后替换掉NAME，对，就是这么简单的操作，NAME中不可以含有空格，VALUE没有这个限制</p>
-<h3 id="2-typedef"><a href="#2-typedef" class="headerlink" title="2. typedef"></a>2. typedef</h3><p>typedef可以声明新的类型名称，来代替已有的类型名，但是却不能增加新的类型。多用来定义结构体</p>
+<h2 id="2-typedef"><a href="#2-typedef" class="headerlink" title="2. typedef"></a>2. typedef</h2><p>typedef可以声明新的类型名称，来代替已有的类型名，但是却不能增加新的类型。多用来定义结构体</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">node</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">	<span class="keyword">int</span> id;</span><br><span class="line">	<span class="class"><span class="keyword">struct</span> <span class="title">node</span> * <span class="title">next</span>;</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 <p>正常情况，在声明时需要写完整，</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">node</span> <span class="title">n1</span>;</span></span><br></pre></td></tr></table></figure>
@@ -120,14 +127,14 @@
 <p>可以再加一个类型，形成链表</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> Node * List;</span><br><span class="line"></span><br><span class="line">List links;</span><br></pre></td></tr></table></figure>
 <p>Node和List并不是新的类型，它只是替代了struct node和Node类型的指针。</p>
-<h3 id="3-函数指针"><a href="#3-函数指针" class="headerlink" title="3. 函数指针"></a>3. 函数指针</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">f</span><span class="params">(<span class="keyword">char</span>*)</span></span>;</span><br></pre></td></tr></table></figure>
+<h2 id="3-函数指针"><a href="#3-函数指针" class="headerlink" title="3. 函数指针"></a>3. 函数指针</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">f</span><span class="params">(<span class="keyword">char</span>*)</span></span>;</span><br></pre></td></tr></table></figure>
 <p>f是一个函数，输入参数为字符指针，输出为空</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> *<span class="title">f</span><span class="params">(<span class="keyword">char</span>*)</span></span>;</span><br></pre></td></tr></table></figure>
 <p>f还是一个函数，输入参数为字符指针，输出为void指针，在C里，void指针被当作字符指针来处理</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">void</span> (*f)(<span class="keyword">char</span>*);</span><br></pre></td></tr></table></figure>
 <p>这时，f是一个函数指针，输入参数为字符指针，输出为空。</p>
 <p>要声明一个指向特定类型函数的指针，可以先声明一个该类型的函数，然后把函数名替换成<code>(*pf)</code>形式的表达式。然后，pf就成为指向该类型函数的指针。</p>
-<h3 id="4-文件操作"><a href="#4-文件操作" class="headerlink" title="4. 文件操作"></a>4. 文件操作</h3><p>总结几个和文件操作相关的函数，包含在stdio.h</p>
+<h2 id="4-文件操作"><a href="#4-文件操作" class="headerlink" title="4. 文件操作"></a>4. 文件操作</h2><p>总结几个和文件操作相关的函数，包含在stdio.h</p>
 <ul>
 <li>fopen()：打开一个文件，支持多种模式，如文本模式，字节模式b，追加模式a，读取模式r，写入模式w等</li>
 <li>getc()：get char，读取字符</li>

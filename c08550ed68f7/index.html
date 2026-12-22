@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%89%8D%E8%A8%80"><span class="toc-text">1. 前言</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99%E7%94%9F%E6%88%90"><span class="toc-text">2. 静态网站生成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%83%A8%E7%BD%B2"><span class="toc-text">3. 部署</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%89%8D%E8%A8%80"><span class="toc-text">1. 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99%E7%94%9F%E6%88%90"><span class="toc-text">2. 静态网站生成</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E9%83%A8%E7%BD%B2"><span class="toc-text">3. 部署</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E5%88%9B%E5%BB%BAWorker"><span class="toc-text">3.1 创建Worker</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E9%85%8D%E7%BD%AE%E8%87%AA%E5%AE%9A%E4%B9%89%E5%9F%9F%E5%90%8D"><span class="toc-text">3.2 配置自定义域名</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E4%BD%BF%E7%94%A8%E7%BD%91%E7%AB%99%E6%BA%90%E7%A0%81%E9%83%A8%E7%BD%B2"><span class="toc-text">3.3 使用网站源码部署</span></a></li></ol></li></ol>
     </aside>
   
 
@@ -106,7 +113,7 @@
     <p>在Cloudflare上部署了一个静态网页博客，过程较为简单，在此记录一下。</p>
 <span id="more"></span>
 
-<h3 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h3><p>想到部署博客，多数人首先想到的是Github Pages，主要是奔着它的免费域名去的，使用特殊的仓库名，最终博客名就可以用：</p>
+<h2 id="1-前言"><a href="#1-前言" class="headerlink" title="1. 前言"></a>1. 前言</h2><p>想到部署博客，多数人首先想到的是Github Pages，主要是奔着它的免费域名去的，使用特殊的仓库名，最终博客名就可以用：</p>
 <figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https:<span class="regexp">//u</span>sername.github.io</span><br></pre></td></tr></table></figure>
 
 <p>博客域名带github，看着好看还高级，当初我也是处于这个目的才部署，之前还写过文章介绍，并且这种教程文章网上一搜一大把。</p>
@@ -121,18 +128,18 @@
 <li>仓库可以设置成private，不必强制公开</li>
 </ul>
 <p>当然，如果免费的套餐不够用，也可以开通不同价格的付费套餐。不过对于一个静态网站来说，已经足够用了。</p>
-<h3 id="2-静态网站生成"><a href="#2-静态网站生成" class="headerlink" title="2. 静态网站生成"></a>2. 静态网站生成</h3><p>作者写的是Markdown格式的文档，读者看的是网站，这是不同的东西，所以中间就需要一个转化器。我用的还是之前的Hexo，除此之外，还有Hugo、Jekyll，等等，这类工具大同小异：提供一个框架模版，作者在里面写Markdown格式的文档，然后工具负责将整体生成一个静态网站，读者访问的便是最终生成的网站，而不是作者写的md文档，GitHub在中间充当的是一个网站托管服务。</p>
-<h3 id="3-部署"><a href="#3-部署" class="headerlink" title="3. 部署"></a>3. 部署</h3><p>根据上面所说，可以看到，这里面有两套东西，一套是网站的源码，一套是工具生成出来的网站。GitHub的方式，先通过工具生成网站，然后把生成出来的网站，提交到一个仓库，最后开启并配置仓库的Pages功能。Cloudflare的方式，同样是将生成后的网站提交到仓库，然后会自动触发Workers的部署操作，这是大致流程，下面通过截图详细介绍一下。</p>
-<h4 id="3-1-创建Worker"><a href="#3-1-创建Worker" class="headerlink" title="3.1 创建Worker"></a>3.1 创建Worker</h4><p>Worker在这里，充当的是网站托管服务器，而每次访问的实际上也是Worker，Worker会根据配置，返回网站内容资源。首先在侧边栏找到功能入口：</p>
+<h2 id="2-静态网站生成"><a href="#2-静态网站生成" class="headerlink" title="2. 静态网站生成"></a>2. 静态网站生成</h2><p>作者写的是Markdown格式的文档，读者看的是网站，这是不同的东西，所以中间就需要一个转化器。我用的还是之前的Hexo，除此之外，还有Hugo、Jekyll，等等，这类工具大同小异：提供一个框架模版，作者在里面写Markdown格式的文档，然后工具负责将整体生成一个静态网站，读者访问的便是最终生成的网站，而不是作者写的md文档，GitHub在中间充当的是一个网站托管服务。</p>
+<h2 id="3-部署"><a href="#3-部署" class="headerlink" title="3. 部署"></a>3. 部署</h2><p>根据上面所说，可以看到，这里面有两套东西，一套是网站的源码，一套是工具生成出来的网站。GitHub的方式，先通过工具生成网站，然后把生成出来的网站，提交到一个仓库，最后开启并配置仓库的Pages功能。Cloudflare的方式，同样是将生成后的网站提交到仓库，然后会自动触发Workers的部署操作，这是大致流程，下面通过截图详细介绍一下。</p>
+<h3 id="3-1-创建Worker"><a href="#3-1-创建Worker" class="headerlink" title="3.1 创建Worker"></a>3.1 创建Worker</h3><p>Worker在这里，充当的是网站托管服务器，而每次访问的实际上也是Worker，Worker会根据配置，返回网站内容资源。首先在侧边栏找到功能入口：</p>
 <p><img src="https://blog-imgs.oynix.com/2026/08/afbe75b45b7e51562ef4fcb68795a648.png"></p>
 <p>然后是按部就班，GitHub的仓库选择之前配置Pages的仓库，其他的保持原样即可</p>
 <p><img src="https://blog-imgs.oynix.com/2026/08/d1f74fb3d5e557f8149d97b7bc7cc8b6.png"></p>
 <p><img src="https://blog-imgs.oynix.com/2026/08/5a2762be2e3bf1d2392a3aad4061cb22.png"></p>
 <p><img src="https://blog-imgs.oynix.com/2026/08/e04dec2d9b151ff354b289d03b60d473.png"></p>
-<h4 id="3-2-配置自定义域名"><a href="#3-2-配置自定义域名" class="headerlink" title="3.2 配置自定义域名"></a>3.2 配置自定义域名</h4><p><img src="https://blog-imgs.oynix.com/2026/08/c2ded12646dc3127d325da78a02e8def.png"></p>
+<h3 id="3-2-配置自定义域名"><a href="#3-2-配置自定义域名" class="headerlink" title="3.2 配置自定义域名"></a>3.2 配置自定义域名</h3><p><img src="https://blog-imgs.oynix.com/2026/08/c2ded12646dc3127d325da78a02e8def.png"></p>
 <p>打开刚刚创建好的Worker的域，可以看到Cloudflare给Worker分配的URL，此时，网站便是可以访问的了，使用其中的生产域名即可，但要开启右侧的开关，截图中的开关是关闭的，因为不需要。</p>
 <p>我的域名就在用Cloudflare管理，所以点击添加域名后，直接输入子域名，或者直接使用根域名，然后就可以了，只需要一步操作，因为我希望只通过自定义的域名进行访问网站，而不通过Cloudflare分配的Worker URL，所以我关闭了上面的2个开关。</p>
-<h4 id="3-3-使用网站源码部署"><a href="#3-3-使用网站源码部署" class="headerlink" title="3.3 使用网站源码部署"></a>3.3 使用网站源码部署</h4><p>上面说到，里面有两套东西，一套是网站的源码，一套是工具生成出来的网站，创建Worker时，关联的是GitHub上生成的网站的仓库，实际上，可以直接关联网站的源码仓库。新建一个GitHub仓库，将网站的源码push上去，然后在Worker的设置里，将关联的仓库改成网站的源码仓库，并且增加一条编译命令，</p>
+<h3 id="3-3-使用网站源码部署"><a href="#3-3-使用网站源码部署" class="headerlink" title="3.3 使用网站源码部署"></a>3.3 使用网站源码部署</h3><p>上面说到，里面有两套东西，一套是网站的源码，一套是工具生成出来的网站，创建Worker时，关联的是GitHub上生成的网站的仓库，实际上，可以直接关联网站的源码仓库。新建一个GitHub仓库，将网站的源码push上去，然后在Worker的设置里，将关联的仓库改成网站的源码仓库，并且增加一条编译命令，</p>
 <p><img src="https://blog-imgs.oynix.com/2026/08/b87f363945448b738a8b1843d7f95ba9.png"></p>
 <p>这样一来，在执行部署命令前，都会先执行编译命令，来生成静态网站，Worker会自动更新Pages配置，这样再次访问网站时，依旧可以正常访问。</p>
 <p>其中的构建命令<code>npm run build</code>，执行的是网站源码仓库下的packge.json文件中的命令，如果没有，需要手动添加一下，然后再push到远程仓库，我这里用的是hexo，所以构建命令如下：</p>

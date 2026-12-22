@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%A4%A7%E5%8A%9F%E8%83%BD"><span class="toc-text">三大功能</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E5%86%85%E5%AE%B9"><span class="toc-text">读取内容</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA-%E8%BF%BD%E5%8A%A0"><span class="toc-text">创建&#x2F;追加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E9%80%89%E9%A1%B9"><span class="toc-text">其他常用选项</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E5%A4%A7%E5%8A%9F%E8%83%BD"><span class="toc-text">三大功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E5%86%85%E5%AE%B9"><span class="toc-text">读取内容</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA-%E8%BF%BD%E5%8A%A0"><span class="toc-text">创建&#x2F;追加</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E9%80%89%E9%A1%B9"><span class="toc-text">其他常用选项</span></a></li></ol>
     </aside>
   
 
@@ -106,18 +113,18 @@
     <p>连接多个文件并打印到标准输出</p>
 <span id="more"></span>
 
-<h3 id="三大功能"><a href="#三大功能" class="headerlink" title="三大功能"></a>三大功能</h3><ul>
+<h2 id="三大功能"><a href="#三大功能" class="headerlink" title="三大功能"></a>三大功能</h2><ul>
 <li>显示文件内容，如果没有文件或者文件为-则读取标准输入。</li>
 <li>从键盘创建一个文件。</li>
 <li>将多个文件的内容进行连接并打印到标准输出。</li>
 </ul>
-<h3 id="读取内容"><a href="#读取内容" class="headerlink" title="读取内容"></a>读取内容</h3><ol>
+<h2 id="读取内容"><a href="#读取内容" class="headerlink" title="读取内容"></a>读取内容</h2><ol>
 <li><p>读取到标准输出，也就是终端窗口</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 读取file1.txt文件</span></span><br><span class="line">$ cat file1.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 读取多个文件</span></span><br><span class="line">$ cat file1.txt file2.txt</span><br></pre></td></tr></table></figure></li>
 <li><p>读取到其他输出流，如文件</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 单个文件</span></span><br><span class="line">$ cat f1.txt &gt; sum.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 多个文件</span></span><br><span class="line">$ cat f1.txt f2.txt f3.txt &gt; sum.txt</span><br></pre></td></tr></table></figure></li>
 </ol>
-<h3 id="创建-追加"><a href="#创建-追加" class="headerlink" title="创建/追加"></a>创建/追加</h3><ol>
+<h2 id="创建-追加"><a href="#创建-追加" class="headerlink" title="创建/追加"></a>创建/追加</h2><ol>
 <li><p>创建使用 <code>&gt;</code></p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ cat &gt; file1.txt &lt;&lt; <span class="string">EOF</span></span><br><span class="line"><span class="string">line1</span></span><br><span class="line"><span class="string">line2</span></span><br><span class="line"><span class="string">EOF</span></span><br></pre></td></tr></table></figure></li>
 <li><p>追加使用 <code>&gt;&gt;</code></p>
@@ -127,7 +134,7 @@
 <li><p>结束标记和文件名的位置无所谓前后，这样也可以</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ cat &lt;&lt; <span class="string">EOF &gt;&gt; file1.txt</span></span><br><span class="line"><span class="string">line3</span></span><br><span class="line"><span class="string">line4</span></span><br><span class="line"><span class="string">EOF</span></span><br></pre></td></tr></table></figure></li>
 </ol>
-<h3 id="其他常用选项"><a href="#其他常用选项" class="headerlink" title="其他常用选项"></a>其他常用选项</h3><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -n --number 加行号</span></span><br><span class="line">$ cat -n f1.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># -b --number-noblank 加行号，但空白行不编号</span></span><br><span class="line">$ cat -b f1.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># -s --squeeze-blank 当有两行以上的空白行，变成一行空白行</span></span><br><span class="line">$ cat -s f1.txt</span><br></pre></td></tr></table></figure>
+<h2 id="其他常用选项"><a href="#其他常用选项" class="headerlink" title="其他常用选项"></a>其他常用选项</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -n --number 加行号</span></span><br><span class="line">$ cat -n f1.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># -b --number-noblank 加行号，但空白行不编号</span></span><br><span class="line">$ cat -b f1.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># -s --squeeze-blank 当有两行以上的空白行，变成一行空白行</span></span><br><span class="line">$ cat -s f1.txt</span><br></pre></td></tr></table></figure>
   </div>
 
   

@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%AE%80%E4%BB%8B"><span class="toc-text">1. 简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%A2%81%E5%8F%91%E6%B5%81%E7%A8%8B"><span class="toc-text">2. 颁发流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E5%B7%A5%E5%85%B7"><span class="toc-text">3. 安装工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%AF%81%E4%B9%A6%E9%AA%8C%E8%AF%81%E5%92%8C%E5%AE%89%E8%A3%85"><span class="toc-text">4.证书验证和安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-hooks"><span class="toc-text">5. hooks</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E7%AE%80%E4%BB%8B"><span class="toc-text">1. 简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E9%A2%81%E5%8F%91%E6%B5%81%E7%A8%8B"><span class="toc-text">2. 颁发流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E5%B7%A5%E5%85%B7"><span class="toc-text">3. 安装工具</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E8%AF%81%E4%B9%A6%E9%AA%8C%E8%AF%81%E5%92%8C%E5%AE%89%E8%A3%85"><span class="toc-text">4.证书验证和安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-hooks"><span class="toc-text">5. hooks</span></a></li></ol>
     </aside>
   
 
@@ -107,9 +114,9 @@
 <span id="more"></span>
 
 <p>原本我也是让Agent去VPS做这些事的，注册证书、自动更新，等等，但经过多次下来，发现VPS上的配置被它改的东一块、西一块的，最后就只好手动整理了一下，在此做个记录。</p>
-<h3 id="1-简介"><a href="#1-简介" class="headerlink" title="1. 简介"></a>1. 简介</h3><p>我用到证书的场景，主要是搭配域名一块儿使用，在VPS上暴露了几个服务，想要用https就需要有证书，权威机构颁发的证书动辄就几百几千，本着能省则省的原则，选了免费组织的证书：Let’s Encrypt。申请证书、更新证书，都是免费的，每次有效期90天，所以需要定时刷新证书。</p>
+<h2 id="1-简介"><a href="#1-简介" class="headerlink" title="1. 简介"></a>1. 简介</h2><p>我用到证书的场景，主要是搭配域名一块儿使用，在VPS上暴露了几个服务，想要用https就需要有证书，权威机构颁发的证书动辄就几百几千，本着能省则省的原则，选了免费组织的证书：Let’s Encrypt。申请证书、更新证书，都是免费的，每次有效期90天，所以需要定时刷新证书。</p>
 <p>对于这些操作，官方提供了一个工具，叫做：certbot，常见的申请、更新证书操作，通过这个工具都可实现。</p>
-<h3 id="2-颁发流程"><a href="#2-颁发流程" class="headerlink" title="2. 颁发流程"></a>2. 颁发流程</h3><p>这里需要先说下Let’s Encrypt这个CA机构颁发证书的大致流程，这个说明白，后面关于certbot的多个参数就很好理解了。</p>
+<h2 id="2-颁发流程"><a href="#2-颁发流程" class="headerlink" title="2. 颁发流程"></a>2. 颁发流程</h2><p>这里需要先说下Let’s Encrypt这个CA机构颁发证书的大致流程，这个说明白，后面关于certbot的多个参数就很好理解了。</p>
 <p>假设，我需要给example.com这个域名申请证书，把这个请求发给机构之后，机构会返回一个token，之后，机构会访问一个固定URL，来验证我是不是这个域名的所有者：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://example.com/.well-known/acme-challenge/&lt;token&gt;</span><br></pre></td></tr></table></figure>
 <p>所以，我拿到token之后，需要存到本地，并对外暴露，添加路由映射，比如通过Nginx，使得访问上面这个链接时，可以正确返回token，token是个文件名，文件内容除了包含token，还有一些其他用于验证的数据，机构访问URL，验证通过，则正式签发证书。</p>
@@ -119,10 +126,10 @@
 <p>证书下发到本地之后，要想证书生效，还需要一个操作：安装。</p>
 <p>所谓安装证书，其实就是应用证书，对于需要证书的服务，把证书路径配置进去，对于正在使用证书的服务，能重载的就热重载一下，不支持重载的就重启一下，然后就可以了。</p>
 <p>验证Authenticator + 安装Installer，就是全部流程。</p>
-<h3 id="3-安装工具"><a href="#3-安装工具" class="headerlink" title="3. 安装工具"></a>3. 安装工具</h3><p>我用的Linux是Debian，安装方式如下，root登录的话不用加sudo，直接跑即可：</p>
+<h2 id="3-安装工具"><a href="#3-安装工具" class="headerlink" title="3. 安装工具"></a>3. 安装工具</h2><p>我用的Linux是Debian，安装方式如下，root登录的话不用加sudo，直接跑即可：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ sudo apt update</span><br><span class="line">$ sudo apt install -y certbot</span><br></pre></td></tr></table></figure>
 
-<h3 id="4-证书验证和安装"><a href="#4-证书验证和安装" class="headerlink" title="4.证书验证和安装"></a>4.证书验证和安装</h3><p>上面提到了多种证书验证的方式，这里只说其中的第一种，也就是通过80端口访问token文件的方式，而，对于这种方式，certbot提供了多种模式，分别是：</p>
+<h2 id="4-证书验证和安装"><a href="#4-证书验证和安装" class="headerlink" title="4.证书验证和安装"></a>4.证书验证和安装</h2><p>上面提到了多种证书验证的方式，这里只说其中的第一种，也就是通过80端口访问token文件的方式，而，对于这种方式，certbot提供了多种模式，分别是：</p>
 <ul>
 <li>standalone</li>
 <li>webroot</li>
@@ -147,7 +154,7 @@
 <p>可通过这个命令查看当前所有证书信息：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ certbot certificates</span><br></pre></td></tr></table></figure>
 
-<h3 id="5-hooks"><a href="#5-hooks" class="headerlink" title="5. hooks"></a>5. hooks</h3><p>在<code>/etc/letsencrypt/renewal-hooks</code>下有3个目录，分别是：pre、deploy和post，分别对应3个回调时机：</p>
+<h2 id="5-hooks"><a href="#5-hooks" class="headerlink" title="5. hooks"></a>5. hooks</h2><p>在<code>/etc/letsencrypt/renewal-hooks</code>下有3个目录，分别是：pre、deploy和post，分别对应3个回调时机：</p>
 <ul>
 <li>pre：续签前调用</li>
 <li>deploy：续签成功后调用</li>

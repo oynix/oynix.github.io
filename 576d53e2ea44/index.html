@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-md5"><span class="toc-text">1. md5</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-sha"><span class="toc-text">2. sha</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%85%B6%E4%BB%96"><span class="toc-text">3. 其他</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-md5"><span class="toc-text">1. md5</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-sha"><span class="toc-text">2. sha</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%85%B6%E4%BB%96"><span class="toc-text">3. 其他</span></a></li></ol>
     </aside>
   
 
@@ -107,20 +114,20 @@
 <span id="more"></span>
 
 <p>校验码的算法有多种，常用的有md5、sha1、sha256等，MacOS上自带了几个命令可以计算出这些值。新建个文本文件a.txt，将字符串abc写入，用这个文件来测试。</p>
-<h3 id="1-md5"><a href="#1-md5" class="headerlink" title="1. md5"></a>1. md5</h3><ul>
+<h2 id="1-md5"><a href="#1-md5" class="headerlink" title="1. md5"></a>1. md5</h2><ul>
 <li>md5命令<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ md5 a.txt</span><br><span class="line">MD5 (a.txt) = 900150983cd24fb0d6963f7d28e17f72</span><br></pre></td></tr></table></figure></li>
 <li>openssl命令<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ openssl md5 a.txt</span><br><span class="line">MD5(a.txt)= 900150983cd24fb0d6963f7d28e17f72</span><br></pre></td></tr></table></figure>
 给a.txt改个名字，你会发现结果还是一样的，甚至，直接计算字符串abc的md5，你会发现结果还是一样的<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">$ mv a.txt ab</span><br><span class="line">$ md5 ab</span><br><span class="line">MD5 (ab) = 900150983cd24fb0d6963f7d28e17f72</span><br><span class="line"></span><br><span class="line">$ md5 -s <span class="string">&#x27;abc&#x27;</span></span><br><span class="line">MD5 (<span class="string">&quot;abc&quot;</span>) = 900150983cd24fb0d6963f7d28e17f72</span><br></pre></td></tr></table></figure>
 由此可以验证，md5计算的是文件内容的校验值，只要内容不变，不管以何种形式，最终结果都是一致的。</li>
 </ul>
-<h3 id="2-sha"><a href="#2-sha" class="headerlink" title="2. sha"></a>2. sha</h3><p>Secure Hash Algorithm，安全哈希算法，本质上和md5类似。它有多种类型SHA-1、SHA-224、SHA-256，等。查一查百科，可以知道，后者出现的原因，是因为前者可以被破解，虽多是碰撞方式，但也是能破解，所以一个被破解，就设计更复杂的算法，久而久之就有了这么多种，相信随着时间发展，科技进步，后续会有更多的类型出现。</p>
+<h2 id="2-sha"><a href="#2-sha" class="headerlink" title="2. sha"></a>2. sha</h2><p>Secure Hash Algorithm，安全哈希算法，本质上和md5类似。它有多种类型SHA-1、SHA-224、SHA-256，等。查一查百科，可以知道，后者出现的原因，是因为前者可以被破解，虽多是碰撞方式，但也是能破解，所以一个被破解，就设计更复杂的算法，久而久之就有了这么多种，相信随着时间发展，科技进步，后续会有更多的类型出现。</p>
 <ul>
 <li>shasum命令<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ shasum -a 1 a.txt</span><br><span class="line">a9993e364706816aba3e25717850c26c9cd0d89d  ab</span><br><span class="line"></span><br><span class="line">$ shasum -a 256 a.txt</span><br><span class="line">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  ab</span><br></pre></td></tr></table></figure>
 参数-a，指定算法类型，默认是SHA-1，可选值有1，224，256，384，512，512224，512256，可以通过<code>shasum -h</code>命令查看</li>
 <li>openssl命令<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ openssl sha1 a.txt</span><br><span class="line">SHA1(ab)= a9993e364706816aba3e25717850c26c9cd0d89d</span><br><span class="line"></span><br><span class="line">$ openssl sha256 a.txt</span><br><span class="line">SHA256(ab)= ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span><br></pre></td></tr></table></figure>
 第二个参数sha1，就是用来指定算法，openssl毕竟是老大，支持的比shasum多了很多，可以通过<code>openssl sha1 -h</code>查看</li>
 </ul>
-<h3 id="3-其他"><a href="#3-其他" class="headerlink" title="3. 其他"></a>3. 其他</h3><p>这里多说一句，这几个命令都支持管道方式，也就是可以对上一个命令的结果，直接计算目标值</p>
+<h2 id="3-其他"><a href="#3-其他" class="headerlink" title="3. 其他"></a>3. 其他</h2><p>这里多说一句，这几个命令都支持管道方式，也就是可以对上一个命令的结果，直接计算目标值</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">$ cat a.txt | md5</span><br><span class="line">900150983cd24fb0d6963f7d28e17f72</span><br><span class="line"></span><br><span class="line">$ cat a.txt | openssl md5</span><br><span class="line">900150983cd24fb0d6963f7d28e17f72</span><br><span class="line"></span><br><span class="line">$ cat a.txt | shasum -a 256</span><br><span class="line">a9993e364706816aba3e25717850c26c9cd0d89d  -</span><br><span class="line"></span><br><span class="line">$ cat a.txt | openssl sha256</span><br><span class="line">a9993e364706816aba3e25717850c26c9cd0d89d</span><br></pre></td></tr></table></figure>
   </div>
 

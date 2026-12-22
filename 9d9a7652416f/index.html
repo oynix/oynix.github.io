@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,41 +105,41 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#systemctl"><span class="toc-text">systemctl</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#journalctl"><span class="toc-text">journalctl</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#grep"><span class="toc-text">grep</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#tail"><span class="toc-text">tail</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ls"><span class="toc-text">ls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#vi"><span class="toc-text">vi</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#systemctl"><span class="toc-text">systemctl</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#journalctl"><span class="toc-text">journalctl</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#grep"><span class="toc-text">grep</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#tail"><span class="toc-text">tail</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ls"><span class="toc-text">ls</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#vi"><span class="toc-text">vi</span></a></li></ol>
     </aside>
   
 
   <div class="prose post-content">
     <p>我常用到的是这几个：</p>
 <span id="more"></span> 
-<h3 id="systemctl"><a href="#systemctl" class="headerlink" title="systemctl"></a>systemctl</h3><ul>
+<h2 id="systemctl"><a href="#systemctl" class="headerlink" title="systemctl"></a>systemctl</h2><ul>
 <li>systemctl status name.service<br> 查看某个服务的状态</li>
 <li>systemctl | grep name-partern<br> 过滤显示所有服务名符合name-partern的服务</li>
 <li>systemctl enable name.service<br> 设置开机自启</li>
 <li>systemctl restart name.service<br>重启服务</li>
 </ul>
-<h3 id="journalctl"><a href="#journalctl" class="headerlink" title="journalctl"></a>journalctl</h3><ul>
+<h2 id="journalctl"><a href="#journalctl" class="headerlink" title="journalctl"></a>journalctl</h2><ul>
 <li>journalctl -f -u unit-name<br>实时查看某个服务的log</li>
 <li>journalctl –since 18:34 –until 19:12 -u unit-name<br>查看某个服务在该时间段内的log</li>
 <li>journactl –since ‘2018-07-29 19:00’ –until now -u unit-name<br>查看时间段内的日志</li>
 </ul>
-<h3 id="grep"><a href="#grep" class="headerlink" title="grep"></a>grep</h3><ul>
+<h2 id="grep"><a href="#grep" class="headerlink" title="grep"></a>grep</h2><ul>
 <li>grep -E ‘regex’<br>根据正则表达式过滤</li>
 <li>grep -w ‘wrod’<br>根据单词word过滤</li>
 <li>grep -c ‘target’<br>显示过滤后的行数</li>
 </ul>
-<h3 id="tail"><a href="#tail" class="headerlink" title="tail"></a>tail</h3><ul>
+<h2 id="tail"><a href="#tail" class="headerlink" title="tail"></a>tail</h2><ul>
 <li>tail -n 2000 file.name<br>显示文件末尾的2000行内容</li>
 <li>tail -f file.name<br>实时显示文件最新追加的内容</li>
 <li>tail -s 1<br>显示内容刷新时间间隔为1秒</li>
 </ul>
-<h3 id="ls"><a href="#ls" class="headerlink" title="ls"></a>ls</h3><ul>
+<h2 id="ls"><a href="#ls" class="headerlink" title="ls"></a>ls</h2><ul>
 <li>ls -l<br>以列表形式显示</li>
 <li>ls -a<br>显示所有文件</li>
 <li>ls -h<br>以便于阅读的方式显示</li>
 <li>ls -S<br>按照文件大小排序</li>
 </ul>
-<h3 id="vi"><a href="#vi" class="headerlink" title="vi"></a>vi</h3><ul>
+<h2 id="vi"><a href="#vi" class="headerlink" title="vi"></a>vi</h2><ul>
 <li>:set nu<br>显示行号</li>
 <li>:set nonu<br>隐藏行号</li>
 <li>0<br>移动光标到行首</li>

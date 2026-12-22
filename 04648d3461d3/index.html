@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BE%9D%E8%B5%96package%E7%9A%84%E7%89%88%E6%9C%AC"><span class="toc-text">1. 依赖package的版本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8F%92%E4%BB%B6%E7%9A%84%E7%89%88%E6%9C%AC"><span class="toc-text">2. 插件的版本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%A7%A3%E5%86%B3%E6%89%93%E5%BC%80Editor%E5%B0%B1%E9%97%AA%E9%80%80"><span class="toc-text">3. 解决打开Editor就闪退</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E7%A4%BA"><span class="toc-text">提示</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%BE%9D%E8%B5%96package%E7%9A%84%E7%89%88%E6%9C%AC"><span class="toc-text">1. 依赖package的版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%8F%92%E4%BB%B6%E7%9A%84%E7%89%88%E6%9C%AC"><span class="toc-text">2. 插件的版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%A7%A3%E5%86%B3%E6%89%93%E5%BC%80Editor%E5%B0%B1%E9%97%AA%E9%80%80"><span class="toc-text">3. 解决打开Editor就闪退</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8F%90%E7%A4%BA"><span class="toc-text">提示</span></a></li></ol>
     </aside>
   
 
@@ -107,12 +114,12 @@
 <span id="more"></span>
 
 <p>这几天尝试把一个使用2020的项目，升级到了2022，在经历数不清的闪退之后，大概总结到了一点经验，主要问题都是关于版本号的，即依赖的版本号、插件的版本号。</p>
-<h3 id="1-依赖package的版本"><a href="#1-依赖package的版本" class="headerlink" title="1. 依赖package的版本"></a>1. 依赖package的版本</h3><p>打开Window中的Package Manager，这里是项目用的到Package，多数Package对于一个特定版本的Editor，都有一个推荐的版本，在版本号上面会提示，这里最好接受它的推荐，即便是升级到新版本后，原有的代码可能需要调整修改。</p>
+<h2 id="1-依赖package的版本"><a href="#1-依赖package的版本" class="headerlink" title="1. 依赖package的版本"></a>1. 依赖package的版本</h2><p>打开Window中的Package Manager，这里是项目用的到Package，多数Package对于一个特定版本的Editor，都有一个推荐的版本，在版本号上面会提示，这里最好接受它的推荐，即便是升级到新版本后，原有的代码可能需要调整修改。</p>
 <p>这里除了官方提供的Package，还会有其他方式导入的，比如Git仓库，还比如放到和Assets同级别的Packages目录中的Custom依赖库，这些的版本号都需要确认。</p>
-<h3 id="2-插件的版本"><a href="#2-插件的版本" class="headerlink" title="2. 插件的版本"></a>2. 插件的版本</h3><p>除了上面的1，项目还会通过UnityPackage文件导入一些依赖库，这种依赖就需要去查和当前的Editor最匹配的版本号，因为我升级到的2022是相对较新的版本，所以依赖库我直接升级到了最新，比如DOTween等。</p>
+<h2 id="2-插件的版本"><a href="#2-插件的版本" class="headerlink" title="2. 插件的版本"></a>2. 插件的版本</h2><p>除了上面的1，项目还会通过UnityPackage文件导入一些依赖库，这种依赖就需要去查和当前的Editor最匹配的版本号，因为我升级到的2022是相对较新的版本，所以依赖库我直接升级到了最新，比如DOTween等。</p>
 <p>有的插件可以在Assets Store中找到，但有的可能已经找不到了，这里有个Asset资源网站，可能会有用：<a target="_blank" rel="noopener" href="https://unityassetcollection.com/">Unity Asset Collection</a></p>
-<h3 id="3-解决打开Editor就闪退"><a href="#3-解决打开Editor就闪退" class="headerlink" title="3. 解决打开Editor就闪退"></a>3. 解决打开Editor就闪退</h3><p>打开Editor后，会自动编译一下Assembly，如果编译过程不通过，那就会闪退，然后再次打开Editor后还会这样，就形成了一个循环，Editor会一直开了退，退了开。这个时候，就需要打开项目中的随便一个Script脚本文件，在里面随便改一下，让他报错无法编译，然后再打开Editor，就可以操作了。</p>
-<h3 id="提示"><a href="#提示" class="headerlink" title="提示"></a>提示</h3><p>在成功解决掉这些版本问题，项目可以正常运行后，需要将所有功能整体测试。有些新版本依赖库虽然编译可通过，但调用的结果可能和预期有一定差别。</p>
+<h2 id="3-解决打开Editor就闪退"><a href="#3-解决打开Editor就闪退" class="headerlink" title="3. 解决打开Editor就闪退"></a>3. 解决打开Editor就闪退</h2><p>打开Editor后，会自动编译一下Assembly，如果编译过程不通过，那就会闪退，然后再次打开Editor后还会这样，就形成了一个循环，Editor会一直开了退，退了开。这个时候，就需要打开项目中的随便一个Script脚本文件，在里面随便改一下，让他报错无法编译，然后再打开Editor，就可以操作了。</p>
+<h2 id="提示"><a href="#提示" class="headerlink" title="提示"></a>提示</h2><p>在成功解决掉这些版本问题，项目可以正常运行后，需要将所有功能整体测试。有些新版本依赖库虽然编译可通过，但调用的结果可能和预期有一定差别。</p>
 
   </div>
 

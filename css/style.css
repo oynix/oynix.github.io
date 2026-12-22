@@ -86,7 +86,7 @@ img {
 }
 
 .site-brand {
-  font-size: 18px;
+  font-size: var(--site-title-size, 22px);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -161,7 +161,7 @@ img {
   justify-content: space-between;
   gap: 24px;
   margin: 0 -12px;
-  padding: 9px 12px;
+  padding: var(--list-item-padding, 10px) 12px;
   border-radius: 7px;
   transition: background-color 0.15s ease;
 }
@@ -198,7 +198,8 @@ img {
   min-width: 0;
   font-size: 15.5px;
   font-weight: 450;
-  line-height: 1.55;
+  line-height: var(--list-line-height, 1.6);
+  letter-spacing: var(--list-letter-spacing, 0.015em);
   color: var(--text);
   transition: color 0.15s ease;
 }
@@ -443,8 +444,9 @@ img {
 /* ---------- 正文排版（.prose） ---------- */
 
 .prose {
-  font-size: 16px;
-  line-height: 1.82;
+  font-size: var(--prose-font-size, 16px);
+  line-height: var(--prose-line-height, 1.9);
+  letter-spacing: var(--prose-letter-spacing, 0.02em);
   color: #27272a;
   word-break: break-word;
 }
@@ -478,8 +480,6 @@ img {
 .prose h2 {
   font-size: 1.35em;
   margin: 2em 0 0.75em;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--border);
 }
 
 .prose h3 {
@@ -626,6 +626,7 @@ img {
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.875em;
+  letter-spacing: normal;
   padding: 0.15em 0.4em;
   border-radius: 4px;
   background-color: var(--code-bg);
@@ -645,6 +646,7 @@ img {
   font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.6;
+  letter-spacing: normal;
 }
 
 .prose pre code {

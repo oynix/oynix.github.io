@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,15 +105,15 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%86%B7%E6%B5%81%EF%BC%8C%E7%83%AD%E6%B5%81"><span class="toc-text">1. 冷流，热流</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-SharedFlow"><span class="toc-text">2. SharedFlow</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-StateFlow"><span class="toc-text">3. StateFlow</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-SharedFlow%E5%92%8CStateFlow%E7%9A%84%E4%B8%8D%E5%90%8C"><span class="toc-text">4. SharedFlow和StateFlow的不同</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%BA%94%E7%94%A8"><span class="toc-text">5. 应用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E5%92%8CLiveData%E5%AF%B9%E6%AF%94"><span class="toc-text">6. 和LiveData对比</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%86%B7%E6%B5%81%EF%BC%8C%E7%83%AD%E6%B5%81"><span class="toc-text">1. 冷流，热流</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-SharedFlow"><span class="toc-text">2. SharedFlow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-StateFlow"><span class="toc-text">3. StateFlow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-SharedFlow%E5%92%8CStateFlow%E7%9A%84%E4%B8%8D%E5%90%8C"><span class="toc-text">4. SharedFlow和StateFlow的不同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%BA%94%E7%94%A8"><span class="toc-text">5. 应用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%92%8CLiveData%E5%AF%B9%E6%AF%94"><span class="toc-text">6. 和LiveData对比</span></a></li></ol>
     </aside>
   
 
   <div class="prose post-content">
     <p>说完Flow，再来看看它的两个子类，SharedFlow和StateFlow。</p>
 <span id="more"></span>
-<h3 id="1-冷流，热流"><a href="#1-冷流，热流" class="headerlink" title="1. 冷流，热流"></a>1. 冷流，热流</h3><p>在说之前，要先看看这两种流有什么不同。冷流，指的是只有在消费者消费时才会生产数据。而热流，即便没有活跃的消费者，它们也可以存活，也就是说，数据在流外产生，然后传递给数据流，这样便不依赖收集者。</p>
-<h3 id="2-SharedFlow"><a href="#2-SharedFlow" class="headerlink" title="2. SharedFlow"></a>2. SharedFlow</h3><p>相比于冷流Flow，SharedFlow是热流，它以广播的形式向流的所有收集者发射数据，所以，所有的收集者都可以接收到发射的数据。它之所以叫做热流，是因为它的实例独立于收集者的存在而存在，这一点区别于flow函数创建的Flow，它是冷流，并且为每个收集者单独启动。</p>
+<h2 id="1-冷流，热流"><a href="#1-冷流，热流" class="headerlink" title="1. 冷流，热流"></a>1. 冷流，热流</h2><p>在说之前，要先看看这两种流有什么不同。冷流，指的是只有在消费者消费时才会生产数据。而热流，即便没有活跃的消费者，它们也可以存活，也就是说，数据在流外产生，然后传递给数据流，这样便不依赖收集者。</p>
+<h2 id="2-SharedFlow"><a href="#2-SharedFlow" class="headerlink" title="2. SharedFlow"></a>2. SharedFlow</h2><p>相比于冷流Flow，SharedFlow是热流，它以广播的形式向流的所有收集者发射数据，所以，所有的收集者都可以接收到发射的数据。它之所以叫做热流，是因为它的实例独立于收集者的存在而存在，这一点区别于flow函数创建的Flow，它是冷流，并且为每个收集者单独启动。</p>
 <p>SharedFlow永远不会完成，通过调用流的collect不会正常完成，通过launchIn函数调用也不会正常完成。SharedFlow的活跃收集者称为订阅者。</p>
 <p>订阅者是可以被取消的。通常随着协程运行所在的scope的取消而取消。一个SharedFlow的订阅者总是可以取消的，所以每次发射数据前都会对其作出检查。流的多数终端操作符在SharedFlow上都不会完成，比如toList，但是流的裁剪操作符可以完成，比如take、takeWhile。</p>
 <p>SharedFlow会保存指定数量的最新的数据，存储在replay cache里，每一个新的订阅者，都会先从获取replay cache中的数据，然后才是新发射的数据。replay cache的大小可在创建时通过参数replayCache指定。也可通过resetReplayCache重置replay cache。</p>
@@ -115,15 +122,15 @@
 <p>和Channel类似，SharedFlow也提供了缓冲区的配置参数，</p>
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="function"><span class="keyword">fun</span> <span class="type">&lt;T&gt;</span> <span class="title">MutableSharedFlow</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    replay: <span class="type">Int</span> = <span class="number">0</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    extraBufferCapacity: <span class="type">Int</span> = <span class="number">0</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    onBufferOverflow: <span class="type">BufferOverflow</span> = BufferOverflow.SUSPEND</span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: MutableSharedFlow&lt;T&gt; &#123;&#125;</span><br></pre></td></tr></table></figure>
 <p>replay表示存储的倒数最新事件的数量，buffer capacity则是缓冲区的容量大小，overflow为缓冲区数据满时，再发射数据时的行为策略，同样还是有三种：挂起等待、扔掉最新数据和扔掉最老的数据。</p>
-<h3 id="3-StateFlow"><a href="#3-StateFlow" class="headerlink" title="3. StateFlow"></a>3. StateFlow</h3><figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">interface</span> <span class="title">StateFlow</span>&lt;<span class="type">out T</span>&gt; : <span class="type">SharedFlow</span>&lt;<span class="type">T</span>&gt; </span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">val</span> value: T</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="3-StateFlow"><a href="#3-StateFlow" class="headerlink" title="3. StateFlow"></a>3. StateFlow</h2><figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">interface</span> <span class="title">StateFlow</span>&lt;<span class="type">out T</span>&gt; : <span class="type">SharedFlow</span>&lt;<span class="type">T</span>&gt; </span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">val</span> value: T</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>从接口定义可以看出，StateFlow是SharedFlow的子类，所以SharedFlow的特性它都有，区别在于，它只保存最新的数据，只有一个数据值，这个时候也可以称它为状态，所以的它的名字是StateFlow</p>
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="function"><span class="keyword">fun</span> <span class="type">&lt;T&gt;</span> <span class="title">MutableStateFlow</span><span class="params">(value: <span class="type">T</span>)</span></span>: MutableStateFlow&lt;T&gt; &#123;&#125;</span><br></pre></td></tr></table></figure>
 
-<h3 id="4-SharedFlow和StateFlow的不同"><a href="#4-SharedFlow和StateFlow的不同" class="headerlink" title="4. SharedFlow和StateFlow的不同"></a>4. SharedFlow和StateFlow的不同</h3><ul>
+<h2 id="4-SharedFlow和StateFlow的不同"><a href="#4-SharedFlow和StateFlow的不同" class="headerlink" title="4. SharedFlow和StateFlow的不同"></a>4. SharedFlow和StateFlow的不同</h2><ul>
 <li>从创建方法可以看出，StateFlow有初始值，SharedFlow没有。这其实就是replay的大小不同，State固定为1，所以它需要有个初始值，而Shared不确定，所以不需要。</li>
 </ul>
-<h3 id="5-应用"><a href="#5-应用" class="headerlink" title="5. 应用"></a>5. 应用</h3><p>根据二者的特点，可以看出，SharedFlow适合应用于事件的场景，而StateFlow则是适合用于更新状态的场景。</p>
-<h3 id="6-和LiveData对比"><a href="#6-和LiveData对比" class="headerlink" title="6. 和LiveData对比"></a>6. 和LiveData对比</h3><p>说完上面那些，感觉这些又和LiveData有些相似，其实它们之间还是有着一些不同。</p>
+<h2 id="5-应用"><a href="#5-应用" class="headerlink" title="5. 应用"></a>5. 应用</h2><p>根据二者的特点，可以看出，SharedFlow适合应用于事件的场景，而StateFlow则是适合用于更新状态的场景。</p>
+<h2 id="6-和LiveData对比"><a href="#6-和LiveData对比" class="headerlink" title="6. 和LiveData对比"></a>6. 和LiveData对比</h2><p>说完上面那些，感觉这些又和LiveData有些相似，其实它们之间还是有着一些不同。</p>
 <p>LiveData是生命周期敏感的，因为它里面维护着Lifecycle，所以在进入到DESTROYED状态时，会取消当前的Observer，而Flow则是通过检查订阅者所在的协程是否还活跃来判断是否向其发射数据。</p>
 <p>此外，LiveData是不防抖动的，也就是说，每次postValue都会通知给Observer，而StateFlow是防抖动的，因为它固定保留一个最新的状态值，在每次发射数据前，都会把要发射的数据和当前保存的值对比，如果相同则忽略这次发射，所以它是防抖动的。</p>
 <p>最后说一句SharedFlow的shared，它的shared，共享，指的是它的数据对所有的收集者，也就是订阅者共享，同一个数据会广播给所有的订阅者，而冷流Flow，对于每一个收集者，都会执行生成数据的操作，所以它是独立的。</p>

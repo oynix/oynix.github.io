@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%BC%95%E9%A2%98"><span class="toc-text">1. 引题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BC%96%E7%A0%81%E5%92%8C%E8%A7%A3%E7%A0%81"><span class="toc-text">2. 编码和解码</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BC%95%E9%A2%98"><span class="toc-text">1. 引题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E7%BC%96%E7%A0%81%E5%92%8C%E8%A7%A3%E7%A0%81"><span class="toc-text">2. 编码和解码</span></a></li></ol>
     </aside>
   
 
@@ -106,7 +113,7 @@
     <p>这几天接触了很多的网址URL，形形色色的URL，其中多数都掺杂着%，之前只是知道这是转码，因为有些符号不能直接在URL里展示，这次学习了一下。</p>
 <span id="more"></span>
 
-<h3 id="1-引题"><a href="#1-引题" class="headerlink" title="1. 引题"></a>1. 引题</h3><p>我们都知道，URL是可以传参数的，比如</p>
+<h2 id="1-引题"><a href="#1-引题" class="headerlink" title="1. 引题"></a>1. 引题</h2><p>我们都知道，URL是可以传参数的，比如</p>
 <figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http<span class="variable">s:</span>//www.google.<span class="keyword">com</span>/<span class="built_in">search</span>?q=tom&amp;ie=UTF-<span class="number">8</span></span><br></pre></td></tr></table></figure>
 <p>像上面这样，通过Google搜索关键词tom时，就会访问这样一个URL，通过URL向Google传递了2个参数，一个是q一个是ie，通过&amp;符号连接，Google在收到请求，解析的时候，也会通过&amp;符号切割，并读取q和ie的值。</p>
 <p>同理，当要搜索tom&amp;jerry时，对应的URL应该是这个样子</p>
@@ -114,7 +121,7 @@
 <p>但是，Google在解析的时候，就会出问题，无法正确解析。这个时候就需要对URL进行编码，将&amp;转换成%26，Google收到请求后，会先对URL解码，这样一来就不会出问题</p>
 <figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http<span class="variable">s:</span>//www.google.<span class="keyword">com</span>/<span class="built_in">search</span>?q=tom%<span class="number">26</span>jerry&amp;ie=UTF-<span class="number">8</span></span><br></pre></td></tr></table></figure>
 
-<h3 id="2-编码和解码"><a href="#2-编码和解码" class="headerlink" title="2. 编码和解码"></a>2. 编码和解码</h3><p>简单说，就是将其转换成16进制的形式，然后再用百分号%分隔。</p>
+<h2 id="2-编码和解码"><a href="#2-编码和解码" class="headerlink" title="2. 编码和解码"></a>2. 编码和解码</h2><p>简单说，就是将其转换成16进制的形式，然后再用百分号%分隔。</p>
 <p>shell中的xxd命令，可将数据转换成16进制形式，通过shell中的xxd命令操作，如下</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">echo -n &#x27;&amp;&#x27; | xxd -plain</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">&gt;</span><span class="bash"> 26</span> </span><br></pre></td></tr></table></figure>
 <p>在ASCII中，&amp;对应的16进制是0x26，其中，-n是为了去掉echo默认输出的回车符。</p>

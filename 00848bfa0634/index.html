@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,17 +105,17 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%BC%95%E5%85%A5"><span class="toc-text">1. 引入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BD%BF%E7%94%A8"><span class="toc-text">2. 使用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%B4%A3%E4%BB%BB%E9%93%BE"><span class="toc-text">3. 责任链</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BC%95%E5%85%A5"><span class="toc-text">1. 引入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E4%BD%BF%E7%94%A8"><span class="toc-text">2. 使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%B4%A3%E4%BB%BB%E9%93%BE"><span class="toc-text">3. 责任链</span></a></li></ol>
     </aside>
   
 
   <div class="prose post-content">
     <p>说到网络请求框架，OkHttp应该是当下较为流行的了，原因就在于它简单易用，且高效。同样，也是Square公司的作品。</p>
 <span id="more"></span>
-<h3 id="1-引入"><a href="#1-引入" class="headerlink" title="1. 引入"></a>1. 引入</h3><p><a target="_blank" rel="noopener" href="https://github.com/square/okhttp">库地址</a><br>添加依赖时，在app的build.gradle加一个库即可</p>
+<h2 id="1-引入"><a href="#1-引入" class="headerlink" title="1. 引入"></a>1. 引入</h2><p><a target="_blank" rel="noopener" href="https://github.com/square/okhttp">库地址</a><br>添加依赖时，在app的build.gradle加一个库即可</p>
 <figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">implementation(<span class="string">&quot;com.squareup.okhttp3:okhttp:4.9.3&quot;</span>)</span><br></pre></td></tr></table></figure>
 
-<h3 id="2-使用"><a href="#2-使用" class="headerlink" title="2. 使用"></a>2. 使用</h3><p>使用OkHttp发送网络请求，一般分为5个步骤</p>
+<h2 id="2-使用"><a href="#2-使用" class="headerlink" title="2. 使用"></a>2. 使用</h2><p>使用OkHttp发送网络请求，一般分为5个步骤</p>
 <ul>
 <li>生成OkHttpClient<br>Client可以配置一些和连接相关的参数，比如连接timeout、读timeout、写timeout、连接池的配置、添加拦截器，等等</li>
 <li>生成Request<br>Request可以设定和请求相关的参数，如请求的URL、请求方式、请求头、请求的body</li>
@@ -117,7 +124,7 @@
 <li>等待Call返回Response<br>Response即为服务器返回的数据，包含Header，和Body<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">OkHttpClient client = <span class="keyword">new</span> OkHttpClient();</span><br><span class="line">Request requst = <span class="keyword">new</span> Request.Builder().url(<span class="string">&quot;&quot;</span>).get().build();</span><br><span class="line">Call call = client.newCall(request);</span><br><span class="line">Response response = call.execute(); <span class="comment">// 同步</span></span><br><span class="line">call.enqueue(callback); <span class="comment">// 异步</span></span><br><span class="line"></span><br><span class="line">String message = response.body().string();</span><br></pre></td></tr></table></figure>
 其中，Client也可以定制化，和Request类似，也是使用构建者模式<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">OkHttpClient client = <span class="keyword">new</span> OkHttpClient.Builder()</span><br><span class="line">                          .connectTimeout(<span class="number">60</span>, TimeUnit.SECONDS)</span><br><span class="line">                          .readTimeout(<span class="number">60</span>, TimeUnit.SECONDS)</span><br><span class="line">                          .writeTime(<span class="number">60</span>, TimeUnit.SECONDS)</span><br><span class="line">                          .connectionPool(<span class="keyword">new</span> ConnectionPool(<span class="number">30</span>, <span class="number">30</span>, TimeUnit.MINUTES))</span><br><span class="line">                          .build();</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h3 id="3-责任链"><a href="#3-责任链" class="headerlink" title="3. 责任链"></a>3. 责任链</h3><p>责任链是OkHttp中最巧妙的设计了。链上的每个元素，抽象成了一个拦截器Interceptor，每个拦截器都可以处理Request和Response。这种设计的好处就是，将处理者和请求者解耦，缺点就是，每次发起请求需要对链上的拦截者遍历，当拦截者过多时会影响性能。</p>
+<h2 id="3-责任链"><a href="#3-责任链" class="headerlink" title="3. 责任链"></a>3. 责任链</h2><p>责任链是OkHttp中最巧妙的设计了。链上的每个元素，抽象成了一个拦截器Interceptor，每个拦截器都可以处理Request和Response。这种设计的好处就是，将处理者和请求者解耦，缺点就是，每次发起请求需要对链上的拦截者遍历，当拦截者过多时会影响性能。</p>
 <p>什么意思呢，简单说就是，每次发起网络请求，Request会经过责任链上的每一个拦截器，最终到达服务器，同样，服务器返回的Response也会经过链上的每一个拦截器，最终回到请求者。比如，你想给每个请求都加上一个包含鉴权的Header，那么只需要向责任链中插入一个拦截器，这样就可以触碰到所有的Request和Response，不需要操作Response，而只需要向Resquest的Header中增加一对Key-Value即可，这种模式下，不需要关心谁发起的请求，也不需要关心谁将会处理请求，只需要插入一个拦截器Interceptor即可。</p>
 <p>这里面有两个角色，一个是链，一个是拦截器。</p>
 <p>先说拦截器。拦截器本身是拿不到任何东西的，它只有插入到责任链上之后，才能操作Request和Response，所以，它的Request是链提供给它的，同时，它还要返回一个Response，才能保证责任链能完整的流通，不然其中某个拦截器，在拿到Request后，不返回Response，那么，请求到这里就断掉了。一个链上可以有多个拦截器，Interceptor是个接口，其中只有一个interceptor方法，自定义的拦截器需要实现这个方法，Chain提供了多个方法，来提供和请求相关的参数，比如连接timeout、读写timeout，当然，还包括Request</p>

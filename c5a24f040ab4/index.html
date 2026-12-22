@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#ViewGroup"><span class="toc-text">ViewGroup</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#View"><span class="toc-text">View</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E4%BB%B6%E6%B5%81%E8%BD%AC"><span class="toc-text">事件流转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B9%E8%A7%86%E5%9B%BE"><span class="toc-text">根视图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%A9%E5%B1%95%E4%B9%8B%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81"><span class="toc-text">扩展之滑动冲突</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#ViewGroup"><span class="toc-text">ViewGroup</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#View"><span class="toc-text">View</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8B%E4%BB%B6%E6%B5%81%E8%BD%AC"><span class="toc-text">事件流转</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B9%E8%A7%86%E5%9B%BE"><span class="toc-text">根视图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A9%E5%B1%95%E4%B9%8B%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81"><span class="toc-text">扩展之滑动冲突</span></a></li></ol>
     </aside>
   
 
@@ -107,10 +114,10 @@
 <span id="more"></span>
 <p>与其说是事件传递，不如说是事件序列的传递。一个事件序列，是由一个ACTION_DOWN和一个ACTION_UP组成，中间可能包含0个至多个ACTION_MOVE事件。手指按下时，会产生一个ACTION_DOWN事件，手指抬起时，会产生一个ACTION_UP事件，如果按下和抬起的位置偏移超过系统设定的阈值，便会产生一个或多个ACTION_MOVE事件，这便是一个事件序列。</p>
 <p>事件序列，是按照视图树由根到枝叶的顺序传递的，意思就是说，最外层的View或ViewGroup最先接收到事件，然后向内传递。其中事件流经的控件主要分为两种：ViewGroup和View。</p>
-<h3 id="ViewGroup"><a href="#ViewGroup" class="headerlink" title="ViewGroup"></a>ViewGroup</h3><p>ViewGroup是View的子类，其中有3个和事件相关的方法：dispatchTouchEvent、onInterceptTouchEvent和onTouchEvent，分别是分发事件、拦截事件和处理事件。</p>
+<h2 id="ViewGroup"><a href="#ViewGroup" class="headerlink" title="ViewGroup"></a>ViewGroup</h2><p>ViewGroup是View的子类，其中有3个和事件相关的方法：dispatchTouchEvent、onInterceptTouchEvent和onTouchEvent，分别是分发事件、拦截事件和处理事件。</p>
 <p>简单来说就是，系统通过dispatchTouchEvent方法将事件传入，在dispatchTouchEvent内根据onInterceptTouchEvent来判断是否拦截该事件，如果拦截了，则不再将其沿着视图树向内传递；如果拦截，则根据onTouchEvent方法来判读是否处理，如果处理了，则表示消费了该事件。</p>
-<h3 id="View"><a href="#View" class="headerlink" title="View"></a>View</h3><p>View没有onInterceptTouchEvent，因为View无子View，是在视图树的最内层了，不需要拦截。当事件通过dispatchTouchEvent传入，根据onTouchEvent方法来判断是否消费。</p>
-<h3 id="事件流转"><a href="#事件流转" class="headerlink" title="事件流转"></a>事件流转</h3><p>因为事件都是以事件序列的形式传递的，单独看某个事件意义不大，这里分析事件序列，先看ACTION_DOWN事件，这里的向内和向外都是针对视图树的结构而言的。</p>
+<h2 id="View"><a href="#View" class="headerlink" title="View"></a>View</h2><p>View没有onInterceptTouchEvent，因为View无子View，是在视图树的最内层了，不需要拦截。当事件通过dispatchTouchEvent传入，根据onTouchEvent方法来判断是否消费。</p>
+<h2 id="事件流转"><a href="#事件流转" class="headerlink" title="事件流转"></a>事件流转</h2><p>因为事件都是以事件序列的形式传递的，单独看某个事件意义不大，这里分析事件序列，先看ACTION_DOWN事件，这里的向内和向外都是针对视图树的结构而言的。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">// 视图树</span><br><span class="line">DecorView</span><br><span class="line">|-FrameLayout</span><br><span class="line">|-TextView</span><br><span class="line">|-LinearLayout</span><br><span class="line">  |-ImageView</span><br><span class="line">  |-FrameLayout</span><br></pre></td></tr></table></figure>
 
 <ol>
@@ -139,20 +146,20 @@
 <li>当然，后续事件在传递过程中也可以被拦截和消费，但不建议这么做，比如一个按钮只接收了一个按下事件，则在逻辑上可能会不完整</li>
 <li>后续事件在回传时，即便是false，父ViewGroup的onTouchEvent也不会被调用，因这与第一点相悖</li>
 </ul>
-<h3 id="根视图"><a href="#根视图" class="headerlink" title="根视图"></a>根视图</h3><p>根据上一篇文章的介绍可以知道，DecorView是我们看到的视图的根，它继承自FrameLayout，是一个ViewGroup，所以它有3个和事件相关的方法。此外，Activity对应一个PhoneWindow，PhoneWindow对应一个DecorView，所以在事件序列产生的时候，最新接收到的是DecorView。</p>
+<h2 id="根视图"><a href="#根视图" class="headerlink" title="根视图"></a>根视图</h2><p>根据上一篇文章的介绍可以知道，DecorView是我们看到的视图的根，它继承自FrameLayout，是一个ViewGroup，所以它有3个和事件相关的方法。此外，Activity对应一个PhoneWindow，PhoneWindow对应一个DecorView，所以在事件序列产生的时候，最新接收到的是DecorView。</p>
 <p>根据源码，DecorView将事件转给了Window.Callback，这个Callback是Window在Activity中初始化时传入的，就是Activity本身，Activity实现了Callback接口，即，在DecorView中调用了Activity的dispatchTouchEvent。</p>
 <p>Activity的dispatchTouchEvent方法中，先将事件传给了Window的superDispatchTouchEvent方法，若没消费，再调用自己的onTouchEvent。而Window的superDispatchTouchEvent很简单，就是直接调用了DecorView的superDispatchTouchEvent，最终调用了ViewGroup的dispatchTouchEvent方法。</p>
 <p>总结下来就是，DecorView将事件转给了Activity，在Activity的dispatchTouchEvent方法中判断，若DecorView没有消费，则交给Activity的onTouchEvent。</p>
 <p>所以，从处理事件顺序来看，真实的事件流转顺序应该是：Activity -&gt; DecorView -&gt; … -&gt; DecorView -&gt; Activity。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// DecorView.java</span></span><br><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">boolean</span> <span class="title">dispatchTouchEvent</span><span class="params">(MotionEvent ev)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">final</span> Window.Callback cb = mWindow.getCallback();</span><br><span class="line">    <span class="keyword">return</span> cb != <span class="keyword">null</span> &amp;&amp; !mWindow.isDestroyed() &amp;&amp; mFeatureId &lt; <span class="number">0</span></span><br><span class="line">            ? cb.dispatchTouchEvent(ev) : <span class="keyword">super</span>.dispatchTouchEvent(ev);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Activity.java</span></span><br><span class="line"><span class="function"><span class="keyword">final</span> <span class="keyword">void</span> <span class="title">attach</span><span class="params">(Context context, ActivityThread aThread,</span></span></span><br><span class="line"><span class="params"><span class="function">            Instrumentation instr, IBinder token, <span class="keyword">int</span> ident,</span></span></span><br><span class="line"><span class="params"><span class="function">            Application application, Intent intent, ActivityInfo info,</span></span></span><br><span class="line"><span class="params"><span class="function">            CharSequence title, Activity parent, String id,</span></span></span><br><span class="line"><span class="params"><span class="function">            NonConfigurationInstances lastNonConfigurationInstances,</span></span></span><br><span class="line"><span class="params"><span class="function">            Configuration config, String referrer, IVoiceInteractor voiceInteractor,</span></span></span><br><span class="line"><span class="params"><span class="function">            Window window, ActivityConfigCallback activityConfigCallback, IBinder assistToken)</span> </span>&#123;</span><br><span class="line">	mWindow = <span class="keyword">new</span> PhoneWindow(<span class="keyword">this</span>, window, activityConfigCallback);</span><br><span class="line">    mWindow.setWindowControllerCallback(mWindowControllerCallback);</span><br><span class="line">    mWindow.setCallback(<span class="keyword">this</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">boolean</span> <span class="title">dispatchTouchEvent</span><span class="params">(MotionEvent ev)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (ev.getAction() == MotionEvent.ACTION_DOWN) &#123;</span><br><span class="line">    	<span class="comment">// 在Activity中可以重写该方法，来监听用户的操作</span></span><br><span class="line">        onUserInteraction();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (getWindow().superDispatchTouchEvent(ev)) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">true</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> onTouchEvent(ev);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// PhoneWindow.java</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">boolean</span> <span class="title">superDispatchTouchEvent</span><span class="params">(MotionEvent event)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> mDecor.superDispatchTouchEvent(event);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><ol>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><ol>
 <li>将事件传递分为向内分发和向外回传两个过程更便于理解，这里的向内和向外都是针对视图树的结构而言的。</li>
 <li>向内分发过程中，事件一旦被拦截，或者传到了最内层，便会开始回传事件的消费结果，也就是入口dispatchTouchEvent方法的结果</li>
 <li>当回传结果是false，且事件是序列事件的头事件ACTION_DOWN时，会调用父ViewGroup的onTouchEvent来尝试消费事件</li>
 <li>系统本着一个事件序列只交给一个View/ViewGroup来处理的原则</li>
 </ol>
-<h3 id="扩展之滑动冲突"><a href="#扩展之滑动冲突" class="headerlink" title="扩展之滑动冲突"></a>扩展之滑动冲突</h3><p>当在列表内部内嵌可滑动视图时，内部的可滑动视图常常监听不到滑动事件，这是因为列表作为内嵌视图的父ViewGroup会拦截滑动事件，所以内部自然感知不到。比较好的体验是，内部可滑动视图向上滑动到顶时，后续的滑动事件交给父列表处理，让父列表滑动来响应用户的滑动操作；当内部视图向下滑动到底时，后续的滑动事件也是交给父列表处理，让父列表滑动个来响应用户怼滑动操作。</p>
+<h2 id="扩展之滑动冲突"><a href="#扩展之滑动冲突" class="headerlink" title="扩展之滑动冲突"></a>扩展之滑动冲突</h2><p>当在列表内部内嵌可滑动视图时，内部的可滑动视图常常监听不到滑动事件，这是因为列表作为内嵌视图的父ViewGroup会拦截滑动事件，所以内部自然感知不到。比较好的体验是，内部可滑动视图向上滑动到顶时，后续的滑动事件交给父列表处理，让父列表滑动来响应用户的滑动操作；当内部视图向下滑动到底时，后续的滑动事件也是交给父列表处理，让父列表滑动个来响应用户怼滑动操作。</p>
 <p>为了解决这个问题，就必须要让事件序列传到最内层，根据上面内容可以知道，要想让事件序列传到内部，那么ACTION_DOWN事件就要交给内部视图来处理。</p>
 <p>再看后续事件，作为内部视图的父视图，后续的每一个事件在传到内部视图之前，都会流经外部的列表，因此，就有两种方式来处理后续事件</p>
 <ul>

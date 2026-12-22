@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E7%AE%80%E4%BB%8B"><span class="toc-text">系统架构简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B"><span class="toc-text">系统启动流程</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E7%AE%80%E4%BB%8B"><span class="toc-text">系统架构简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B"><span class="toc-text">系统启动流程</span></a></li></ol>
     </aside>
   
 
@@ -109,7 +116,7 @@
 <blockquote>
 <p>摘录自「Android进阶解密」。</p>
 </blockquote>
-<h3 id="系统架构简介"><a href="#系统架构简介" class="headerlink" title="系统架构简介"></a>系统架构简介</h3><p>说到系统架构，就离不开官方的那张图，这里就不贴了。Android系统架构分为五层，从上到下依次是</p>
+<h2 id="系统架构简介"><a href="#系统架构简介" class="headerlink" title="系统架构简介"></a>系统架构简介</h2><p>说到系统架构，就离不开官方的那张图，这里就不贴了。Android系统架构分为五层，从上到下依次是</p>
 <ul>
 <li>应用层(System Apps)、</li>
 <li>应用框架层(Java API Framework)、</li>
@@ -117,7 +124,7 @@
 <li>硬件抽象层(Hardware Abstraction Layer, HAL)、</li>
 <li>Linux内核层(Linux Kernel)</li>
 </ul>
-<h3 id="系统启动流程"><a href="#系统启动流程" class="headerlink" title="系统启动流程"></a>系统启动流程</h3><ol>
+<h2 id="系统启动流程"><a href="#系统启动流程" class="headerlink" title="系统启动流程"></a>系统启动流程</h2><ol>
 <li><p>启动电源以及系统<br>当电源按下时，将引导芯片代码从预定义的地方（固化在ROM）开始执行。加载引导程序BootLoader到RAM，然后执行。</p>
 </li>
 <li><p>引导程序BootLoader<br>引导程序BootLoader是在Android操作系统开始运行前的一个小程序，它的主要作用就是把系统OS拉起来并运行。</p>

@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%B5%8C%E5%A5%97%E7%B1%BB%E5%92%8C%E5%86%85%E9%83%A8%E7%B1%BB"><span class="toc-text">1. 嵌套类和内部类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-lambda%E8%B0%83%E7%94%A8%E5%A4%96%E9%83%A8%E4%B8%B4%E6%97%B6%E5%8F%98%E9%87%8F"><span class="toc-text">2. lambda调用外部临时变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-let-run-apply-also"><span class="toc-text">3. let&#x2F;run&#x2F;apply&#x2F;also</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%93%8D%E4%BD%9C%E7%AC%A6"><span class="toc-text">4. 操作符</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%A7%94%E6%89%98"><span class="toc-text">5. 委托</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%B5%8C%E5%A5%97%E7%B1%BB%E5%92%8C%E5%86%85%E9%83%A8%E7%B1%BB"><span class="toc-text">1. 嵌套类和内部类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-lambda%E8%B0%83%E7%94%A8%E5%A4%96%E9%83%A8%E4%B8%B4%E6%97%B6%E5%8F%98%E9%87%8F"><span class="toc-text">2. lambda调用外部临时变量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-let-run-apply-also"><span class="toc-text">3. let&#x2F;run&#x2F;apply&#x2F;also</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%93%8D%E4%BD%9C%E7%AC%A6"><span class="toc-text">4. 操作符</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%A7%94%E6%89%98"><span class="toc-text">5. 委托</span></a></li></ol>
     </aside>
   
 
@@ -109,13 +116,13 @@
 <p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/q60HuenJ8YmtrP-JbH-q4g">原文地址在这</a></p>
 </blockquote>
 <p>相对于写惯了Java的人来说，Kotlin算是相当友好的，因为在看完基础语法之后，就完全可以按照写Java的习惯来写Kotlin，并且可以达到一样的效果，这还不算友好吗，这可以算是相当友好。但是，Kotlin还是有着自己一些独特的特点，可以不用，但是了解还是要了解的，相同的就不再啰嗦，这里就把不一样的抽出来说一说。</p>
-<h3 id="1-嵌套类和内部类"><a href="#1-嵌套类和内部类" class="headerlink" title="1. 嵌套类和内部类"></a>1. 嵌套类和内部类</h3><p>在Java里，在类内部声明的类叫做内部类，内部类默认持有外部类的引用，例如，可以在内部类里调用外部类的方法，原因就是持有外部类的引用，自然可以调用其方法，除此之外，通过外部类的实例，才能创建内部类的实例，原因也是在此。要想解除这种引用，那么就要用static修饰，使其变成静态内部类，此时便不再持有外部类的引用，与普通的类无异，唯一的区别就是全类名中含有外部类的名字，依此来定位到自己。</p>
+<h2 id="1-嵌套类和内部类"><a href="#1-嵌套类和内部类" class="headerlink" title="1. 嵌套类和内部类"></a>1. 嵌套类和内部类</h2><p>在Java里，在类内部声明的类叫做内部类，内部类默认持有外部类的引用，例如，可以在内部类里调用外部类的方法，原因就是持有外部类的引用，自然可以调用其方法，除此之外，通过外部类的实例，才能创建内部类的实例，原因也是在此。要想解除这种引用，那么就要用static修饰，使其变成静态内部类，此时便不再持有外部类的引用，与普通的类无异，唯一的区别就是全类名中含有外部类的名字，依此来定位到自己。</p>
 <p>在Kotlin里，大致也是如此，依然是内部类默认持有外部类的引用，但是，声明内部类时需要用inner关键词修饰class，使其变成内部类方可。当没有inner修饰时，和Java中的静态内部类等同，不持有外部类的引用。</p>
 <p>平常叫惯了内部类，查了查发现这样是不严谨的，严格来说是叫嵌套类，和静态嵌套类，Static Nested Class。</p>
-<h3 id="2-lambda调用外部临时变量"><a href="#2-lambda调用外部临时变量" class="headerlink" title="2. lambda调用外部临时变量"></a>2. lambda调用外部临时变量</h3><p>Java7之前，匿名内部类要想使用外部临时变量，必须是final的，到了Java8，引入了lambda，在匿名内部类和lambda中使用外部的临时变量时，可不加final，但是依然不能修改。原因在于，内部类会被编译成一个新的类，其中保留外部类的引用，以及临时变量的副本，所以内部类修改的是变量的副本，这就会造成歧义，所以禁止修改。但这种问题只局限于基本类型变量，如果是引用型变量，就没有这种问题，引用的地址不变，但其指向的内存的数据是可变的。</p>
+<h2 id="2-lambda调用外部临时变量"><a href="#2-lambda调用外部临时变量" class="headerlink" title="2. lambda调用外部临时变量"></a>2. lambda调用外部临时变量</h2><p>Java7之前，匿名内部类要想使用外部临时变量，必须是final的，到了Java8，引入了lambda，在匿名内部类和lambda中使用外部的临时变量时，可不加final，但是依然不能修改。原因在于，内部类会被编译成一个新的类，其中保留外部类的引用，以及临时变量的副本，所以内部类修改的是变量的副本，这就会造成歧义，所以禁止修改。但这种问题只局限于基本类型变量，如果是引用型变量，就没有这种问题，引用的地址不变，但其指向的内存的数据是可变的。</p>
 <p>但是，在Kotlin中，lambda外部的基本类型临时变量也能引用并且可以修改，这就和Java有些不同了。非内联的lambda在编译后会生成一个内部类，这一点同Java，但是对于基本类型也会自动包裹一层，kotlin提供了Ref类，例如IntRef、BooleanRef等，这样基本类型就转成了引用类型，所以也可以在内部类中也可以修改。</p>
-<h3 id="3-let-run-apply-also"><a href="#3-let-run-apply-also" class="headerlink" title="3. let/run/apply/also"></a>3. let/run/apply/also</h3><p>还是这4个方法，之前写了<a target="_blank" rel="noopener" href="https://oynix.github.io/2021/08/517bb194f5b9/">一篇文章</a>专门介绍，发现分析地再细致，对比的越全面，等到用的时候，还是容易一脸懵：这个和这个的区别是什么来着？现在想了个新角度，如果需要返回自身，就用apply和also，返回lambda的值就用let和run。这样好记了吗，还不好记吗，那就来个更简单的，3个字母的返回lambda，剩下的返回调用者本身。至于lambda内部的参数，不是this就是it，试一下就知道了。</p>
-<h3 id="4-操作符"><a href="#4-操作符" class="headerlink" title="4. 操作符"></a>4. 操作符</h3><p>kotlin里面提供了好大一堆操作符，都是为了方便日常开发使用，要是能记住，用的时候可以少写几行代码，记不住也没关系，就自己写呗，也没几行。这里列举几个出来：</p>
+<h2 id="3-let-run-apply-also"><a href="#3-let-run-apply-also" class="headerlink" title="3. let/run/apply/also"></a>3. let/run/apply/also</h2><p>还是这4个方法，之前写了<a target="_blank" rel="noopener" href="https://oynix.github.io/2021/08/517bb194f5b9/">一篇文章</a>专门介绍，发现分析地再细致，对比的越全面，等到用的时候，还是容易一脸懵：这个和这个的区别是什么来着？现在想了个新角度，如果需要返回自身，就用apply和also，返回lambda的值就用let和run。这样好记了吗，还不好记吗，那就来个更简单的，3个字母的返回lambda，剩下的返回调用者本身。至于lambda内部的参数，不是this就是it，试一下就知道了。</p>
+<h2 id="4-操作符"><a href="#4-操作符" class="headerlink" title="4. 操作符"></a>4. 操作符</h2><p>kotlin里面提供了好大一堆操作符，都是为了方便日常开发使用，要是能记住，用的时候可以少写几行代码，记不住也没关系，就自己写呗，也没几行。这里列举几个出来：</p>
 <ul>
 <li>any：list.any，有一个符合就返回true，any就是任一的意思，与之相反的是none</li>
 <li>all：同上，但相反，必须都符合</li>
@@ -132,7 +139,7 @@
 <li>flatMap：展开</li>
 <li>zip：返回由Pair组成的list，unzip将pair list转成<code>Pair([],[])</code></li>
 </ul>
-<h3 id="5-委托"><a href="#5-委托" class="headerlink" title="5. 委托"></a>5. 委托</h3><p>在kotlin使用委托在代码上简化了不少，使用by关键字即可</p>
+<h2 id="5-委托"><a href="#5-委托" class="headerlink" title="5. 委托"></a>5. 委托</h2><p>在kotlin使用委托在代码上简化了不少，使用by关键字即可</p>
 <ul>
 <li>接口委托，InterfaceImple虽然实现了接口，但是都是通过调用agent的方法<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">interface</span> <span class="title">InterF</span> </span>&#123;&#125;</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">InterfaceImpl</span></span>(<span class="keyword">val</span> agent: InterF) : InterF <span class="keyword">by</span> agent</span><br></pre></td></tr></table></figure></li>
 <li>属性委托，将属性委托给一个有getValue和setValue方法的类，val只有get没有set<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Delegate</span> </span>&#123;</span><br><span class="line">	<span class="keyword">operator</span> <span class="function"><span class="keyword">fun</span> <span class="title">getValue</span><span class="params">(thisRef: <span class="type">Any</span>?, property: <span class="type">KProperty</span>&lt;*&gt;)</span></span>: String &#123;&#125;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">operator</span> <span class="function"><span class="keyword">fun</span> <span class="title">setValue</span><span class="params">(thisRef: <span class="type">Any</span>?, property: <span class="type">KPropergy</span>&lt;*&gt;, value: <span class="type">String</span>)</span></span> &#123;&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> strValue: String <span class="keyword">by</span> Delegate()</span><br></pre></td></tr></table></figure></li>

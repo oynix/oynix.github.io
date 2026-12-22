@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -95,6 +102,11 @@
     </div>
   </header>
 
+  
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="post-toc-title">目录</div>
+      <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-java-sql-SQLException-No-suitable-driver"><span class="toc-text">1. java.sql.SQLException: No suitable driver</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-java-lang-NoClassDefFoundError-com-amazonaws-services-kinesis-model-Record"><span class="toc-text">2. java.lang.NoClassDefFoundError: com&#x2F;amazonaws&#x2F;services&#x2F;kinesis&#x2F;model&#x2F;Record</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-java-lang-IllegalArgumentException-AWS-Access-Key-ID-and-Secret-Access-Key-must-be-specified-as-the-username-or-password-respectively-of-a-s3n-URL-or-by-setting-the-fs-s3n-awsAccessKeyId-or-fs-s3n-awsSecretAccessKey-properties-respectively"><span class="toc-text">3. java.lang.IllegalArgumentException: AWS Access Key ID and Secret Access Key must be specified as the username or password (respectively) of a s3n URL, or by setting the fs.s3n.awsAccessKeyId or fs.s3n.awsSecretAccessKey properties (respectively).</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-java-lang-NoClassDefFoundError-com-eclipsesource-json-Json"><span class="toc-text">4. java.lang.NoClassDefFoundError: com&#x2F;eclipsesource&#x2F;json&#x2F;Json</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-java-sql-SQLException-Amazon-Invalid-operation-S3ServiceException-The-S3-bucket-addressed-by-the-query-is-in-a-different-region-from-this-cluster"><span class="toc-text">5. java.sql.SQLException: Amazon Invalid operation: S3ServiceException:The S3 bucket addressed by the query is in a different region from this cluster.</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-com-amazon-ws-emr-hadoop-fs-shaded-com-amazonaws-services-s3-model-AmazonS3Exception-Bad-Request-Service-Amazon-S3-Status-Code-400-Error-Code-400-Bad-Request"><span class="toc-text">6. com.amazon.ws.emr.hadoop.fs.shaded.com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request;</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9C%80%E7%BB%88%E4%BB%A3%E7%A0%81%E5%A6%82%E4%B8%8B%EF%BC%8C"><span class="toc-text">最终代码如下，</span></a></li></ol>
+    </aside>
   
 
   <div class="prose post-content">

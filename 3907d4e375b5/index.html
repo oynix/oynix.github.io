@@ -17,6 +17,13 @@
 
 <style>
   :root {
+    --site-title-size: 22px;
+    --prose-font-size: 15.5px;
+    --prose-line-height: 1.9;
+    --prose-letter-spacing: 0.05em;
+    --list-line-height: 1.6;
+    --list-letter-spacing: 0.05em;
+    --list-item-padding: 10px;
     --img-max-height: 460px;
     --img-mobile-max-height: 380px;
     --img-portrait-max-height: 420px;
@@ -98,7 +105,7 @@
   
     <aside class="post-toc" aria-label="文章目录">
       <div class="post-toc-title">目录</div>
-      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-text">几个概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%82%E9%85%8D%E6%98%AF%E5%9C%A8%E9%80%82%E9%85%8D%E4%BB%80%E4%B9%88"><span class="toc-text">适配是在适配什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9A%E4%BF%AE%E6%94%B9density"><span class="toc-text">方案：修改density</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9Asmallest-width"><span class="toc-text">方案：smallest width</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9A%E6%8C%87%E5%AE%9A%E5%AE%BD%E9%AB%98"><span class="toc-text">方案：指定宽高</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-text">几个概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%82%E9%85%8D%E6%98%AF%E5%9C%A8%E9%80%82%E9%85%8D%E4%BB%80%E4%B9%88"><span class="toc-text">适配是在适配什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9A%E4%BF%AE%E6%94%B9density"><span class="toc-text">方案：修改density</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9Asmallest-width"><span class="toc-text">方案：smallest width</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%EF%BC%9A%E6%8C%87%E5%AE%9A%E5%AE%BD%E9%AB%98"><span class="toc-text">方案：指定宽高</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
     </aside>
   
 
@@ -107,7 +114,7 @@
 <span id="more"></span>
 <p>因为现在有着五花八门的Android手机厂商，生产出来的设备有着各种各样的分辨率。这一点不像Apple，设备类型就那么有限的几种。</p>
 <p>为了做到让一张设计稿，在不同的设备上看起来都差不多，或者说不会相差太多，这就是适配的目的。</p>
-<h3 id="几个概念"><a href="#几个概念" class="headerlink" title="几个概念"></a>几个概念</h3><ul>
+<h2 id="几个概念"><a href="#几个概念" class="headerlink" title="几个概念"></a>几个概念</h2><ul>
 <li><p>屏幕大小<br>常见的有5.0英寸、6.1英寸等等，这个长度指的是屏幕对角线的长度，根据勾股定理便可以根据长和宽算出来。为什么要用对角线的长度来表示一个屏幕的大小呢，对角线相等的屏幕可以有多种长和宽。查了下，是历史遗留原因，因为最开始的时候都是用圆形显示管来显示的，所以用直径表示显示管的大小，也就是其内矩形的对角线。后来工艺发展，做成了矩形，但这种方式保留了下来</p>
 </li>
 <li><p>屏幕分辨率<br>常见的有720x1280、1080x1920、1440x2560，其中的数字指的是该方向的像素块的数量。比如720x1280的屏幕，在较短的方向有720个像素块，较长的方向有1280个像素块，不同的屏幕像素块的大小可能是不同的。比如两块屏幕都是1080x1920，但一块是5.0英寸另一块是5.9英寸，那5.0的像素块就要小一些。</p>
@@ -127,7 +134,7 @@
 </li>
 </ul>
 <p>在Android中，用dp代替px的好处是什么呢？例如，设计稿是1080x1920，屏幕密度是320，所以density等于2。上面一张160px宽的图片，即160/2=80dp。<br>在dpi为320的屏幕上，也就是density等于2，它等于160像素，即0.5英寸；<br>在dpi为160的屏幕上，也就是density等于1，它等于80像素，即0.5英寸。<br>虽然屏幕密度不同，但这张图占用的物理宽度都是0.5英寸，给人视觉上的感觉是一样的。</p>
-<h3 id="适配是在适配什么"><a href="#适配是在适配什么" class="headerlink" title="适配是在适配什么"></a>适配是在适配什么</h3><p>首先明确一点是，不管用什么单位，Android在最终绘制到屏幕时，都会转化成像素。原本这样就可以了，不同的屏幕我可以显示出同样的物理宽度，但由于手机厂商之多、生产的屏幕之多，所以还有着特殊的情况。</p>
+<h2 id="适配是在适配什么"><a href="#适配是在适配什么" class="headerlink" title="适配是在适配什么"></a>适配是在适配什么</h2><p>首先明确一点是，不管用什么单位，Android在最终绘制到屏幕时，都会转化成像素。原本这样就可以了，不同的屏幕我可以显示出同样的物理宽度，但由于手机厂商之多、生产的屏幕之多，所以还有着特殊的情况。</p>
 <p>比如，同样是1080x1920的屏幕，一块的dpi是480，density为480/160=3，物理宽度为1080/480=2.25英寸；另一块的dpi是360，density为360/160=2.25，物理宽度为1080/360=3英寸</p>
 <p>1080x1920、dpi为480的设计稿上，有个产品列表，介绍图片宽度为360dp，在第一块屏幕上刚好占满屏幕宽度，但是在第二块屏幕上只占用了360x2.25=810px，宽度上剩下了一大块空白，1080-810=270px。</p>
 <p>本质上，dip就是为了在大屏幕上显示更多的内容。这里的「大」是什么意思呢？可以看上面的例子，同样的1080像素的宽度，前者的物理宽度是2.25英寸，而后者是3英寸，明显后者比前者更大，所以在显示同样dp的图片时，后者留了一大片空白，因为可以显示更多的内容。</p>
@@ -135,7 +142,7 @@
 <p>因此，适配就是为了让UI元素在不同设备屏幕上，所占比例是相同的。</p>
 <p>可以看出，这样的适配只能满足一个方向，宽或者高。按照宽的比例调整就无法估计高，反之同理。若设备的宽高比与设计稿的宽高比相同，此时可兼顾两者。</p>
 <p>现在主要下面这几种适配方案。</p>
-<h3 id="方案：修改density"><a href="#方案：修改density" class="headerlink" title="方案：修改density"></a>方案：修改density</h3><p>这套方案，是基于dp。</p>
+<h2 id="方案：修改density"><a href="#方案：修改density" class="headerlink" title="方案：修改density"></a>方案：修改density</h2><p>这套方案，是基于dp。</p>
 <p>因在绘制时使用的都是px，系统在将dp转化成px时，用的是TypedValue中的方法，最后输出都是px。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">float</span> <span class="title">applyDimension</span><span class="params">(<span class="keyword">int</span> unit, <span class="keyword">float</span> value, DisplayMetrics metrics)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">switch</span> (unit) &#123;</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_PX: <span class="comment">// pixel，像素</span></span><br><span class="line">            <span class="keyword">return</span> value;</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_DIP: <span class="comment">// dp转px</span></span><br><span class="line">            <span class="keyword">return</span> value * metrics.density;</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_SP: <span class="comment">// scaled dp 可缩放dp</span></span><br><span class="line">            <span class="keyword">return</span> value * metrics.scaledDensity;</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_PT: <span class="comment">// point，1point = 1/72英寸</span></span><br><span class="line">            <span class="keyword">return</span> value * metrics.xdpi * (<span class="number">1.0f</span>/<span class="number">72</span>);</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_IN: <span class="comment">// inch 英寸</span></span><br><span class="line">            <span class="keyword">return</span> value * metrics.xdpi;</span><br><span class="line">        <span class="keyword">case</span> COMPLEX_UNIT_MM: <span class="comment">// millimeter 毫米</span></span><br><span class="line">            <span class="keyword">return</span> value * metrics.xdpi * (<span class="number">1.0f</span>/<span class="number">25.4f</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
 <p>直观的来看，同样是360dp宽的图片，在两个屏幕上所占比例不同的原因是，两个屏幕的宽度不同，一个是1080px/density=360dp，另个是1080px/density=480dp。</p>
@@ -144,7 +151,7 @@
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">setCustomDensity</span><span class="params">(activity: <span class="type">Activity</span>, application: <span class="type">Application</span>, designWidthDp: <span class="type">Int</span>)</span></span> &#123;</span><br><span class="line">        <span class="keyword">val</span> appDisplayMetrics = application.resources.displayMetrics</span><br><span class="line">        <span class="keyword">val</span> targetDensity = <span class="number">1.0f</span> * appDisplayMetrics.widthPixels / designWidthDp</span><br><span class="line">        <span class="keyword">val</span> targetDensityDpi = (targetDensity * <span class="number">160</span>).toInt()</span><br><span class="line">        appDisplayMetrics.density = targetDensity</span><br><span class="line">        appDisplayMetrics.densityDpi = targetDensityDpi</span><br><span class="line">        <span class="keyword">val</span> activityDisplayMetrics = activity.resources.displayMetrics</span><br><span class="line">        activityDisplayMetrics.density = targetDensity</span><br><span class="line">        activityDisplayMetrics.densityDpi = targetDensityDpi</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">override</span> <span class="function"><span class="keyword">fun</span> <span class="title">onCreate</span><span class="params">(savedInstanceState: <span class="type">Bundle</span>?)</span></span> &#123;</span><br><span class="line">        setCustomDensity(<span class="keyword">this</span>, application, <span class="number">420</span>)</span><br><span class="line">        <span class="keyword">super</span>.onCreate(savedInstanceState)</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 
 <p>这是字节给出的方案，成本极低，但是没有代码，Github上有人实现了一套，可以参考，<a target="_blank" rel="noopener" href="https://github.com/JessYanCoding/AndroidAutoSize">点击跳转</a>。</p>
-<h3 id="方案：smallest-width"><a href="#方案：smallest-width" class="headerlink" title="方案：smallest width"></a>方案：smallest width</h3><p>这套方案的原理是，手动指定每个像素所代表的dp数量。</p>
+<h2 id="方案：smallest-width"><a href="#方案：smallest-width" class="headerlink" title="方案：smallest width"></a>方案：smallest width</h2><p>这套方案的原理是，手动指定每个像素所代表的dp数量。</p>
 <p>举个例子，假设设计稿是1080x1920</p>
 <p>在宽度为360dp的屏幕上，将宽度分为1080份，每份代表360/1080=0.33dp，然后生成这样一份文件：</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">resources</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dimen</span> <span class="attr">name</span>=<span class="string">&quot;DIMEN_1PX&quot;</span>&gt;</span>0.33dp<span class="tag">&lt;/<span class="name">dimen</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dimen</span> <span class="attr">name</span>=<span class="string">&quot;DIMEN_2PX&quot;</span>&gt;</span>0.66dp<span class="tag">&lt;/<span class="name">dimen</span>&gt;</span></span><br><span class="line">    ...</span><br><span class="line">    <span class="tag">&lt;<span class="name">dimen</span> <span class="attr">name</span>=<span class="string">&quot;DIMEN_1079PX&quot;</span>&gt;</span>359.67dp<span class="tag">&lt;/<span class="name">dimen</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dimen</span> <span class="attr">name</span>=<span class="string">&quot;DIMEN_1080PX&quot;</span>&gt;</span>360dp<span class="tag">&lt;/<span class="name">dimen</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">resources</span>&gt;</span></span><br></pre></td></tr></table></figure>
@@ -153,7 +160,7 @@
 <p>在写布局文件时，控件的尺寸就用设计稿上的px尺寸，比如，设计稿上宽度为100px，那么在布局文件里就写<code>@dimen/DIMEN_100PX</code>，</p>
 <p>在360dp的屏幕上，就会读取到33dp，占比33/360=0.09；<br>在380dp的屏幕上，就会读取到35dp，占比35/380=0.09；<br>在400dp的屏幕上，就会读取到37dp，占比37/400=0.09；</p>
 <p>虽然在精度上有一些损失，但可忽略，实现了适配的需求。这种方案需要精准命中目标设备的宽度，所以需要我们准备足够多的这样的文件。</p>
-<h3 id="方案：指定宽高"><a href="#方案：指定宽高" class="headerlink" title="方案：指定宽高"></a>方案：指定宽高</h3><p>这套方案的原理是，手动指定每个像素所代表的像素。</p>
+<h2 id="方案：指定宽高"><a href="#方案：指定宽高" class="headerlink" title="方案：指定宽高"></a>方案：指定宽高</h2><p>这套方案的原理是，手动指定每个像素所代表的像素。</p>
 <p>这句话看着是不是有些别扭？一个像素不就是一个像素么，怎么还能代表其他像素呢？接着往下看</p>
 <p>上面的方案是按照屏幕宽度命中设备，这个方案是按照屏幕的像素宽度命中设备。</p>
 <p>还是那个例子，假设设计稿是1080x1920</p>
@@ -166,7 +173,7 @@
 <p>在写布局文件时，控件的尺寸就用设计稿上的px尺寸，比如，设计稿上宽度为100px，高度为200px，那么在布局文件里就写<code>@dimen/X100</code>、<code>@dimen/Y200</code>，</p>
 <p>在1280x720的屏幕上，就会读取到，宽度67px，占比67/720=0.09，高度133px，占比133/1280=0.1；<br>在1920x1080的屏幕上，就会读取到，宽度100px，占比100/1080=0.09，高度200px，占比200/1920=0.1；<br>在2560x1440的屏幕上，就会读取到，宽度133px，占比133/1440=0.09，高度266px，占比266/2560=0.1；</p>
 <p>同上面一样，会有一些些精度上的损失，但基本上还是满足了适配的需求。这套方案也需要精准命中目标设备屏幕的像素宽高，因为同时指定了宽和高，所以相比上面只指定宽度的方案，需要准备更多的dimen文件，而现在市场的屏幕五花八门，很难保证准备的文件可以囊括所有的情况。</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>抛开需求谈适配就是在扯淡，所以如果说哪个方案最合适，还是要看具体的需求。相比之下，第一套方案操作简单，且成本低，不用额外添加适配文件，不会进一步增加包体大小。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>抛开需求谈适配就是在扯淡，所以如果说哪个方案最合适，还是要看具体的需求。相比之下，第一套方案操作简单，且成本低，不用额外添加适配文件，不会进一步增加包体大小。</p>
 
   </div>
 
