@@ -190,7 +190,7 @@
 <h2 id="5-API-Gateway"><a href="#5-API-Gateway" class="headerlink" title="5. API Gateway"></a>5. API Gateway</h2><p>API Gateway可以用来接收客户端请求，但它不做处理，而是将请求转发出去，交给别人去处理，等拿到别人返回的处理结果后，再把结果返回给客户端，这样就完成了一次网络调用。虽然直观上看这个操作很像是转发，但在API Gateway里，它不叫转发，而是叫做集成，integration。这只是一个粗糙的介绍，而实际上这里面还有诸多细节。它有多种，比如websocket类型的，http类型的，REST类型的，这里只说REST类型。</p>
 <p>在使用REST API Gateway时，要先创建资源，比如students，然后再在这个资源上添加请求方法，比如GET，一般用来表示获取，然后再把这个方法集成到Lambda，接着还要部署，部署时要指定一个阶段stage，比如叫做dev，成功后会生成一个URL，这个时候，客户端就可以发起请求，来获取所有的学生</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Method URL/&#123;stage&#125;/&#123;resource&#125;</span><br><span class="line"></span><br><span class="line">GET URL/dev/students</span><br></pre></td></tr></table></figure>
-<p>对于URL，可以配制成固定的域名，如果没有这样的需求，可以使用AWS提供的缺省URL，它的一般格式是</p>
+<p>对于URL，可以配置成固定的域名，如果没有这样的需求，可以使用AWS提供的缺省URL，它的一般格式是</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://&#123;api_gateway_id&#125;.execute-api.&#123;region_name&#125;.amazonaws.com</span><br></pre></td></tr></table></figure>
 
 <p>API Gateway从客户端那里接收到的请求，叫做方法请求，把转发请求包装一下，这时叫做集成请求，然后转发给处理者，等从处理者那收到响应，这个响应叫做集成响应，再包装一下，这时候叫做方法响应，最后把方法响应返回给客户端。这个过程中，一共出现了4个变量：方法请求、集成请求、集成响应和方法响应。在每一个变量上面，都可以做一些操作。</p>

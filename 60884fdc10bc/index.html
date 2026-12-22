@@ -158,7 +158,7 @@
     <p>RustDesk 虽然自带了官方的中继服务器，但是速度一般，如果处于使用高峰期或者用的人多了，就会很卡。如果有可用的机器，可以部署一个服务端，服务占用很小，对机器要求很低，但会大幅改善使用体验，如果机器在国内，效果会更好。</p>
 <span id="more"></span>
 
-<h2 id="1-安装"><a href="#1-安装" class="headerlink" title="1. 安装"></a>1. 安装</h2><p>服务端主要为两个服务：hbbs和hbbs，可以通过docker安装，也可以直接使用systemd管理可执行文件，因为较为简单，我用的是systemd。</p>
+<h2 id="1-安装"><a href="#1-安装" class="headerlink" title="1. 安装"></a>1. 安装</h2><p>服务端主要为两个服务：hbbs和hbbr，可以通过docker安装，也可以直接使用systemd管理可执行文件，因为较为简单，我用的是systemd。</p>
 <p>下载地址：<a target="_blank" rel="noopener" href="https://github.com/rustdesk/rustdesk-server/releases">Github Releases</a></p>
 <p>我用的系统是Debian，下载、解压，然后移动到 <code>/usr/bin/</code> 下，便于管理：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">wget https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-linux-amd64.zip</span><br><span class="line"></span><br><span class="line">unzip rustdesk-server-linux-amd64.zip</span><br><span class="line"></span><br><span class="line">mv hbbr hbbs rustdesk-utils /usr/bin/</span><br></pre></td></tr></table></figure>

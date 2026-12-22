@@ -188,7 +188,7 @@
 <h2 id="三、-内存优化"><a href="#三、-内存优化" class="headerlink" title="三、 内存优化"></a>三、 内存优化</h2><p>针对以上堆Unity内存的了解，有一些常用的内存优化，提升性能需要注意的地方：</p>
 <h3 id="1-Scene"><a href="#1-Scene" class="headerlink" title="1. Scene"></a>1. Scene</h3><p>减少场景中的GameObject，Unity底层会创建一个或多个object来存储一个GameObject的信息，比如Component等，GameObject过多时，Native Memory就会明显上升</p>
 <h3 id="2-Audio"><a href="#2-Audio" class="headerlink" title="2. Audio"></a>2. Audio</h3><p>合理设置DSP Buffer大小，以至于不会因为太大导致声音延迟，或是太小导致的频繁向CPU发送播放指令。<br>同时，如果特殊情况，音效文件均可设置成Mono单声道，减小对内存的压力。<br>此外，不同平台应选择不同的压缩格式，iOS使用MP3/ADPCM，Android使用Vorbis。<br>至于Load Type则是取决于音频文件的大小，200KB以下的使用Decompress On Load，这种形式主要压力在内存，超过200KB的使用Compressed In Memory，这种形式的压力在CPU，因为内存中存放的时压缩过的，所以在播放时需要花性能解压文件；对于背景乐之类的大文件，使用Streaming流的形式，边读取边播放。<br>Bitrate是对文件大小影响幅度最大的选项，降低文件比特率是收益最高的选项，前提是音效品质可接受。<br>静音时，不要只是将音量调为0，这样还是会有内存和CPU的占用，而是卸载内存中的文件，同时禁用AudioSource。</p>
-<h3 id="3-Code-Size"><a href="#3-Code-Size" class="headerlink" title="3. Code Size"></a>3. Code Size</h3><p>Unity底层是个C++引擎，用到的模版范型在编译时，都会被展开成静态类型，当范型有很多排列组合时，编译后就会得到所有的排列组合代码，增加文件大小，所以，减少范型滥用。</p>
+<h3 id="3-Code-Size"><a href="#3-Code-Size" class="headerlink" title="3. Code Size"></a>3. Code Size</h3><p>Unity底层是个C++引擎，用到的模版泛型在编译时，都会被展开成静态类型，当泛型有很多排列组合时，编译后就会得到所有的排列组合代码，增加文件大小，所以，减少泛型滥用。</p>
 <h3 id="4-Type-Tree"><a href="#4-Type-Tree" class="headerlink" title="4. Type Tree"></a>4. Type Tree</h3><p>Unity前后有很多的版本，不同的版本中很多的类型可能会有数据结构的改变，为了做数据结构的兼容，会在生成数据类型序列化的时候，顺便生成一个叫<strong>TypeTree</strong>的东西。就是当前这个版本用到了哪些变量，它们对应的数据类型是什么，当进行反序列化的时候，根据TypeTree去做反序列化。如果上一个版本的类型在这个版本没有，那TypeTree里就没有它，所以不会去碰到它。如果有新的的TypeTree，但是在当前版本不存在的话，那要用它的默认值来序列化。从而保证了在不同版本之间不会序列化出错。<br>如果当前用的AsssetBundle和Build它的Unity的版本是一样的，可以关掉TypeTree。</p>
 <figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">BuildAssetBundleOptions.DisableWriteTypeTree</span><br></pre></td></tr></table></figure>
 
@@ -207,7 +207,7 @@
 <h3 id="17-属性"><a href="#17-属性" class="headerlink" title="17. 属性"></a>17. 属性</h3><p>如果特殊需求，使用变量替代。调用属性，本质上是调用get/set方法，调用方法对产生入栈出栈的操作，而获取变量则不会。</p>
 <h2 id="四、-拆箱-装箱"><a href="#四、-拆箱-装箱" class="headerlink" title="四、 拆箱/装箱"></a>四、 拆箱/装箱</h2><p>拆箱，即为将引用类型转换为值类型的过程，反之则为装箱。这两个操作都会消耗CPU时间和内存空间，列举一些容易出现拆箱/装箱的操作：</p>
 <ul>
-<li>ArrayList，非范型集合，存储值类型时会装箱，取值时拆箱，可使用List替代，此为范性集合</li>
+<li>ArrayList，非泛型集合，存储值类型时会装箱，取值时拆箱，可使用List替代，此为泛型集合</li>
 <li>定义strut时，需要重写Equals方法，缺省传入参数类型为object</li>
 <li>格式化字符串时，参数为值类型可能会导致装箱，可以手动调用toString方法转换为字符串对象</li>
 </ul>
