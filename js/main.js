@@ -72,10 +72,12 @@
       return safe.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark class="search-mark">$1</mark>');
     }
 
-    function loadSearchData() {
+    function loadSearchData(silent) {
       if (searchData) return Promise.resolve(searchData);
       if (loadingPromise) return loadingPromise;
-      searchResults.innerHTML = '<div class="search-hint">正在加载索引...</div>';
+      if (!silent) {
+        searchResults.innerHTML = '<div class="search-hint">正在加载索引...</div>';
+      }
       loadingPromise = fetch(cfg.searchPath || '/search.json')
         .then(function (res) {
           if (!res.ok) throw new Error('Failed to load search index');
@@ -83,17 +85,26 @@
         })
         .then(function (data) {
           searchData = (Array.isArray(data) ? data : []).map(function (item) {
+            var metaTerms = []
+              .concat(Array.isArray(item.categories) ? item.categories : [])
+              .concat(Array.isArray(item.tags) ? item.tags : [])
+              .join(' ');
+            var rawContent = item.content || '';
+            var cleanContent = rawContent.indexOf('<') !== -1 ? stripHtml(rawContent) : rawContent;
             return {
               title: item.title || '无标题',
               url: item.url || '/',
-              content: stripHtml(item.content || '')
+              meta: metaTerms,
+              content: cleanContent
             };
           });
           return searchData;
         })
         .catch(function () {
           loadingPromise = null;
-          searchResults.innerHTML = '<div class="search-empty">搜索索引加载失败</div>';
+          if (!silent) {
+            searchResults.innerHTML = '<div class="search-empty">搜索索引加载失败</div>';
+          }
           return null;
         });
       return loadingPromise;
@@ -114,6 +125,7 @@
       for (var i = 0; i < searchData.length; i++) {
         var item = searchData[i];
         var titleLower = item.title.toLowerCase();
+        var metaLower = item.meta.toLowerCase();
         var contentLower = item.content.toLowerCase();
         var matched = true;
         var score = 0;
@@ -122,12 +134,14 @@
         for (var k = 0; k < keywords.length; k++) {
           var kw = keywords[k];
           var inTitle = titleLower.indexOf(kw);
+          var inMeta = metaLower.indexOf(kw);
           var inContent = contentLower.indexOf(kw);
-          if (inTitle === -1 && inContent === -1) {
+          if (inTitle === -1 && inMeta === -1 && inContent === -1) {
             matched = false;
             break;
           }
           if (inTitle !== -1) score += 10;
+          if (inMeta !== -1) score += 5;
           if (inContent !== -1) {
             score += 1;
             if (firstPos === -1 || inContent < firstPos) firstPos = inContent;
@@ -171,7 +185,7 @@
       searchOverlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       searchInput.focus();
-      loadSearchData().then(function (data) {
+      loadSearchData(false).then(function (data) {
         if (data) renderResults(searchInput.value);
       });
     }
@@ -193,6 +207,12 @@
       items[activeIndex].scrollIntoView({ block: 'nearest' });
     }
 
+    // 悬停或聚焦搜索按钮时静默预加载索引，做到点开即搜
+    function prefetchSearch() {
+      loadSearchData(true);
+    }
+    searchTrigger.addEventListener('mouseenter', prefetchSearch, { once: true });
+    searchTrigger.addEventListener('focus', prefetchSearch, { once: true });
     searchTrigger.addEventListener('click', openSearch);
     if (searchClose) searchClose.addEventListener('click', closeSearch);
     searchOverlay.addEventListener('click', function (e) {
